@@ -12,6 +12,7 @@ const CATEGORY_ORDER: PolicyCategory[] = [
   "video-conferencing",
   "ai-assistants",
   "productivity",
+  "cloud-storage",
   "shopping-voice",
   "india-apps",
 ];

@@ -7,6 +7,7 @@ export type PolicyCategory =
   | "shopping-voice"
   | "video-conferencing"
   | "ai-assistants"
+  | "cloud-storage"
   | "india-apps";
 
 export const POLICY_CATEGORY_LABELS: Record<PolicyCategory, Localized> = {
@@ -16,6 +17,7 @@ export const POLICY_CATEGORY_LABELS: Record<PolicyCategory, Localized> = {
   "shopping-voice": { en: "Shopping & Voice Assistants", ta: "ஷாப்பிங் & குரல் உதவியாளர்" },
   "video-conferencing": { en: "Video Conferencing", ta: "வீடியோ கான்ஃபரன்சிங்" },
   "ai-assistants": { en: "AI Assistants", ta: "AI உதவியாளர்கள்" },
+  "cloud-storage": { en: "Cloud Storage", ta: "க்ளவுட் ஸ்டோரேஜ்" },
   "india-apps": { en: "India-specific Apps", ta: "இந்திய-குறிப்பிட்ட ஆப்கள்" },
 };
 
@@ -469,6 +471,122 @@ export const policyReviews: PolicyReview[] = [
     verdict: {
       en: "The pattern across Google, OpenAI, and Anthropic's AI products is consistent enough to name plainly: every major AI assistant reserves a \"safety\" exception that can override your opt-out, and none of them fully explain what triggers it. Worth knowing before you paste something sensitive into any of them.",
       ta: "Google, OpenAI, Anthropic-இன் AI தயாரிப்புகளின் முறை, வெளிப்படையாகக் குறிப்பிட போதுமான அளவு நிலையானது: ஒவ்வொரு முக்கிய AI உதவியாளரும் உங்கள் ஆப்ட்-அவுட்டை மீறக்கூடிய ஒரு \"பாதுகாப்பு\" விதிவிலக்கை வைத்திருக்கிறது, எதுவும் அதை என்ன தூண்டுகிறது என்பதை முழுமையாக விளக்குவதில்லை. அவற்றில் ஏதேனும் ஒன்றில் முக்கியமான எதையாவது பேஸ்ட் செய்வதற்கு முன் தெரிந்துகொள்ளத் தகுந்தது.",
+    },
+  },
+  {
+    id: "oneplus",
+    name: "OnePlus",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.oneplus.com/global/legal/privacy-policy",
+    termsUrl: "https://www.oneplus.com/global/legal/terms-and-conditions",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "OnePlus phones run OxygenOS, a customized Android layer. In 2017, a security researcher found OnePlus was collecting and transmitting identifying data — phone numbers, MAC addresses, IMEI, Wi-Fi network names — by default, with no opt-out, to a OnePlus-owned analytics server.",
+      ta: "OnePlus மொபைல்கள் OxygenOS என்ற தனிப்பயனாக்கப்பட்ட Android அடுக்கில் இயங்குகின்றன. 2017-ல், OnePlus மொபைல் எண்கள், MAC முகவரிகள், IMEI, Wi-Fi நெட்வொர்க் பெயர்கள் போன்ற அடையாள தரவை இயல்பாகவே, ஆப்ட்-அவுட் இல்லாமல், OnePlus-உடைய அனலிட்டிக்ஸ் சர்வருக்கு அனுப்பியதை ஒரு பாதுகாப்பு ஆராய்ச்சியாளர் கண்டறிந்தார்.",
+    },
+    eulaNote: {
+      en: "A separate 2017 finding showed the OnePlus clipboard/keyboard app shipped with a file of flagged keywords (job titles, \"shipping\", \"address\", \"email\") — OnePlus disputed that this specific code was actually active or collecting data.",
+      ta: "2017-ல் தனியாக கண்டறியப்பட்ட ஒரு விஷயம், OnePlus கிளிப்போர்டு/கீபோர்டு ஆப் குறியிடப்பட்ட வார்த்தைகளின் (பணிப்பட்டங்கள், \"shipping\", \"address\", \"email\") ஒரு ஃபைலுடன் வந்தது என்பதைக் காட்டியது — இந்த குறிப்பிட்ட கோட் உண்மையில் இயங்கியதா அல்லது தரவு சேகரித்ததா என்பதை OnePlus மறுத்தது.",
+    },
+    pros: [
+      { en: "After the backlash, OnePlus added an explicit opt-out for analytics collection during setup and stopped transmitting the most sensitive identifiers (phone number, MAC address, Wi-Fi network name)", ta: "எதிர்ப்புக்குப் பிறகு, OnePlus அமைப்பின் போது அனலிட்டிக்ஸ் சேகரிப்புக்கு ஒரு வெளிப்படையான ஆப்ட்-அவுட்டைச் சேர்த்தது, மிகவும் முக்கியமான அடையாளங்களை (மொபைல் எண், MAC முகவரி, Wi-Fi நெட்வொர்க் பெயர்) அனுப்புவதை நிறுத்தியது" },
+      { en: "OxygenOS ships closer to stock Android than most other India-popular brands, with fewer bundled first-party apps than Xiaomi's MIUI", ta: "OxygenOS, Xiaomi-இன் MIUI-ஐ விட குறைவான மொகுப்பாக்கப்பட்ட முதல்-தரப்பு ஆப்களுடன், இந்தியாவில் பிரபலமான மற்ற பிராண்டுகளை விட stock Android-க்கு நெருக்கமாக வருகிறது" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "The 2017 finding showed OnePlus collected and transmitted device identifiers, phone numbers, and usage timestamps with no opt-out at the time — a security researcher had to publicly disclose it before OnePlus acted", ta: "2017 கண்டுபிடிப்பு, OnePlus சாதன அடையாளங்கள், மொபைல் எண்கள், பயன்பாட்டு நேர முத்திரைகளை அந்த நேரத்தில் ஆப்ட்-அவுட் இல்லாமல் சேகரித்து அனுப்பியதைக் காட்டியது — OnePlus நடவடிக்கை எடுப்பதற்கு முன் ஒரு பாதுகாப்பு ஆராய்ச்சியாளர் இதை பொதுவில் வெளிப்படுத்த வேண்டியிருந்தது" } },
+      { severity: "medium", text: { en: "A clipboard app shipped with a list of flagged personal-data keywords, which OnePlus called \"inactive\" code rather than fully explaining why it existed", ta: "ஒரு கிளிப்போர்டு ஆப் குறியிடப்பட்ட தனிப்பட்ட-தரவு வார்த்தைகளின் பட்டியலுடன் வந்தது, ஏன் அது இருந்தது என்பதை முழுமையாக விளக்குவதற்குப் பதிலாக அதை \"செயலற்ற\" கோட் என்று OnePlus அழைத்தது" } },
+    ],
+    verdict: {
+      en: "OnePlus responded faster and more completely to its 2017 controversy than most companies do after getting caught. But the fact that an outside researcher had to find it first, rather than OnePlus disclosing the collection upfront, is the actual pattern worth remembering.",
+      ta: "பிடிபட்ட பிறகு பெரும்பாலான நிறுவனங்கள் செய்வதை விட, OnePlus தன் 2017 சர்ச்சைக்கு வேகமாகவும் முழுமையாகவும் பதிலளித்தது. ஆனால் OnePlus முன்கூட்டியே சேகரிப்பை வெளிப்படுத்துவதற்குப் பதிலாக, ஒரு வெளி ஆராய்ச்சியாளர் முதலில் அதைக் கண்டுபிடிக்க வேண்டியிருந்தது என்பதுதான் நினைவில் கொள்ளத் தகுந்த உண்மையான முறை.",
+    },
+  },
+  {
+    id: "vivo",
+    name: "Vivo",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.vivo.com/global/about-vivo/privacy-policy",
+    termsUrl: "https://in-usrsys-pro.vivoglobal.com/pro/webreg/default/reg_web_en_US.html",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Vivo runs Funtouch OS/OriginOS, its own heavily customized Android layer bundled with Vivo's own app store, cloud, and account system. Like other Chinese-origin phone brands, it drew formal Indian government scrutiny in 2021 over what data it collects and where that data goes.",
+      ta: "Vivo, தன் சொந்த ஆப் ஸ்டோர், க்ளவுட், கணக்கு அமைப்புடன் மொகுப்பாக்கப்பட்ட, கனமாக தனிப்பயனாக்கப்பட்ட Android அடுக்கான Funtouch OS/OriginOS-இல் இயங்குகிறது. மற்ற சீன-தோற்ற மொபைல் பிராண்டுகளைப் போலவே, அது என்ன தரவைச் சேகரிக்கிறது, அந்த தரவு எங்கு செல்கிறது என்பது குறித்து 2021-ல் இந்திய அரசாங்கத்தின் அதிகாரப்பூர்வ ஆய்வை ஈர்த்தது.",
+    },
+    eulaNote: {
+      en: "In 2021, India's IT Ministry sent formal notices to Vivo, Oppo, Xiaomi, and OnePlus specifically asking for details on their data practices and hardware components — a rare instance of a government demanding this level of disclosure directly from phone makers.",
+      ta: "2021-ல், இந்தியாவின் IT அமைச்சகம் Vivo, Oppo, Xiaomi, OnePlus-க்கு அவற்றின் தரவு நடைமுறைகள் மற்றும் ஹார்ட்வேர் கூறுகள் குறித்த விவரங்களைக் கேட்டு அதிகாரப்பூர்வ அறிவிப்புகளை அனுப்பியது — மொபைல் தயாரிப்பாளர்களிடமிருந்து நேரடியாக இந்த அளவு வெளிப்படுத்தலை அரசாங்கம் கோரும் அரிய நிகழ்வு.",
+    },
+    pros: [
+      { en: "Vivo's privacy policy explicitly commits to complying with cross-border data transfer laws in the jurisdictions it operates in", ta: "Vivo இயங்கும் நீதித்துறைகளில் எல்லை தாண்டிய தரவு பரிமாற்ற சட்டங்களுக்கு இணங்குவதாக Vivo-இன் தனியுரிமைக் கொள்கை வெளிப்படையாக உறுதியளிக்கிறது" },
+      { en: "A dedicated privacy-rights request channel exists for correcting or deleting personal data", ta: "தனிப்பட்ட தரவை சரிசெய்ய அல்லது நீக்க ஒரு தனி தனியுரிமை-உரிமைகள் கோரிக்கை சேனல் உள்ளது" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "India's Enforcement Directorate raided 44 Vivo-linked locations under money-laundering law — a financial/regulatory action, not a confirmed data-privacy breach, but part of the same broader distrust that led regulators to scrutinize what Vivo phones do with user data", ta: "இந்தியாவின் அமலாக்க இயக்குநரகம் பணமோசடி சட்டத்தின் கீழ் 44 Vivo-தொடர்பான இடங்களில் சோதனை நடத்தியது — ஒரு நிதி/ஒழுங்குமுறை நடவடிக்கை, உறுதிப்படுத்தப்பட்ட தரவு-தனியுரிமை மீறல் அல்ல, ஆனால் Vivo மொபைல்கள் பயனர் தரவைக் கொண்டு என்ன செய்கின்றன என்பதை ஒழுங்குமுறையாளர்கள் ஆராயவைத்த பரந்த அவநம்பிக்கையின் ஒரு பகுதி" } },
+      { severity: "medium", text: { en: "India's IT Ministry separately investigated ₹6,500+ crore in alleged tax evasion across Vivo, Oppo, and Xiaomi in 2021 — again a financial matter, not a data-privacy finding, but relevant to how much regulatory scrutiny these brands have drawn overall", ta: "இந்தியாவின் IT அமைச்சகம் 2021-ல் Vivo, Oppo, Xiaomi முழுவதும் ₹6,500+ கோடி வரி ஏய்ப்பு குற்றச்சாட்டை தனியாக விசாரித்தது — மீண்டும் ஒரு நிதி விஷயம், தரவு-தனியுரிமை கண்டுபிடிப்பு அல்ல, ஆனால் இந்த பிராண்டுகள் மொத்தமாக எவ்வளவு ஒழுங்குமுறை ஆய்வை ஈர்த்துள்ளன என்பதற்கு பொருத்தமானது" } },
+      { severity: "low", text: { en: "Vivo, like most heavily customized Android brands, bundles its own account, cloud, and app store by default, making it easy for usage to be linked across Vivo's own services", ta: "Vivo, பெரும்பாலான கனமாக தனிப்பயனாக்கப்பட்ட Android பிராண்டுகளைப் போலவே, தன் சொந்த கணக்கு, க்ளவுட், ஆப் ஸ்டோரை இயல்பாகவே மொகுப்பாக்குகிறது, இது Vivo-இன் சொந்த சேவைகள் முழுவதும் பயன்பாட்டை இணைப்பதை எளிதாக்குகிறது" } },
+    ],
+    verdict: {
+      en: "Nothing here is a confirmed technical privacy breach the way Xiaomi's browser research was — it's financial and regulatory scrutiny. But when a government is formally demanding to know what your phone maker does with your data, that's worth knowing before you buy the phone, not after.",
+      ta: "Xiaomi-இன் பிரௌசர் ஆராய்ச்சியைப் போல இங்கு எதுவும் உறுதிப்படுத்தப்பட்ட தொழில்நுட்ப தனியுரிமை மீறல் அல்ல — இது நிதி மற்றும் ஒழுங்குமுறை ஆய்வு. ஆனால் உங்கள் மொபைல் தயாரிப்பாளர் உங்கள் தரவைக் கொண்டு என்ன செய்கிறார் என்பதை அரசாங்கம் அதிகாரப்பூர்வமாகக் கேட்கும்போது, அது மொபைலை வாங்குவதற்குப் பிறகு அல்ல, முன்பே தெரிந்துகொள்ளத் தகுந்தது.",
+    },
+  },
+  {
+    id: "oppo",
+    name: "OPPO",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.oppo.com/in/privacy/",
+    termsUrl: "https://www.oppo.com/in/terms/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "OPPO — the same corporate family as Vivo and OnePlus under BBK Electronics — runs ColorOS, its own Android layer, and was one of the four Chinese-origin brands India's IT Ministry formally questioned about data practices in 2021.",
+      ta: "OPPO — BBK Electronics-இன் கீழ் Vivo மற்றும் OnePlus-இன் அதே நிறுவனக் குடும்பம் — தன் சொந்த Android அடுக்கான ColorOS-இல் இயங்குகிறது, 2021-ல் இந்தியாவின் IT அமைச்சகம் தரவு நடைமுறைகள் குறித்து அதிகாரப்பூர்வமாக கேள்வி கேட்ட நான்கு சீன-தோற்ற பிராண்டுகளில் ஒன்றாக இருந்தது.",
+    },
+    eulaNote: {
+      en: "OPPO, Vivo, and OnePlus share the same parent conglomerate (BBK Electronics) — reading one company's privacy record in isolation can make three \"different\" phone brands look more independent of each other than they actually are.",
+      ta: "OPPO, Vivo, OnePlus ஒரே பெற்றோர் நிறுவனத்தைப் (BBK Electronics) பகிர்கின்றன — ஒரு நிறுவனத்தின் தனியுரிமை பதிவை தனிமையில் படிப்பது மூன்று \"வெவ்வேறு\" மொபைல் பிராண்டுகளை, அவை உண்மையில் இருப்பதை விட, ஒன்றுக்கொன்று சுயாதீனமாகத் தோன்றச் செய்யலாம்.",
+    },
+    pros: [
+      { en: "OPPO publishes a dedicated India-specific privacy policy rather than only a generic global one", ta: "OPPO ஒரு பொதுவான உலகளாவிய கொள்கை மட்டுமல்லாமல், ஒரு தனி இந்திய-குறிப்பிட்ட தனியுரிமைக் கொள்கையை வெளியிடுகிறது" },
+      { en: "Was part of a 2023 joint industry effort with Xiaomi, Vivo, and Honor to standardize how Android permission prompts explain themselves to users", ta: "Android அனுமதி கோரிக்கைகள் பயனர்களுக்கு எவ்வாறு தங்களை விளக்குகின்றன என்பதை தரப்படுத்த Xiaomi, Vivo, Honor-உடன் 2023 கூட்டு தொழில்துறை முயற்சியின் ஒரு பகுதியாக இருந்தது" },
+    ],
+    cons: [
+      { severity: "medium", text: { en: "India's IT Ministry included OPPO in its 2021 formal information demand about data practices and hardware components, alongside Vivo, Xiaomi, and OnePlus", ta: "இந்தியாவின் IT அமைச்சகம் 2021 தரவு நடைமுறைகள் மற்றும் ஹார்ட்வேர் கூறுகள் குறித்த அதிகாரப்பூர்வ தகவல் கோரிக்கையில் Vivo, Xiaomi, OnePlus-உடன் OPPO-ஐயும் சேர்த்தது" } },
+      { severity: "medium", text: { en: "OPPO was named in the same 2021 ₹6,500+ crore tax-evasion investigation covering Vivo and Xiaomi — a financial matter, not a confirmed data-privacy violation", ta: "Vivo, Xiaomi-ஐ உள்ளடக்கிய அதே 2021 ₹6,500+ கோடி வரி ஏய்ப்பு விசாரணையில் OPPO-வும் பெயரிடப்பட்டது — ஒரு நிதி விஷயம், உறுதிப்படுத்தப்பட்ட தரவு-தனியுரிமை மீறல் அல்ல" } },
+      { severity: "low", text: { en: "ColorOS, like other heavily customized Android skins, bundles OPPO's own account and cloud services by default", ta: "ColorOS, மற்ற கனமாக தனிப்பயனாக்கப்பட்ட Android skin-களைப் போலவே, OPPO-இன் சொந்த கணக்கு மற்றும் க்ளவுட் சேவைகளை இயல்பாகவே மொகுப்பாக்குகிறது" } },
+    ],
+    verdict: {
+      en: "OPPO doesn't have its own headline privacy scandal the way Xiaomi or OnePlus do — but it shares a parent company, manufacturing practices, and regulatory scrutiny with brands that do, so treat \"which BBK-family brand should I trust more\" as a smaller question than it looks.",
+      ta: "Xiaomi அல்லது OnePlus-ஐப் போல OPPO-க்கு அதன் சொந்த தலைப்புச் செய்தி தனியுரிமை சர்ச்சை இல்லை — ஆனால் அது ஒரு பெற்றோர் நிறுவனம், உற்பத்தி நடைமுறைகள், அதைக் கொண்ட பிராண்டுகளுடன் ஒழுங்குமுறை ஆய்வைப் பகிர்கிறது, எனவே \"எந்த BBK-குடும்ப பிராண்டை அதிகம் நம்பலாம்\" என்பதை அது தோன்றுவதை விட சிறிய கேள்வியாகக் கருதுங்கள்.",
+    },
+  },
+  {
+    id: "dropbox",
+    name: "Dropbox",
+    category: "cloud-storage",
+    privacyUrl: "https://www.dropbox.com/privacy",
+    termsUrl: "https://www.dropbox.com/terms",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Dropbox does not use end-to-end encryption by default — files are encrypted in transit and at rest, but Dropbox itself holds the keys and can access file contents. It also shares data with named third parties, including AI providers like OpenAI, to power features like Dropbox Dash.",
+      ta: "Dropbox இயல்பாக end-to-end encryption பயன்படுத்துவதில்லை — ஃபைல்கள் போக்குவரத்திலும் ஓய்விலும் என்க்ரிப்ட் செய்யப்படுகின்றன, ஆனால் Dropbox-ஏ கீகளை வைத்திருக்கிறது, ஃபைல் உள்ளடக்கத்தை அணுக முடியும். Dropbox Dash போன்ற அம்சங்களை இயக்க OpenAI போன்ற AI வழங்குநர்கள் உட்பட பெயரிடப்பட்ட மூன்றாம் தரப்பினருடன் தரவைப் பகிர்கிறது.",
+    },
+    eulaNote: {
+      en: "Because Dropbox — not you — holds the encryption keys, anyone who compels Dropbox via a valid legal order, or who compromises Dropbox's own systems, can potentially access your file contents — unlike a true end-to-end encrypted service.",
+      ta: "Dropbox — நீங்கள் அல்ல — என்க்ரிப்ஷன் கீகளை வைத்திருப்பதால், சரியான சட்ட உத்தரவின் மூலம் Dropbox-ஐ கட்டாயப்படுத்தும் யாரும், அல்லது Dropbox-இன் சொந்த அமைப்புகளை சமரசம் செய்யும் யாரும், உங்கள் ஃபைல் உள்ளடக்கத்தை அணுக முடியும் — உண்மையான end-to-end encrypted சேவையைப் போலல்லாமல்.",
+    },
+    pros: [
+      { en: "Two-factor authentication is available, including physical security keys (U2F), not just SMS or app-based codes", ta: "SMS அல்லது ஆப்-அடிப்படையிலான குறியீடுகள் மட்டுமல்லாமல், பிசிக்கல் செக்யூரிட்டி கீகள் (U2F) உட்பட இரு-காரணி அங்கீகாரம் கிடைக்கிறது" },
+      { en: "Shared links can be password-protected and set to expire automatically", ta: "பகிரப்பட்ட லிங்க்குகளை பாஸ்வேர்டு-பாதுகாக்கலாம், தானாக காலாவதியாகும்படி அமைக்கலாம்" },
+      { en: "Automated dark-web monitoring alerts you if your Dropbox credentials show up in a breach elsewhere", ta: "உங்கள் Dropbox நற்சான்றிதழ்கள் வேறு எங்காவது ஒரு மீறலில் தோன்றினால் தானியங்கி டார்க்-வெப் கண்காணிப்பு உங்களை எச்சரிக்கிறது" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "A 2012 breach exposed more than 68 million account emails and hashed passwords, only publicly disclosed in 2016 — traced to a Dropbox employee reusing a password stolen in the unrelated 2012 LinkedIn breach", ta: "2012 மீறல் 68 மில்லியனுக்கும் அதிகமான கணக்கு மின்னஞ்சல்கள், ஹாஷ் செய்யப்பட்ட பாஸ்வேர்டுகளை வெளிப்படுத்தியது, 2016-ல் மட்டுமே பொதுவில் வெளிப்படுத்தப்பட்டது — தொடர்பில்லாத 2012 LinkedIn மீறலில் திருடப்பட்ட பாஸ்வேர்டை மீண்டும் பயன்படுத்திய Dropbox ஊழியர் ஒருவரிடம் இது கண்டறியப்பட்டது" } },
+      { severity: "medium", text: { en: "Dropbox does not offer end-to-end encryption by default, meaning Dropbox itself can technically access your file contents, unlike zero-knowledge alternatives such as Proton Drive or Filen", ta: "Dropbox இயல்பாக end-to-end encryption வழங்குவதில்லை, அதாவது Proton Drive அல்லது Filen போன்ற zero-knowledge மாற்றுகளைப் போலல்லாமல், Dropbox-ஏ தொழில்நுட்ப ரீதியாக உங்கள் ஃபைல் உள்ளடக்கத்தை அணுக முடியும்" } },
+      { severity: "low", text: { en: "Dropbox shares data with named third parties, including OpenAI, to power AI search and assistant features — opt-out specifics vary by feature", ta: "AI தேடல் மற்றும் உதவியாளர் அம்சங்களை இயக்க OpenAI உட்பட பெயரிடப்பட்ட மூன்றாம் தரப்பினருடன் Dropbox தரவைப் பகிர்கிறது — ஆப்ட்-அவுட் விவரங்கள் அம்சத்தைப் பொறுத்து மாறுபடும்" } },
+    ],
+    verdict: {
+      en: "Dropbox's account-security features are genuinely solid, but the underlying architecture means you're trusting Dropbox itself with your file contents, not just trusting them not to get hacked. For anything sensitive, a zero-knowledge alternative is a meaningfully different privacy posture, not just a marketing difference.",
+      ta: "Dropbox-இன் கணக்கு-பாதுகாப்பு அம்சங்கள் உண்மையிலேயே உறுதியானவை, ஆனால் அடிப்படை கட்டமைப்பு என்னவென்றால், Dropbox ஹேக் செய்யப்படாது என்று மட்டும் நம்பவில்லை, உங்கள் ஃபைல் உள்ளடக்கத்தையே Dropbox-இடம் நம்புகிறீர்கள். முக்கியமான எதற்கும், ஒரு zero-knowledge மாற்று ஒரு மார்க்கெட்டிங் வேறுபாடு மட்டுமல்ல, அர்த்தமுள்ள வேறுபட்ட தனியுரிமை நிலைப்பாடு.",
     },
   },
 ];

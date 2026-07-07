@@ -66,6 +66,33 @@
   of "opt-out doesn't cover safety-flagged content" carve-out independently
   at Google, OpenAI, and Anthropic — genuinely useful pattern-level insight
   that a single-entity review wouldn't surface.
+## /policies — OnePlus, Vivo, OPPO, Dropbox (added post-v1, round 3)
+
+- **OnePlus, Vivo, OPPO grouped honestly as one BBK-family story, not three
+  independent ones.** All three share a parent conglomerate (BBK
+  Electronics) and were named together in the same 2021 Indian IT Ministry
+  data-practice notices and the same ₹6,500+ crore tax investigation.
+  OnePlus has its own distinct, well-sourced 2017 data-collection
+  controversy (Android Authority, BGR, Digital Trends); Vivo and OPPO do
+  not have comparably specific technical findings in what I could verify,
+  so their entries are honest about that — cons are framed as "financial/
+  regulatory scrutiny, not a confirmed data-privacy breach" rather than
+  inflated to match OnePlus's or Xiaomi's severity. Each entry's `eulaNote`
+  says this explicitly rather than let three separate accordion entries
+  imply three unrelated companies.
+- **Added a `cloud-storage` category for Dropbox** — the first cloud-only
+  entry (Proton Drive/Filen/Nextcloud already exist as recommendations on
+  `/tools`, but hadn't been reviewed here). Verified the well-documented
+  2012 breach (68M accounts, disclosed 2016, attacker later convicted) and
+  the fact that Dropbox does not offer end-to-end encryption by default —
+  confirmed via a live fetch of Dropbox's actual Terms of Service page,
+  not assumed.
+- Vivo's canonical privacy URL (`vivo.com/global/about-vivo/privacy-policy`)
+  redirects through a client-rendered country-selector page that this
+  session's fetch tool couldn't execute — the redirect target itself
+  (`privacy.vivo.com`) is genuinely Vivo's own domain, so the URL is real
+  and will work in an actual browser; it just couldn't be content-verified
+  the way every other URL on this page was.
 - New URLs added: Zoom (`zoom.com/en/trust/privacy/privacy-statement`,
   `zoom.com/en/trust/terms`), OpenAI/ChatGPT (`openai.com/policies/
   row-privacy-policy`, `openai.com/policies/row-terms-of-use` — the
