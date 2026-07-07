@@ -37,7 +37,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <section className="mt-10 rounded-xl border border-accent/40 bg-accent/10 p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-          <ShieldAlert className="size-5 text-amber-700 dark:text-amber-400" aria-hidden />
+          <ShieldAlert className="size-5 text-amber-800 dark:text-amber-400" aria-hidden />
           {t("notAbsolutistTitle")}
         </h2>
         <p className="mt-3 leading-relaxed text-foreground/90">{t("notAbsolutistBody")}</p>

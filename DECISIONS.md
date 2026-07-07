@@ -69,6 +69,19 @@ is recorded below, newest last.
   consistent and plausible rather than inventing unverifiable personal
   specifics (serial numbers, dates, etc.) — the site owner should edit it
   to match their actual day-to-day setup before launch.
+- **hreflang alternates only cover the root, not every path.** I tried
+  computing correct per-page `alternates.languages` (e.g. `/ta/guides/x` as
+  the Tamil alternate of `/en/guides/x`) via a middleware-injected
+  `x-pathname` header read through `next/headers()` in the root layout's
+  `generateMetadata`. Confirmed by build output that this opts every route
+  out of static generation (`●` SSG → `ƒ` dynamic site-wide) — a much
+  larger regression against the brief's static-generation/performance goal
+  than the SEO gain is worth. Reverted. `sitemap.xml` still lists every
+  locale variant of every path, so search engines can discover the en/ta
+  pairs that way instead. Correct per-page hreflang would need either
+  per-page `generateMetadata` overrides (one per route, ~10 files) or a
+  static path-to-alternate lookup table — worth doing as a follow-up, not
+  worth the dynamic-rendering regression to do generically right now.
 - Tool picks in `/tools` are chosen against the brief's own stated criteria
   (open source preferred, no ad-based business model, honest about limits,
   UPI-payable/no-foreign-card-required for India) using publicly known,

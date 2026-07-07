@@ -27,7 +27,6 @@ type Step = "intro" | "questions" | "result";
 
 export function QuizApp() {
   const t = useTranslations("quiz");
-  const escapeLevelsT = useTranslations("escapeLevels");
   const locale = useLocale() as Locale;
 
   const [step, setStep] = useState<Step>("intro");

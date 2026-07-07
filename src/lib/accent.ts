@@ -18,7 +18,7 @@ export const ACCENT_CLASSES: Record<
   },
   amber: {
     bg: "bg-accent/15",
-    text: "text-amber-700 dark:text-amber-400",
+    text: "text-amber-800 dark:text-amber-400",
     border: "border-accent/40",
     ring: "ring-accent/50",
   },

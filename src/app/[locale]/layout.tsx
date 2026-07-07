@@ -31,9 +31,6 @@ export async function generateMetadata({
     description:
       "Keep Everything Yours. Step-by-step guides to escape Big Tech surveillance — bilingual, India-first, and honest about what privacy can and can't do.",
     metadataBase: new URL(`https://${siteConfig.domain}`),
-    alternates: {
-      languages: { en: "/en", ta: "/ta" },
-    },
     openGraph: {
       siteName: t("siteName"),
       locale: locale === "ta" ? "ta_IN" : "en_IN",
