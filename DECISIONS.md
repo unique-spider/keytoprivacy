@@ -82,6 +82,17 @@ is recorded below, newest last.
   per-page `generateMetadata` overrides (one per route, ~10 files) or a
   static path-to-alternate lookup table — worth doing as a follow-up, not
   worth the dynamic-rendering regression to do generically right now.
+- **Removed `sonner`/`next-themes`/`rehype-autolink-headings`.** `shadcn init`
+  auto-installed a Toaster (sonner + next-themes for its color-scheme sync)
+  that was mounted in the root layout but never triggered anywhere —
+  shipping unused JS to every page. Removed the mount, the component, and
+  both packages. `rehype-autolink-headings` was installed anticipating
+  clickable heading anchors but never wired in once the custom TOC
+  component covered that need; removed rather than left as dead weight.
+  `npm audit` flags a moderate PostCSS advisory nested inside Next.js's own
+  bundled tooling; the suggested fix downgrades Next to a 9.x canary, which
+  is a worse outcome for a build-time-only, non-user-input CSS processor —
+  left as a known, non-actionable transitive advisory.
 - Tool picks in `/tools` are chosen against the brief's own stated criteria
   (open source preferred, no ad-based business model, honest about limits,
   UPI-payable/no-foreign-card-required for India) using publicly known,

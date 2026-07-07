@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { routing } from "@/i18n/routing";
@@ -88,7 +87,6 @@ export default async function LocaleLayout({
               {children}
             </main>
             <Footer />
-            <Toaster />
           </TooltipProvider>
         </NextIntlClientProvider>
       </body>
