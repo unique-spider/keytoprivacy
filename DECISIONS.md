@@ -1,0 +1,71 @@
+# Decisions & Assumptions Log
+
+Per the build brief's quality rule ("ask zero questions; log assumptions here"),
+every place where the brief was ambiguous or where I substituted a fixed choice
+is recorded below, newest last.
+
+## Stack substitutions
+
+- **Contentlayer → next-mdx-remote + gray-matter.** Contentlayer is
+  unmaintained (no releases addressing Next.js 15/16 App Router changes) and
+  the brief itself lists `next-mdx-remote` as an accepted alternative. Guides
+  live as `.mdx` files under `src/content/guides/<locale>/*.mdx`, parsed with
+  `gray-matter` for frontmatter and rendered with `next-mdx-remote/rsc`.
+- **Next.js version: 16.x / React 19, not pinned to "14+".** `create-next-app`
+  installed the current stable release, which satisfies "14+" as a floor, not
+  a ceiling. No App Router APIs used are 14-only.
+- **"Static export where possible" interpreted as static generation (SSG via
+  `generateStaticParams`), not literal `output: 'export'`.** next-intl's
+  locale routing relies on middleware (locale detection + redirect from `/`
+  to `/en`), which is incompatible with Next's fully static `export` mode.
+  Content pages (guides, escape levels, tools, etc.) are still statically
+  generated at build time and served from Vercel's edge/CDN — the perf
+  characteristic the brief wants — while retaining middleware for locale
+  negotiation. Revisit only if the host ever needs to move off Vercel to a
+  pure static file server.
+- **Fonts: Inter (Latin) + Noto Sans Tamil via `next/font/google`.** This
+  downloads and self-hosts the font files at *build time*; there are zero
+  runtime requests to Google Fonts' CDN, so the "no third-party requests at
+  runtime" constraint holds. This matches the brief's own instruction
+  ("Self-hosted via next/font").
+
+## Deferred to their stated phase (not skipped)
+
+- GitHub repo creation, Vercel project connection, and keytoprivacy.org DNS
+  are external/shared-system actions (Phase 4 per the brief). The repo is
+  built and commit-ready on a local feature branch; creating remotes,
+  connecting Vercel, and touching DNS will be done with explicit user
+  confirmation, since these are hard-to-reverse / outward-facing actions.
+- Buttondown email capture, self-hosted Umami, and the Tamil handbook PDF are
+  explicitly Phase 4 "post-v1" items in the brief and are not built in this
+  pass.
+
+## Content
+
+- Tamil translations for guides 4–6, and for all pages beyond the quiz
+  strings + guides 1–3, are left as English with a visible "translation
+  coming" banner (per IA spec: "never a 404"), since the brief only requires
+  guides 1–3 in Tamil for v1 "definition of done".
+- **Dark mode has no persistence.** The hard constraint list only allows
+  storage for quiz progress (IndexedDB) and language preference — theme is
+  not in that list. Rather than quietly using `localStorage` like most
+  dark-mode implementations (incl. `next-themes`), the toggle reflects
+  `prefers-color-scheme` on load via an inline first-party script (no
+  storage, no flash-of-wrong-theme) and a manual toggle holds only in React
+  state for that session. Reloading returns to the system default. This is
+  a direct, literal reading of the constraint, and doubles as a small proof
+  of the "we don't stash things about you" claim.
+- **YouTube channel URL left blank in `src/data/site-config.ts`.** I don't
+  have a confirmed real URL for the KEY to Privacy channel and won't guess
+  one — fabricating a live external link risks pointing at the wrong
+  channel. The Header/Footer "Watch the channel" link only renders when this
+  field is non-empty. Fill it in before launch. The GitHub URL uses the
+  `unique-spider` account the brief itself specified, so that one is not a
+  guess.
+- Tool picks in `/tools` are chosen against the brief's own stated criteria
+  (open source preferred, no ad-based business model, honest about limits,
+  UPI-payable/no-foreign-card-required for India) using publicly known,
+  verifiable facts about each product as of 2025 (e.g. licensing model,
+  payment methods). No unverifiable claims (e.g. exact pricing that changes
+  often) are hard-coded as absolute; prices are described as "from ₹X" or
+  "free" where that is stable.

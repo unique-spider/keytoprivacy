@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { setRequestLocale, getTranslations } from "next-intl/server";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/sonner";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { routing } from "@/i18n/routing";
+import { inter, notoSansTamil } from "@/lib/fonts";
+import { siteConfig } from "@/data/site-config";
+import "../globals.css";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "common" });
+
+  return {
+    title: {
+      default: `${t("siteName")} — ${t("tagline")}`,
+      template: `%s — ${t("siteName")}`,
+    },
+    description:
+      "Keep Everything Yours. Step-by-step guides to escape Big Tech surveillance — bilingual, India-first, and honest about what privacy can and can't do.",
+    metadataBase: new URL(`https://${siteConfig.domain}`),
+    alternates: {
+      languages: { en: "/en", ta: "/ta" },
+    },
+    openGraph: {
+      siteName: t("siteName"),
+      locale: locale === "ta" ? "ta_IN" : "en_IN",
+      type: "website",
+    },
+  };
+}
+
+const THEME_INIT_SCRIPT = `
+  try {
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', prefersDark);
+  } catch (e) {}
+`;
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  setRequestLocale(locale);
+  const t = await getTranslations("common");
+
+  return (
+    <html
+      lang={locale}
+      className={`${inter.variable} ${notoSansTamil.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <NextIntlClientProvider>
+          <TooltipProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            >
+              {t("skipToContent")}
+            </a>
+            <Header />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <Toaster />
+          </TooltipProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

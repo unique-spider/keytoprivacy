@@ -1,0 +1,48 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { Logo } from "@/components/brand/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { MobileNav } from "@/components/layout/mobile-nav";
+import { Button } from "@/components/ui/button";
+
+export async function Header() {
+  const t = await getTranslations("nav");
+
+  const links = [
+    { href: "/escape", label: t("escape") },
+    { href: "/guides", label: t("guides") },
+    { href: "/tools", label: t("tools") },
+    { href: "/my-setup", label: t("mySetup") },
+    { href: "/about", label: t("about") },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2 shrink-0" aria-label={t("home")}>
+          <Logo size="md" withWordmark />
+        </Link>
+
+        <nav aria-label={t("menu")} className="hidden lg:flex items-center gap-1">
+          {links.map((link) => (
+            <Button key={link.href} variant="ghost" asChild size="sm">
+              <Link href={link.href}>{link.label}</Link>
+            </Button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <div className="hidden sm:block">
+            <LanguageSwitcher label={t("language")} />
+          </div>
+          <ThemeToggle label={t("toggleTheme")} />
+          <Button asChild size="sm" className="hidden md:inline-flex">
+            <Link href="/quiz">{t("quiz")}</Link>
+          </Button>
+          <MobileNav links={links} quizLabel={t("quiz")} languageLabel={t("language")} menuLabel={t("menu")} />
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,73 @@
+---
+title: "App permissions audit on Android"
+description: "Twenty minutes to find out which apps have been quietly holding your mic, camera, and location — and take it back."
+level: 1
+topics: ["permissions", "phone OS"]
+updated: "2026-07-06"
+changelog:
+  - date: "2026-07-06"
+    note: "Initial publish."
+---
+
+Most permission grants happen once, during setup, and are never looked at
+again. Apps rarely lose access on their own — they just quietly keep it.
+This is the guide for actually looking.
+
+## Step 1 — Open the permission manager
+
+On most Android phones: **Settings → Privacy → Permission manager** (on
+some phones it's **Settings → Apps → Permissions**). This shows every
+permission type, and every app that has been granted it — the reverse
+lookup is more useful than going app-by-app.
+
+## Step 2 — Go through the high-value permissions first
+
+In this order, since these are the ones worth the most to an app that
+doesn't need them:
+
+1. **Location** — ask yourself, for each app listed: does this app *need*
+   to know where I am to do its job? A flashlight app or a game does not.
+   A maps or food-delivery app does. Set anything unnecessary to **Deny**,
+   and for apps that only occasionally need it, choose **Ask every time**
+   or **Only while using the app** instead of **Allow all the time**.
+2. **Microphone** and **Camera** — same logic. Very few apps genuinely
+   need always-on access; most only need it when you actively use a
+   feature.
+3. **Contacts** — a huge number of apps request this to "find your
+   friends," which mostly means uploading your entire contact list to
+   their servers. Deny unless the app's core purpose requires it.
+4. **SMS** — extremely sensitive on Android, since OTPs arrive by SMS.
+   Very few apps have a legitimate reason to read your messages.
+
+## Step 3 — Turn off "Allow all the time" wherever it isn't needed
+
+Android's newer versions distinguish between "always," "only while using
+the app," and "ask every time." Most apps only genuinely need the middle
+option. Go back through Location specifically and downgrade anything set
+to "all the time" that doesn't run in the background for a real reason
+(e.g., a fitness tracker mid-run is a legitimate reason; a shopping app is
+not).
+
+<IndiaNote>
+Several UPI and e-commerce apps in India request Contacts and SMS
+permissions during onboarding, framed as needed for "auto-detecting" your
+number or "finding friends who use the app." In almost every case these
+are optional, not required for the app's core payment function — you can
+deny them and the app still works.
+</IndiaNote>
+
+## Step 4 — Make this a quarterly habit
+
+New apps ask for permissions at install time; old apps sometimes add new
+permission requests after an update. A five-minute check every few months
+catches drift before it becomes years of quiet access.
+
+## What this does and doesn't do
+
+This removes permissions apps don't need for their actual function,
+closing off background collection you never consciously agreed to. It
+does **not** stop an app from collecting data through means that don't
+require an Android permission at all (e.g., what you type inside the app,
+or what you search inside it) — that's a business-model question about
+the app itself, which is what [Level 2](/escape/level-2) and the
+[/tools](/tools) page help you think through when choosing apps.
