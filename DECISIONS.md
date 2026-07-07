@@ -1,5 +1,41 @@
 # Decisions & Assumptions Log
 
+## /policies — third-party policy reviews (added post-v1)
+
+- **Content is grounded in live web research, not training-data memory.**
+  Every fact in `src/data/policy-reviews.ts` (fine amounts, regulator names,
+  dates, feature names) was checked against primary sources (official FTC/
+  CNIL/DPC/Irish DPC press releases where available) or credible reporting
+  (Reuters, TechCrunch, Forbes, MediaNama, LiveLaw) via live search — this
+  matters more here than anywhere else on the site since it's quasi-legal
+  content. Anything the research couldn't pin down with confidence (e.g. an
+  exact "policy last updated" date, or a specific retention period) was
+  deliberately left out of the copy rather than guessed.
+- **`lastReviewed` is our review date, not the company's.** Every entry
+  shows "We reviewed this on [date]" — this is honest about what we
+  actually know (when *we* checked) rather than implying we track each
+  company's own revision history in real time. The disclaimer banner at
+  the top of the page says outright that policies change and links to the
+  live official version for each entity, since a screenshot/summary of a
+  privacy policy ages badly by design.
+- **Accordion content must stay in server-rendered HTML, not just the RSC
+  hydration payload.** Initially the shadcn/Base UI `Accordion`'s closed
+  panels rendered nothing into the static HTML (only into the JS payload
+  used for hydration) — confirmed by curling the built page and finding
+  outbound policy links only inside a `<script>` tag, not as real `<a>`
+  tags. Fixed by adding `hiddenUntilFound` to the `Accordion` root (both
+  here and on the guide changelog accordion, which had the same bug) —
+  Base UI keeps the content mounted in the DOM and uses the native
+  `hidden="until-found"` semantics instead of unmounting it, so search
+  crawlers and view-source both see the actual review text and links.
+- Companies/apps covered: Google, Apple, Samsung, Xiaomi (OS & ecosystem);
+  WhatsApp, Instagram, Facebook (messaging & social); Microsoft
+  (productivity); Amazon (shopping & voice); Truecaller, PhonePe
+  (India-specific). Picked to match the exact apps/services already
+  referenced across the quiz questions and guides, rather than an
+  arbitrary "top N companies" list.
+
+
 Per the build brief's quality rule ("ask zero questions; log assumptions here"),
 every place where the brief was ambiguous or where I substituted a fixed choice
 is recorded below, newest last.

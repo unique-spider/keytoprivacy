@@ -1,0 +1,342 @@
+import type { Localized } from "./escape-levels";
+
+export type PolicyCategory =
+  | "os-ecosystem"
+  | "messaging-social"
+  | "productivity"
+  | "shopping-voice"
+  | "india-apps";
+
+export const POLICY_CATEGORY_LABELS: Record<PolicyCategory, Localized> = {
+  "os-ecosystem": { en: "Phone OS & Ecosystem", ta: "மொபைல் OS & இயற்சூழல்" },
+  "messaging-social": { en: "Messaging & Social", ta: "மெசேஜிங் & சமூக ஊடகம்" },
+  productivity: { en: "Productivity", ta: "உற்பத்தித்திறன்" },
+  "shopping-voice": { en: "Shopping & Voice Assistants", ta: "ஷாப்பிங் & குரல் உதவியாளர்" },
+  "india-apps": { en: "India-specific Apps", ta: "இந்திய-குறிப்பிட்ட ஆப்கள்" },
+};
+
+export type PolicyReview = {
+  id: string;
+  name: string;
+  category: PolicyCategory;
+  privacyUrl: string;
+  termsUrl: string;
+  lastReviewed: string;
+  summary: Localized;
+  eulaNote: Localized;
+  pros: Localized[];
+  cons: Localized[];
+  verdict: Localized;
+};
+
+export const policyReviews: PolicyReview[] = [
+  {
+    id: "google",
+    name: "Google",
+    category: "os-ecosystem",
+    privacyUrl: "https://policies.google.com/privacy",
+    termsUrl: "https://policies.google.com/terms",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Since a 2012 policy consolidation, Google combines what it learns about you across Search, Gmail, YouTube, Android, Maps, and Chrome into one profile, and uses that combined picture to personalize both search results and ads.",
+      ta: "2012-ல் ஒரு கொள்கை ஒருங்கிணைப்புக்குப் பிறகு, Google உங்களைப் பற்றி Search, Gmail, YouTube, Android, Maps, Chrome ஆகியவற்றில் அறிவதை ஒரே சுயவிவரமாக இணைக்கிறது, இந்த இணைந்த படத்தைப் பயன்படுத்தி தேடல் முடிவுகளையும் விளம்பரங்களையும் தனிப்பயனாக்குகிறது.",
+    },
+    eulaNote: {
+      en: "Google's own policy text says it lets \"specific partners collect information from your browser or device for advertising and measurement purposes using their own cookies\" — the sharing isn't limited to Google's ads alone.",
+      ta: "Google-இன் சொந்த கொள்கை உரை, \"குறிப்பிட்ட பங்குதாரர்கள் தங்கள் சொந்த குக்கீகளைப் பயன்படுத்தி விளம்பரம் மற்றும் அளவீட்டு நோக்கங்களுக்காக உங்கள் பிரௌசர் அல்லது சாதனத்திலிருந்து தகவலைச் சேகரிக்க\" அனுமதிக்கிறது என்று கூறுகிறது — பகிர்வு Google-இன் விளம்பரங்களுக்கு மட்டும் மட்டுப்படுத்தப்படவில்லை.",
+    },
+    pros: [
+      { en: "Google Takeout lets you export a full copy of your data across almost every service in one place", ta: "Google Takeout கிட்டத்தட்ட ஒவ்வொரு சேவையிலும் உள்ள உங்கள் தரவின் முழு நகலை ஒரே இடத்தில் ஏற்றுமதி செய்ய அனுமதிக்கிறது" },
+      { en: "Auto-delete settings let you cap how long search, location, and YouTube history are kept (3 or 18 months)", ta: "தானியங்கி-நீக்க அமைப்புகள் தேடல், இருப்பிடம், YouTube வரலாறு எவ்வளவு காலம் வைக்கப்படும் என்பதை (3 அல்லது 18 மாதங்கள்) கட்டுப்படுத்த அனுமதிக்கின்றன" },
+      { en: "Ad personalization explicitly excludes sensitive categories like race, religion, sexual orientation, and health", ta: "விளம்பர தனிப்பயனாக்கம் இனம், மதம், பாலியல் நோக்குநிலை, ஆரோக்கியம் போன்ற முக்கியமான வகைகளை வெளிப்படையாக விலக்குகிறது" },
+    ],
+    cons: [
+      { en: "The cross-service data combination has no full opt-out — it's been the default since 2012", ta: "குறுக்கு-சேவை தரவு இணைப்புக்கு முழு ஆப்ட்-அவுட் இல்லை — 2012 முதல் இது இயல்பானதாக உள்ளது" },
+      { en: "Fined €50M (2019), €150M (2021), and €325M (2025) by France's CNIL over consent and cookie violations, including ads inserted into Gmail", ta: "Gmail-இல் விளம்பரங்கள் செருகப்பட்டதற்கு உட்பட ஒப்புதல் மற்றும் குக்கீ மீறல்களுக்காக பிரான்சின் CNIL €50M (2019), €150M (2021), €325M (2025) அபராதம் விதித்தது" },
+      { en: "Fined $170M by the FTC/New York (2019) for collecting children's data on YouTube without parental consent", ta: "பெற்றோர் ஒப்புதல் இல்லாமல் YouTube-இல் குழந்தைகளின் தரவைச் சேகரித்ததற்காக FTC/நியூயார்க் (2019) $170M அபராதம் விதித்தது" },
+    ],
+    verdict: {
+      en: "If you use any Google product, assume they see the whole picture, not just that one app. Their export and delete tools are genuinely good — the underlying business model of combining everything isn't going away because you asked nicely.",
+      ta: "நீங்கள் எந்த Google தயாரிப்பையும் பயன்படுத்தினால், அவர்கள் ஒரு ஆப்பை மட்டும் அல்ல, முழுப் படத்தையும் பார்க்கிறார்கள் என்று கருதுங்கள். அவர்களின் ஏற்றுமதி மற்றும் நீக்கும் கருவிகள் உண்மையிலேயே நல்லவை — எல்லாவற்றையும் இணைக்கும் அடிப்படை வணிக மாதிரி நீங்கள் கேட்டதால் மாறிவிடாது.",
+    },
+  },
+  {
+    id: "apple",
+    name: "Apple",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.apple.com/legal/privacy/en-ww/",
+    termsUrl: "https://www.apple.com/legal/sla/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Apple runs its own ad business but says it doesn't sell personal data and doesn't track you across other companies' apps for its own ads. Its App Tracking Transparency (ATT) feature, launched in 2021, forces every other app to ask your permission before tracking you across apps.",
+      ta: "Apple தன் சொந்த விளம்பர வணிகத்தை நடத்துகிறது, ஆனால் தனிப்பட்ட தரவை விற்பதில்லை என்றும் தன் விளம்பரங்களுக்காக மற்ற நிறுவனங்களின் ஆப்களில் உங்களைக் கண்காணிப்பதில்லை என்றும் கூறுகிறது. 2021-ல் தொடங்கப்பட்ட App Tracking Transparency (ATT) அம்சம், மற்ற ஒவ்வொரு ஆப்பையும் ஆப்கள் முழுவதும் உங்களைக் கண்காணிப்பதற்கு முன் உங்கள் அனுமதியைக் கேட்க வைக்கிறது.",
+    },
+    eulaNote: {
+      en: "Apple has no single \"Terms of Service\" like Google — the license terms are split across several documents (App Store, iCloud, software license) depending on what you're actually using.",
+      ta: "Google-ஐப் போல Apple-க்கு ஒரே \"சேவை விதிமுறைகள்\" இல்லை — நீங்கள் உண்மையில் என்ன பயன்படுத்துகிறீர்கள் என்பதைப் பொறுத்து உரிம விதிமுறைகள் பல ஆவணங்களில் (App Store, iCloud, மென்பொருள் உரிமம்) பிரிக்கப்பட்டுள்ளன.",
+    },
+    pros: [
+      { en: "App Tracking Transparency made cross-app tracking an explicit ask, not a silent default, across the entire App Store", ta: "App Tracking Transparency, முழு App Store முழுவதும் குறுக்கு-ஆப் கண்காணிப்பை ஒரு அமைதியான இயல்பாக அல்ல, ஒரு வெளிப்படையான கோரிக்கையாக மாற்றியது" },
+      { en: "States it does not sell personal data and does not use its own ad identifier to track you across other apps", ta: "தனிப்பட்ட தரவை விற்பதில்லை என்றும் மற்ற ஆப்களில் உங்களைக் கண்காணிக்க தன் சொந்த விளம்பர அடையாளத்தைப் பயன்படுத்துவதில்லை என்றும் கூறுகிறது" },
+    ],
+    cons: [
+      { en: "France's antitrust regulator fined Apple €150M (2025) for making ATT's consent flow needlessly harder for competing apps than for Apple's own", ta: "போட்டி ஆப்களுக்கு ATT-இன் ஒப்புதல் செயல்முறையை Apple-இன் சொந்த ஆப்களை விட தேவையின்றி கடினமாக்கியதற்காக பிரான்சின் போட்டி ஒழுங்குமுறையாளர் Apple-க்கு €150M (2025) அபராதம் விதித்தார்" },
+      { en: "France's CNIL fined Apple €8M (2022) because App Store ad-personalization IDs were on by default without valid consent", ta: "App Store விளம்பர-தனிப்பயனாக்க ஐடிகள் சரியான ஒப்புதல் இல்லாமல் இயல்பாகவே இயங்கியதற்காக பிரான்சின் CNIL Apple-க்கு €8M (2022) அபராதம் விதித்தது" },
+    ],
+    verdict: {
+      en: "Apple's privacy marketing is mostly earned — but \"we block other trackers\" and \"we compete fairly with those trackers\" turned out to be two separate promises, and regulators caught Apple breaking the second one.",
+      ta: "Apple-இன் தனியுரிமை மார்க்கெட்டிங் பெரும்பாலும் தகுதியானது — ஆனால் \"நாங்கள் மற்ற டிராக்கர்களைத் தடுக்கிறோம்\" மற்றும் \"அந்த டிராக்கர்களுடன் நியாயமாக போட்டியிடுகிறோம்\" என்பவை இரண்டு தனித் தனி வாக்குறுதிகள் என்று தெரிந்தது, இரண்டாவதை Apple மீறியதை ஒழுங்குமுறையாளர்கள் பிடித்தனர்.",
+    },
+  },
+  {
+    id: "samsung",
+    name: "Samsung",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.samsung.com/us/account/privacy-policy/",
+    termsUrl: "https://www.samsung.com/us/support/legal/LGL10000282/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Samsung combines data across your Samsung Account, devices, and services, and — if you opt in to \"Improve personalized ads with Samsung account data\" — Samsung Ads can use your app usage, search terms, and browsing history to personalize ads.",
+      ta: "Samsung உங்கள் Samsung Account, சாதனங்கள், சேவைகள் முழுவதும் தரவை இணைக்கிறது, மேலும் \"Samsung account தரவுடன் தனிப்பயனாக்கப்பட்ட விளம்பரங்களை மேம்படுத்து\" என்பதற்கு நீங்கள் ஒப்புக்கொண்டால், Samsung Ads உங்கள் ஆப் பயன்பாடு, தேடல் சொற்கள், உலாவல் வரலாற்றைப் பயன்படுத்தி விளம்பரங்களைத் தனிப்பயனாக்கலாம்.",
+    },
+    eulaNote: {
+      en: "Samsung's own policy text acknowledges this ad-data sharing \"may constitute a sale\" under US state privacy laws — a rare moment of a company naming the practice plainly in its own document.",
+      ta: "இந்த விளம்பர-தரவு பகிர்வு US மாநில தனியுரிமைச் சட்டங்களின் கீழ் \"ஒரு விற்பனையை உருவாக்கக்கூடும்\" என்று Samsung-இன் சொந்த கொள்கை உரையே ஒப்புக்கொள்கிறது — ஒரு நிறுவனம் தன் சொந்த ஆவணத்திலேயே இந்த நடைமுறையை வெளிப்படையாகக் குறிப்பிடும் அரிய தருணம்.",
+    },
+    pros: [
+      { en: "A dedicated \"Do Not Sell or Share My Personal Information\" toggle exists on Galaxy phones and Samsung TVs", ta: "Galaxy மொபைல்கள் மற்றும் Samsung TV-களில் \"என் தனிப்பட்ட தகவலை விற்காதே/பகிராதே\" என்ற தனி டாகிள் உள்ளது" },
+      { en: "Advertising ID reset and a self-service Privacy Rights Portal for data access requests", ta: "விளம்பர ஐடி மறுஅமைப்பு மற்றும் தரவு அணுகல் கோரிக்கைகளுக்கான சுயசேவை தனியுரிமை உரிமைகள் போர்ட்டல்" },
+    ],
+    cons: [
+      { en: "In 2015, Samsung's own Smart TV privacy policy warned that spoken words picked up by voice recognition \"will be among the data captured and transmitted to a third party\" (Nuance) — the wording was removed only after public backlash", ta: "2015-ல், Samsung-இன் சொந்த Smart TV தனியுரிமைக் கொள்கை, குரல் அங்கீகாரத்தால் பிடிக்கப்படும் பேசப்பட்ட வார்த்தைகள் \"ஒரு மூன்றாம் தரப்புக்கு (Nuance) பிடிக்கப்பட்டு அனுப்பப்படும் தரவில் இருக்கும்\" என்று எச்சரித்தது — பொது எதிர்ப்புக்குப் பிறகுதான் அந்த வார்த்தைகள் நீக்கப்பட்டன" },
+      { en: "A researcher later found not all voice recordings sent to that third party were encrypted, despite earlier claims that they were", ta: "முன்பு உரிமைகோரப்பட்ட போதிலும், அந்த மூன்றாம் தரப்புக்கு அனுப்பப்பட்ட அனைத்து குரல் பதிவுகளும் என்க்ரிப்ட் செய்யப்படவில்லை என்று ஒரு ஆராய்ச்சியாளர் பின்னர் கண்டறிந்தார்" },
+    ],
+    verdict: {
+      en: "The 2015 TV incident is a decade old and the wording was fixed — but it's a useful reminder to actually read what a \"smart\" device's microphone feature agrees to on your behalf. Third-party processing of voice data is still completely normal industry practice today.",
+      ta: "2015 TV சம்பவம் ஒரு தசாப்தம் பழையது, வார்த்தைகளும் சரி செய்யப்பட்டன — ஆனால் ஒரு \"ஸ்மார்ட்\" சாதனத்தின் மைக்ரோஃபோன் அம்சம் உங்களுக்காக என்ன ஒப்புக்கொள்கிறது என்பதை உண்மையில் படிக்க வேண்டியதன் அவசியத்தை இது நினைவூட்டுகிறது. குரல் தரவை மூன்றாம் தரப்பினர் செயலாக்குவது இன்றும் தொழில்துறையில் முற்றிலும் இயல்பான நடைமுறையாகவே உள்ளது.",
+    },
+  },
+  {
+    id: "xiaomi",
+    name: "Xiaomi (Mi / Redmi)",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.mi.com/in/about/privacy/",
+    termsUrl: "https://www.mi.com/in/about/privacy/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Xiaomi's MIUI/HyperOS phones ship with a full suite of first-party apps — browser, cloud, account — all signed in through one Mi Account, which makes it straightforward for usage across those apps to be linked together.",
+      ta: "Xiaomi-இன் MIUI/HyperOS மொபைல்கள் ஒரே Mi Account மூலம் உள்நுழையும் முழு முதல்-தரப்பு ஆப் தொகுப்புடன் (பிரௌசர், க்ளவுட், கணக்கு) வருகின்றன, இது அந்த ஆப்கள் முழுவதும் உள்ள பயன்பாட்டை இணைக்க எளிதாக்குகிறது.",
+    },
+    eulaNote: {
+      en: "Xiaomi states Indian users' data is stored in India-based data centers, while the company also runs data centers elsewhere for other markets.",
+      ta: "இந்திய பயனர்களின் தரவு இந்தியாவை அடிப்படையாகக் கொண்ட டேட்டா சென்டர்களில் சேமிக்கப்படுகிறது என்று Xiaomi கூறுகிறது, மற்ற சந்தைகளுக்கு நிறுவனம் வேறு இடங்களிலும் டேட்டா சென்டர்களை இயக்குகிறது.",
+    },
+    pros: [
+      { en: "After the 2020 research below went public, Xiaomi shipped an opt-out toggle for the specific browser tracking that was found — a real, if reactive, fix", ta: "கீழே உள்ள 2020 ஆராய்ச்சி வெளியானதும், கண்டறியப்பட்ட குறிப்பிட்ட பிரௌசர் கண்காணிப்புக்கு Xiaomi ஒரு ஆப்ட்-அவுட் டாகிளை வெளியிட்டது — ஒரு உண்மையான, ஆனால் எதிர்வினையான, சரிசெய்தல்" },
+    ],
+    cons: [
+      { en: "A 2020 security researcher found the default Mi Browser recorded search queries and browsing history — even in Incognito mode — and sent it to servers in Singapore and Russia, affecting apps with 15+ million downloads", ta: "இயல்பான Mi Browser தேடல் வினவல்கள் மற்றும் உலாவல் வரலாற்றை — Incognito பயன்முறையிலும் கூட — பதிவு செய்து சிங்கப்பூர் மற்றும் ரஷ்யாவில் உள்ள சர்வர்களுக்கு அனுப்பியதை 2020-ல் ஒரு பாதுகாப்பு ஆராய்ச்சியாளர் கண்டறிந்தார், இது 15+ மில்லியன் பதிவிறக்கங்கள் கொண்ட ஆப்களைப் பாதித்தது" },
+      { en: "A second researcher disputed Xiaomi's \"anonymized\" claim, showing the data was still tagged with a persistent device ID even in incognito mode", ta: "Xiaomi-இன் \"அநாமதேயமாக்கப்பட்டது\" என்ற கூற்றை இரண்டாவது ஆராய்ச்சியாளர் மறுத்தார், incognito பயன்முறையிலும் தரவு ஒரு நிலையான சாதன ஐடியுடன் குறியிடப்பட்டிருந்தது என்பதைக் காட்டினார்" },
+    ],
+    verdict: {
+      en: "If you use a Xiaomi/Redmi phone, the safest assumption is that the bundled first-party apps — the browser especially — are more invasive by default than a neutral alternative. Swapping the default browser is genuinely worth doing on these devices specifically.",
+      ta: "நீங்கள் Xiaomi/Redmi மொபைலைப் பயன்படுத்தினால், மொகுப்பாக வரும் முதல்-தரப்பு ஆப்கள் — குறிப்பாக பிரௌசர் — ஒரு நடுநிலை மாற்றை விட இயல்பாகவே அதிக ஊடுருவலானவை என்று கருதுவது பாதுகாப்பானது. இந்த சாதனங்களில் குறிப்பாக இயல்பான பிரௌசரை மாற்றுவது உண்மையிலேயே செய்யத் தகுந்தது.",
+    },
+  },
+  {
+    id: "whatsapp",
+    name: "WhatsApp",
+    category: "messaging-social",
+    privacyUrl: "https://www.whatsapp.com/legal/privacy-policy",
+    termsUrl: "https://www.whatsapp.com/legal/terms-of-service",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Messages are end-to-end encrypted by default, so WhatsApp and Meta cannot read their content. But metadata — your phone number, device info, group memberships, and usage patterns — is shared with other Meta companies to \"improve ads and product experiences.\"",
+      ta: "செய்திகள் இயல்பாகவே end-to-end encrypted, எனவே WhatsApp-ஆலும் Meta-ஆலும் அவற்றின் உள்ளடக்கத்தைப் படிக்க முடியாது. ஆனால் மெட்டாடேட்டா — உங்கள் மொபைல் எண், சாதனத் தகவல், குழு உறுப்பினர்கள், பயன்பாட்டு முறைகள் — \"விளம்பரங்கள் மற்றும் தயாரிப்பு அனுபவங்களை மேம்படுத்த\" மற்ற Meta நிறுவனங்களுடன் பகிரப்படுகிறது.",
+    },
+    eulaNote: {
+      en: "The 2021 \"accept the new terms or lose access\" policy update — the one that pushed many Indians toward Signal and Telegram — is technically still the effective, live version of this policy.",
+      ta: "2021-ல் \"புதிய விதிமுறைகளை ஏற்கவும் அல்லது அணுகலை இழக்கவும்\" என்ற கொள்கை புதுப்பிப்பு — பலரை Signal, Telegram-க்கு தள்ளியது — தொழில்நுட்ப ரீதியாக இன்னும் இந்தக் கொள்கையின் அமலான, நடப்பு பதிப்பாகவே உள்ளது.",
+    },
+    pros: [
+      { en: "End-to-end encryption is on by default for everyone, with no separate setting to turn on", ta: "இயக்க தனி செட்டிங் தேவையின்றி, அனைவருக்கும் இயல்பாகவே end-to-end encryption இயங்குகிறது" },
+      { en: "Disappearing Messages (24 hours/7 days/90 days) and 2025's Advanced Chat Privacy, which blocks exports and auto-downloads in flagged chats", ta: "மறையும் செய்திகள் (24 மணி நேரம்/7 நாட்கள்/90 நாட்கள்) மற்றும் 2025-இன் Advanced Chat Privacy, குறிக்கப்பட்ட உரையாடல்களில் ஏற்றுமதி மற்றும் தானியங்கி பதிவிறக்கத்தைத் தடுக்கிறது" },
+    ],
+    cons: [
+      { en: "Ireland's DPC fined WhatsApp €225M (2021) for failing to clearly explain its data practices to users and non-users", ta: "பயனர்கள் மற்றும் பயனர் அல்லாதவர்களுக்கு அதன் தரவு நடைமுறைகளை தெளிவாக விளக்கத் தவறியதற்காக அயர்லாந்தின் DPC WhatsApp-க்கு €225M (2021) அபராதம் விதித்தது" },
+      { en: "India's CCI fined WhatsApp ₹213.14 crore (Nov 2024) over the 2021 forced consent update; a 5-year ban on ad-data-sharing with Meta was later overturned on appeal (Nov 2025), though the fine still stands", ta: "2021 கட்டாய ஒப்புதல் புதுப்பிப்புக்காக இந்தியாவின் CCI WhatsApp-க்கு ₹213.14 கோடி (நவம்பர் 2024) அபராதம் விதித்தது; Meta-உடன் விளம்பர-தரவு பகிர்வுக்கான 5-ஆண்டு தடை பின்னர் மேல்முறையீட்டில் ரத்து செய்யப்பட்டது (நவம்பர் 2025), அபராதம் மட்டும் தொடர்கிறது" },
+    ],
+    verdict: {
+      en: "The encryption is real and it matters. But \"your messages are private\" and \"your metadata is private\" are two different claims — only the first one is actually true, and regulators in two different countries have fined Meta specifically over how honestly that distinction was communicated.",
+      ta: "என்க்ரிப்ஷன் உண்மையானது, அது முக்கியமானது. ஆனால் \"உங்கள் செய்திகள் தனிப்பட்டவை\" மற்றும் \"உங்கள் மெட்டாடேட்டா தனிப்பட்டது\" என்பவை இரண்டு வெவ்வேறு கூற்றுகள் — முதலாவது மட்டுமே உண்மையானது, அந்த வேறுபாடு எவ்வளவு நேர்மையாக தெரிவிக்கப்பட்டது என்பதற்காக இரண்டு வெவ்வேறு நாடுகளின் ஒழுங்குமுறையாளர்கள் Meta-வுக்கு அபராதம் விதித்துள்ளனர்.",
+    },
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    category: "messaging-social",
+    privacyUrl: "https://privacycenter.instagram.com/policy",
+    termsUrl: "https://help.instagram.com/termsofuse",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Instagram runs on the same unified Meta privacy policy as Facebook — data is explicitly combined across Instagram, Facebook, and Messenger for ad personalization.",
+      ta: "Instagram, Facebook-ஐப் போலவே ஒரே ஒருங்கிணைந்த Meta தனியுரிமைக் கொள்கையில் இயங்குகிறது — விளம்பர தனிப்பயனாக்கத்திற்காக Instagram, Facebook, Messenger முழுவதும் தரவு வெளிப்படையாக இணைக்கப்படுகிறது.",
+    },
+    eulaNote: {
+      en: "Instagram, Facebook, and Messenger technically share one privacy policy document — agreeing to one means agreeing to how all three handle your data together.",
+      ta: "Instagram, Facebook, Messenger தொழில்நுட்ப ரீதியாக ஒரே தனியுரிமைக் கொள்கை ஆவணத்தைப் பகிர்கின்றன — ஒன்றை ஒப்புக்கொள்வது மூன்றும் உங்கள் தரவை எப்படி ஒன்றாகக் கையாள்கின்றன என்பதை ஒப்புக்கொள்வதாகும்.",
+    },
+    pros: [
+      { en: "Teen Accounts (Sept 2024) default under-18 accounts to private, restrict who can message them, and filter sensitive content — rolled out to India in early 2025", ta: "Teen Accounts (செப்டம்பர் 2024) 18 வயதுக்குட்பட்டோரின் கணக்குகளை இயல்பாகவே தனிப்பட்டதாக்குகிறது, யார் மெசேஜ் அனுப்பலாம் என்பதைக் கட்டுப்படுத்துகிறது, முக்கியமான உள்ளடக்கத்தை வடிகட்டுகிறது — 2025 தொடக்கத்தில் இந்தியாவில் அறிமுகப்படுத்தப்பட்டது" },
+    ],
+    cons: [
+      { en: "Ireland's DPC fined Instagram €405M (2022) — the largest such fine at the time — for publicly exposing child users' contact details through a business-account feature and defaulting children's accounts to public", ta: "ஒரு பிசினஸ்-கணக்கு அம்சத்தின் மூலம் குழந்தை பயனர்களின் தொடர்பு விவரங்களை பொதுவில் வெளிப்படுத்தியதற்காகவும், குழந்தைகளின் கணக்குகளை இயல்பாகவே பொதுவானதாக அமைத்ததற்காகவும் அயர்லாந்தின் DPC Instagram-க்கு €405M (2022) — அந்த நேரத்தில் இது போன்ற மிகப்பெரிய அபராதம் — விதித்தது" },
+    ],
+    verdict: {
+      en: "Teen Accounts is a real, meaningful default-safety improvement worth knowing about if you manage a young person's account. The €405M fine over children's data being public by default shows exactly why that default mattered in the first place.",
+      ta: "நீங்கள் ஒரு இளையவரின் கணக்கை நிர்வகித்தால், Teen Accounts தெரிந்துகொள்ள வேண்டிய உண்மையான, அர்த்தமுள்ள இயல்பான-பாதுகாப்பு முன்னேற்றம். குழந்தைகளின் தரவு இயல்பாகவே பொதுவாக இருந்ததற்கான €405M அபராதம், அந்த இயல்பு ஏன் முக்கியமானது என்பதைத் துல்லியமாகக் காட்டுகிறது.",
+    },
+  },
+  {
+    id: "facebook",
+    name: "Facebook",
+    category: "messaging-social",
+    privacyUrl: "https://www.facebook.com/privacy/policy/",
+    termsUrl: "https://www.facebook.com/terms/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Facebook shares its unified privacy policy with Instagram and Messenger. In the EU, Meta introduced a \"Consent or Pay\" model in late 2023 — accept cross-service ad tracking, or pay a monthly fee to use it ad-free.",
+      ta: "Facebook தன் ஒருங்கிணைந்த தனியுரிமைக் கொள்கையை Instagram, Messenger-உடன் பகிர்கிறது. EU-இல், Meta 2023 இறுதியில் \"Consent or Pay\" மாதிரியை அறிமுகப்படுத்தியது — குறுக்கு-சேவை விளம்பர கண்காணிப்பை ஏற்கவும், அல்லது விளம்பரமின்றி பயன்படுத்த மாத கட்டணம் செலுத்தவும்.",
+    },
+    eulaNote: {
+      en: "The EU's \"pay or consent\" model was ruled illegal under the Digital Markets Act because it offered no free, less-personalized-but-equivalent alternative.",
+      ta: "இலவசமான, குறைவான-தனிப்பயனாக்கப்பட்ட-ஆனால்-சமமான மாற்று எதுவும் வழங்கப்படாததால், EU-இன் \"pay or consent\" மாதிரி Digital Markets Act-இன் கீழ் சட்டவிரோதமானது என்று தீர்ப்பளிக்கப்பட்டது.",
+    },
+    pros: [
+      { en: "The 2019 FTC settlement forced Meta to create an independent privacy oversight board and requires Zuckerberg to personally certify compliance every quarter — a structural check most companies don't have", ta: "2019 FTC தீர்வு Meta-வை ஒரு சுயாதீன தனியுரிமை மேற்பார்வை வாரியத்தை உருவாக்க கட்டாயப்படுத்தியது, ஒவ்வொரு காலாண்டிலும் இணக்கத்தை Zuckerberg தனிப்பட்ட முறையில் சான்றளிக்க வேண்டும் என்று கோருகிறது — பெரும்பாலான நிறுவனங்களிடம் இல்லாத ஒரு கட்டமைப்பு சரிபார்ப்பு" },
+    ],
+    cons: [
+      { en: "A $5 billion FTC fine (2019) over Cambridge Analytica-era privacy control failures — the largest privacy penalty by any government at the time", ta: "Cambridge Analytica-கால தனியுரிமை கட்டுப்பாட்டு தோல்விகளுக்காக $5 பில்லியன் FTC அபராதம் (2019) — அந்த நேரத்தில் எந்த அரசாங்கமும் விதித்த மிகப்பெரிய தனியுரிமை அபராதம்" },
+      { en: "A €200M EU fine (April 2025) — the first-ever Digital Markets Act penalty — over the \"pay or consent\" ad model", ta: "\"pay or consent\" விளம்பர மாதிரிக்காக €200M EU அபராதம் (ஏப்ரல் 2025) — முதல்-முறை Digital Markets Act அபராதம்" },
+    ],
+    verdict: {
+      en: "Facebook's own voluntary privacy improvements are thin — most of what protects you here was imposed by regulators, not offered proactively. Worth remembering when you're deciding how much to trust a default setting.",
+      ta: "Facebook-இன் சொந்த தன்னார்வ தனியுரிமை முன்னேற்றங்கள் மெலிதானவை — இங்கு உங்களைப் பாதுகாக்கும் பெரும்பாலானவை முன்கூட்டியே வழங்கப்பட்டவை அல்ல, ஒழுங்குமுறையாளர்களால் திணிக்கப்பட்டவை. ஒரு இயல்பான செட்டிங்கை எவ்வளவு நம்புவது என்று முடிவு செய்யும்போது இதை நினைவில் கொள்ளுங்கள்.",
+    },
+  },
+  {
+    id: "microsoft",
+    name: "Microsoft",
+    category: "productivity",
+    privacyUrl: "https://www.microsoft.com/en-us/privacy/privacystatement",
+    termsUrl: "https://www.microsoft.com/en-us/servicesagreement/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "One unified statement covers Windows, Microsoft 365/Office, and LinkedIn. It explicitly combines data \"from different contexts\" for personalization, and shares data with ad partners for ad relevance — including, by its own admission, Meta's Facebook.",
+      ta: "ஒரே ஒருங்கிணைந்த அறிக்கை Windows, Microsoft 365/Office, LinkedIn ஆகியவற்றை உள்ளடக்குகிறது. தனிப்பயனாக்கத்திற்காக \"வெவ்வேறு சூழல்களிலிருந்து\" தரவை வெளிப்படையாக இணைக்கிறது, விளம்பர பொருத்தத்திற்காக Meta-இன் Facebook உட்பட விளம்பர பங்குதாரர்களுடன் தரவைப் பகிர்கிறது என்று ஒப்புக்கொள்கிறது.",
+    },
+    eulaNote: {
+      en: "Microsoft explicitly states it does not use the content of your emails, chats, video calls, or voicemail to target ads — a specific, checkable carve-out most competitors don't spell out as clearly.",
+      ta: "விளம்பரங்களை இலக்கு வைக்க உங்கள் மின்னஞ்சல்கள், அரட்டைகள், வீடியோ அழைப்புகள், குரலஞ்சல் உள்ளடக்கத்தைப் பயன்படுத்துவதில்லை என்று Microsoft வெளிப்படையாகக் கூறுகிறது — பெரும்பாலான போட்டியாளர்கள் இவ்வளவு தெளிவாகக் குறிப்பிடாத ஒரு குறிப்பிட்ட, சரிபார்க்கக்கூடிய விதிவிலக்கு.",
+    },
+    pros: [
+      { en: "A Privacy Dashboard lets you view, export, and delete account-tied data in one place", ta: "ஒரு தனியுரிமை டாஷ்போர்டு கணக்குடன் இணைந்த தரவை ஒரே இடத்தில் பார்க்க, ஏற்றுமதி செய்ய, நீக்க அனுமதிக்கிறது" },
+      { en: "A clear advertising-ID opt-out in Windows Settings, and an explicit no-ad-targeting-from-private-content policy", ta: "Windows Settings-இல் தெளிவான விளம்பர-ஐடி ஆப்ட்-அவுட், தனிப்பட்ட-உள்ளடக்கத்திலிருந்து-விளம்பர-இலக்கு-வைக்காத வெளிப்படையான கொள்கை" },
+    ],
+    cons: [
+      { en: "France's CNIL fined Microsoft €60M (2022) because Bing's cookie banner made \"accept all\" one click and \"refuse all\" two", ta: "Bing-இன் குக்கீ பேனர் \"அனைத்தையும் ஏற்கவும்\" என்பதை ஒரு கிளிக்காகவும், \"அனைத்தையும் நிராகரி\" என்பதை இரண்டு கிளிக்காகவும் ஆக்கியதற்காக பிரான்சின் CNIL Microsoft-க்கு €60M (2022) அபராதம் விதித்தது" },
+      { en: "Ireland's DPC fined LinkedIn (Microsoft-owned) €310M (2024) for improperly relying on \"consent\" and \"legitimate interest\" to justify behavioral ad targeting", ta: "நடத்தை-அடிப்படையிலான விளம்பர இலக்கு வைப்பை நியாயப்படுத்த \"ஒப்புதல்\" மற்றும் \"நியாயமான நலன்\" ஆகியவற்றை முறையற்ற முறையில் நம்பியதற்காக அயர்லாந்தின் DPC LinkedIn-க்கு (Microsoft-உடையது) €310M (2024) அபராதம் விதித்தது" },
+    ],
+    verdict: {
+      en: "The email/chat-content carve-out is a genuinely useful, specific promise worth holding them to. The LinkedIn fine is a reminder that \"professional network\" doesn't mean \"exempt from ad-targeting economics.\"",
+      ta: "மின்னஞ்சல்/அரட்டை-உள்ளடக்க விதிவிலக்கு உண்மையிலேயே பயனுள்ளது, அவர்களைப் பொறுப்புக்குட்படுத்தத் தகுந்த ஒரு குறிப்பிட்ட வாக்குறுதி. LinkedIn அபராதம் \"தொழில்முறை நெட்வொர்க்\" என்பது \"விளம்பர-இலக்கு பொருளாதாரத்திலிருந்து விலக்கு\" என்று அர்த்தமல்ல என்பதை நினைவூட்டுகிறது.",
+    },
+  },
+  {
+    id: "amazon",
+    name: "Amazon",
+    category: "shopping-voice",
+    privacyUrl: "https://www.amazon.in/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+    termsUrl: "https://www.amazon.in/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Amazon states it doesn't share your specific purchases or searches directly with ad companies, but does share an advertising ID and estimated ad value to help serve and measure Amazon ads. Since March 2025, all Alexa voice audio must be processed in Amazon's cloud — the fully on-device option was removed.",
+      ta: "உங்கள் குறிப்பிட்ட வாங்குதல்கள் அல்லது தேடல்களை விளம்பர நிறுவனங்களுடன் நேரடியாகப் பகிர்வதில்லை என்று Amazon கூறுகிறது, ஆனால் Amazon விளம்பரங்களை வழங்க/அளவிட உதவ ஒரு விளம்பர ஐடி மற்றும் மதிப்பிடப்பட்ட விளம்பர மதிப்பைப் பகிர்கிறது. மார்ச் 2025 முதல், அனைத்து Alexa குரல் ஆடியோவும் Amazon-இன் க்ளவுட்டில் செயலாக்கப்பட வேண்டும் — முழுவதும் சாதனத்திலேயே செயலாக்கும் விருப்பம் அகற்றப்பட்டது.",
+    },
+    eulaNote: {
+      en: "Since March 2025, there is no fully on-device option for Alexa — every voice request is sent to Amazon's servers even if you've set \"Don't Save Recordings.\"",
+      ta: "மார்ச் 2025 முதல், Alexa-க்கு முழுவதும் சாதனத்திலேயே செயலாக்கும் விருப்பம் இல்லை — நீங்கள் \"பதிவுகளைச் சேமிக்காதே\" என்று அமைத்திருந்தாலும் ஒவ்வொரு குரல் கோரிக்கையும் Amazon-இன் சர்வர்களுக்கு அனுப்பப்படுகிறது.",
+    },
+    pros: [
+      { en: "Voice-command deletion (\"Alexa, delete what I just said\"), 3/18-month auto-delete settings, and a personal data export tool", ta: "குரல்-கட்டளை நீக்கம் (\"Alexa, நான் இப்போது சொன்னதை நீக்கு\"), 3/18-மாத தானியங்கி-நீக்க அமைப்புகள், தனிப்பட்ட தரவு ஏற்றுமதி கருவி" },
+      { en: "Echo devices have a physical microphone-off button that cuts power to the mic", ta: "Echo சாதனங்களில் மைக்ரோஃபோனுக்கான மின்சாரத்தை துண்டிக்கும் ஒரு பிசிக்கல் மைக்-ஆஃப் பட்டன் உள்ளது" },
+    ],
+    cons: [
+      { en: "The FTC and DOJ fined Amazon $25M (2023) for keeping children's Alexa voice recordings indefinitely and using them to improve Alexa despite promising deletion", ta: "குழந்தைகளின் Alexa குரல் பதிவுகளை காலவரையின்றி வைத்திருந்து, நீக்கம் செய்வதாக வாக்குறுதி அளித்த போதிலும் Alexa-வை மேம்படுத்த அவற்றைப் பயன்படுத்தியதற்காக FTC மற்றும் DOJ Amazon-க்கு $25M (2023) அபராதம் விதித்தன" },
+      { en: "Ring (Amazon-owned) was fined $5.8M (2023) after employees were found watching customers' home camera footage — including in bathrooms and bedrooms — over several months", ta: "பல மாதங்களாக ஊழியர்கள் வாடிக்கையாளர்களின் வீட்டு கேமரா காட்சிகளை — குளியலறைகள், படுக்கையறைகள் உட்பட — பார்த்துக்கொண்டிருந்தது கண்டறியப்பட்டதால் Ring-க்கு (Amazon-உடையது) $5.8M (2023) அபராதம் விதிக்கப்பட்டது" },
+    ],
+    verdict: {
+      en: "The Ring case specifically is worth knowing if you're considering a home camera from them — the failure wasn't a hack, it was inadequate internal controls on who could watch your footage.",
+      ta: "அவர்களிடமிருந்து ஒரு வீட்டு கேமராவைப் பரிசீலித்தால் Ring வழக்கு குறிப்பாகத் தெரிந்துகொள்ளத் தகுந்தது — தோல்வி ஒரு ஹேக் அல்ல, உங்கள் காட்சியை யார் பார்க்கலாம் என்பதில் போதுமான உள் கட்டுப்பாடுகள் இல்லாதது.",
+    },
+  },
+  {
+    id: "truecaller",
+    name: "Truecaller",
+    category: "india-apps",
+    privacyUrl: "https://www.truecaller.com/legal/privacy-policy",
+    termsUrl: "https://www.truecaller.com/legal",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Truecaller's database is built largely from other people's phones — when someone installs the app and allows contacts access, every number in their address book is added to Truecaller's database, including people who never installed the app or agreed to anything.",
+      ta: "Truecaller-இன் தரவுத்தளம் பெரும்பாலும் மற்றவர்களின் மொபைல்களிலிருந்து கட்டமைக்கப்படுகிறது — ஒருவர் ஆப்பை நிறுவி தொடர்புகள் அணுகலை அனுமதித்தால், அவர்களின் முகவரிப் புத்தகத்தில் உள்ள ஒவ்வொரு எண்ணும் Truecaller-இன் தரவுத்தளத்தில் சேர்க்கப்படுகிறது, ஆப்பை ஒருபோதும் நிறுவாத அல்லது எதற்கும் ஒப்புக்கொள்ளாதவர்கள் உட்பட.",
+    },
+    eulaNote: {
+      en: "A former senior Truecaller employee told journalists the number of people whose data was added with actual consent is \"negligible\" compared to those added via someone else's contact list.",
+      ta: "வேறொருவரின் தொடர்பு பட்டியல் மூலம் சேர்க்கப்பட்டவர்களுடன் ஒப்பிடும்போது, உண்மையான ஒப்புதலுடன் தரவு சேர்க்கப்பட்டவர்களின் எண்ணிக்கை \"புறக்கணிக்கத்தக்கது\" என்று Truecaller-இன் முன்னாள் மூத்த ஊழியர் ஒருவர் பத்திரிகையாளர்களிடம் தெரிவித்தார்.",
+    },
+    pros: [
+      { en: "A public unlisting tool (truecaller.com/unlisting) lets anyone — user or not — request their number's removal, usually within about a day", ta: "ஒரு பொது அன்-லிஸ்டிங் கருவி (truecaller.com/unlisting) யாரையும் — பயனராக இருந்தாலும் இல்லாவிட்டாலும் — தங்கள் எண்ணை அகற்ற கோர அனுமதிக்கிறது, பொதுவாக ஒரு நாளுக்குள்" },
+    ],
+    cons: [
+      { en: "Multiple dark-web listings (2019-2020) of tens of millions of Indian Truecaller-linked records surfaced for sale; Truecaller denies any breach of its own systems", ta: "பத்து மில்லியன் கணக்கான இந்திய Truecaller-தொடர்பான பதிவுகள் விற்பனைக்கு டார்க்-வெப்பில் பல முறை (2019-2020) தோன்றின; Truecaller தன் சொந்த அமைப்புகளின் எந்த மீறலையும் மறுக்கிறது" },
+      { en: "Investigative reporting found the company applies visibly weaker consent standards in India than in the EU or Nigeria, citing India's lighter data-protection law as the reason", ta: "இந்தியாவின் இலகுவான தரவு-பாதுகாப்புச் சட்டத்தைக் காரணமாகக் கூறி, EU அல்லது நைஜீரியாவை விட இந்தியாவில் நிறுவனம் காணக்கூடிய அளவு பலவீனமான ஒப்புதல் தரங்களைப் பயன்படுத்துவதாக விசாரணை அறிக்கை கண்டறிந்தது" },
+    ],
+    verdict: {
+      en: "Unlisting yourself only fixes what's already in their database — it doesn't stop the next person who has your number from re-adding you the moment they install the app. This one is more about managing exposure than eliminating it.",
+      ta: "உங்களை அன்-லிஸ்ட் செய்வது ஏற்கனவே அவர்களின் தரவுத்தளத்தில் உள்ளதை மட்டுமே சரிசெய்யும் — உங்கள் எண் இருக்கும் அடுத்தவர் ஆப்பை நிறுவும் தருணத்தில் உங்களை மீண்டும் சேர்ப்பதை இது நிறுத்தாது. இது அம்பலத்தை நீக்குவதை விட நிர்வகிப்பதைப் பற்றியது.",
+    },
+  },
+  {
+    id: "phonepe",
+    name: "PhonePe",
+    category: "india-apps",
+    privacyUrl: "https://www.phonepe.com/privacy-policy/",
+    termsUrl: "https://www.phonepe.com/terms-conditions/upi/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "PhonePe collects bank details, transaction history, and income/expense range, and — for features like Video KYC — records and stores full video, audio, and location. It explicitly shares data with lending partners, credit bureaus, and insurance partners as part of cross-selling loans, insurance, and investment products.",
+      ta: "PhonePe வங்கி விவரங்கள், பரிவர்த்தனை வரலாறு, வருமானம்/செலவு வரம்பைச் சேகரிக்கிறது, மேலும் Video KYC போன்ற அம்சங்களுக்கு முழு வீடியோ, ஆடியோ, இருப்பிடத்தை பதிவு செய்து சேமிக்கிறது. கடன்கள், காப்பீடு, முதலீட்டு தயாரிப்புகளின் குறுக்கு-விற்பனையின் ஒரு பகுதியாக கடன் பங்குதாரர்கள், கிரெடிட் பணியகங்கள், காப்பீட்டு பங்குதாரர்களுடன் தரவை வெளிப்படையாகப் பகிர்கிறது.",
+    },
+    eulaNote: {
+      en: "PhonePe's policy states your profile is deliberately unified \"across PhonePe apps\" — one account, one combined profile across payments, insurance, and investment products.",
+      ta: "உங்கள் சுயவிவரம் \"PhonePe ஆப்கள் முழுவதும்\" வேண்டுமென்றே ஒருங்கிணைக்கப்பட்டுள்ளது என்று PhonePe-இன் கொள்கை கூறுகிறது — கட்டணங்கள், காப்பீடு, முதலீட்டு தயாரிப்புகள் முழுவதும் ஒரு கணக்கு, ஒரு இணைந்த சுயவிவரம்.",
+    },
+    pros: [
+      { en: "UPI transaction data must legally stay stored only within India, with RBI/NPCI audit access — a regulatory requirement, but it does mean your payment data doesn't leave the country", ta: "UPI பரிவர்த்தனை தரவு சட்டப்படி இந்தியாவிற்குள் மட்டுமே சேமிக்கப்பட வேண்டும், RBI/NPCI ஆடிட் அணுகலுடன் — ஒரு ஒழுங்குமுறை தேவை, ஆனால் உங்கள் கட்டணத் தரவு நாட்டை விட்டு வெளியேறாது என்று இது உறுதி செய்கிறது" },
+      { en: "Multi-factor authentication (biometric/face ID + UPI PIN + password) for transactions", ta: "பரிவர்த்தனைகளுக்கு பல-காரணி அங்கீகாரம் (பயோமெட்ரிக்/முக அடையாளம் + UPI PIN + பாஸ்வேர்டு)" },
+    ],
+    cons: [
+      { en: "A Karnataka High Court case (2022-2025) confirmed PhonePe can be legally compelled to hand over a user's confidential transaction data and account credentials to police under a routine investigation notice", ta: "வழக்கமான விசாரணை அறிவிப்பின் கீழ் ஒரு பயனரின் ரகசிய பரிவர்த்தனை தரவையும் கணக்கு நற்சான்றிதழ்களையும் காவல்துறையிடம் ஒப்படைக்க PhonePe சட்டப்படி கட்டாயப்படுத்தப்படலாம் என்று கர்நாடக உயர் நீதிமன்ற வழக்கு (2022-2025) உறுதிப்படுத்தியது" },
+      { en: "The policy doesn't specify how long your data is retained beyond vague \"as lawfully required\" language", ta: "உங்கள் தரவு எவ்வளவு காலம் வைக்கப்படும் என்பதை கொள்கை \"சட்டப்படி தேவைப்படும் வரை\" என்ற தெளிவற்ற மொழிக்கு அப்பால் குறிப்பிடவில்லை" },
+    ],
+    verdict: {
+      en: "No major PhonePe data breach shows up in the public record, which matters. But remember any UPI app is legally reachable by law enforcement with far less friction than people assume — \"it's encrypted\" isn't the same as \"it's private from the government.\"",
+      ta: "பொது பதிவில் எந்த பெரிய PhonePe தரவு மீறலும் தெரியவில்லை, இது முக்கியம். ஆனால் மக்கள் நினைப்பதை விட மிகக் குறைந்த சிரமத்துடன் எந்த UPI ஆப்பும் சட்டரீதியாக சட்ட அமலாக்கத்திற்கு எட்டக்கூடியது என்பதை நினைவில் கொள்ளுங்கள் — \"இது என்க்ரிப்ட் செய்யப்பட்டுள்ளது\" என்பது \"இது அரசாங்கத்திடமிருந்து தனிப்பட்டது\" என்று அர்த்தமல்ல.",
+    },
+  },
+];
+
+export function getPolicyReviewsByCategory(category: PolicyCategory): PolicyReview[] {
+  return policyReviews.filter((p) => p.category === category);
+}

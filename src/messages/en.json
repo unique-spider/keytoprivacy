@@ -13,6 +13,7 @@
     "escape": "Escape Levels",
     "guides": "Guides",
     "tools": "Tools",
+    "policies": "Policies",
     "mySetup": "My Setup",
     "about": "About",
     "privacy": "Privacy",
@@ -133,6 +134,21 @@
     "freemium": "Free + paid tier",
     "difficulty": "Difficulty",
     "platforms": "Platforms"
+  },
+  "policiesPage": {
+    "title": "What you actually agreed to",
+    "subtitle": "Plain-English reviews of the privacy policies and terms of service behind the apps and phones almost everyone in India already uses — pros, cons, and an honest verdict on each.",
+    "disclaimerTitle": "Read this before the reviews",
+    "disclaimerBody": "These companies rewrite their policies often — sometimes every few months. We link to the current official version for each one, because a screenshot or summary ages badly. This page is our plain-English read of publicly documented practices, not legal advice, and not a claim that any of these apps are \"safe\" or \"unsafe\" in absolute terms. Use it to make an informed choice, not to panic.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "whatTheyDo": "What they actually do with your data",
+    "eulaNote": "A term worth knowing",
+    "pros": "Pros",
+    "cons": "Cons",
+    "verdict": "Our honest verdict",
+    "readOfficial": "Read the official policy",
+    "reviewedOn": "We reviewed this on {date}"
   },
   "mySetupPage": {
     "title": "My actual setup",
