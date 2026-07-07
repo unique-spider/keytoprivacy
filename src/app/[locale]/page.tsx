@@ -1,0 +1,157 @@
+import { setRequestLocale, getTranslations } from "next-intl/server";
+import { KeyRound, Layers, User, ShieldCheck, ArrowRight, Youtube } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Section } from "@/components/layout/section";
+import { Reveal } from "@/components/motion/reveal";
+import { Logo } from "@/components/brand/logo";
+import { EscapeLadder } from "@/components/escape/escape-ladder";
+import { getLatestGuides } from "@/lib/guides";
+import { siteConfig } from "@/data/site-config";
+import type { Locale } from "@/i18n/routing";
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations("home");
+  const guidesT = await getTranslations("guidesPage");
+  const latestGuides = getLatestGuides(locale as Locale, 3);
+
+  const keyCards = [
+    { icon: KeyRound, title: t("keyKeepTitle"), body: t("keyKeepBody") },
+    { icon: Layers, title: t("keyEverythingTitle"), body: t("keyEverythingBody") },
+    { icon: User, title: t("keyYoursTitle"), body: t("keyYoursBody") },
+  ];
+
+  return (
+    <>
+      {/* Hero */}
+      <Section className="pb-10 pt-16 sm:pt-24">
+        <div className="flex flex-col items-center text-center">
+          <Reveal>
+            <Logo size="xl" />
+          </Reveal>
+          <Reveal delayMs={80}>
+            <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              {t("heroTitle")}
+            </h1>
+          </Reveal>
+          <Reveal delayMs={140}>
+            <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{t("heroSubtitle")}</p>
+          </Reveal>
+          <Reveal delayMs={200}>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg">
+                <Link href="/quiz">
+                  {t("heroCtaPrimary")} <ArrowRight className="ml-1 size-4" />
+                </Link>
+              </Button>
+              {siteConfig.channelUrl && (
+                <Button asChild size="lg" variant="outline">
+                  <a href={siteConfig.channelUrl} target="_blank" rel="noreferrer noopener">
+                    <Youtube className="mr-1 size-4" /> {t("heroCtaSecondary")}
+                  </a>
+                </Button>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* KEY acronym */}
+      <Section className="py-14 sm:py-16">
+        <Reveal>
+          <div className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("keyTitle")}</h2>
+            <p className="mt-2 text-muted-foreground">{t("keySubtitle")}</p>
+          </div>
+        </Reveal>
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {keyCards.map((card, i) => (
+            <Reveal key={card.title} delayMs={i * 80}>
+              <div className="flex h-full flex-col gap-3 rounded-xl border border-border p-6">
+                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <card.icon className="size-5" aria-hidden />
+                </span>
+                <h3 className="font-semibold text-foreground">{card.title}</h3>
+                <p className="text-sm text-muted-foreground">{card.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Escape levels teaser */}
+      <Section className="py-14 sm:py-16">
+        <Reveal>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("escapeTitle")}</h2>
+              <p className="mt-2 max-w-xl text-muted-foreground">{t("escapeSubtitle")}</p>
+            </div>
+            <Button asChild variant="ghost" className="self-start sm:self-auto">
+              <Link href="/escape">
+                {t("escapeCta")} <ArrowRight className="ml-1 size-4" />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
+        <Reveal delayMs={100}>
+          <div className="mt-8">
+            <EscapeLadder locale={locale as Locale} compact />
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* Latest guides */}
+      {latestGuides.length > 0 && (
+        <Section className="py-14 sm:py-16">
+          <Reveal>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("guidesTitle")}</h2>
+              <Button asChild variant="ghost" className="self-start sm:self-auto">
+                <Link href="/guides">
+                  {t("guidesCta")} <ArrowRight className="ml-1 size-4" />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {latestGuides.map((guide, i) => (
+              <Reveal key={guide.slug} delayMs={i * 80}>
+                <Link
+                  href={`/guides/${guide.slug}`}
+                  className="flex h-full flex-col gap-2 rounded-xl border border-border p-5 transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40"
+                >
+                  <Badge variant="secondary" className="w-fit">
+                    {guidesT("level", { level: guide.frontmatter.level })}
+                  </Badge>
+                  <h3 className="font-semibold text-foreground">{guide.frontmatter.title}</h3>
+                  <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* Trust band */}
+      <Section className="py-14 sm:py-16">
+        <Reveal>
+          <Link
+            href="/privacy"
+            className="flex flex-col items-center gap-4 rounded-2xl border border-success/30 bg-success/5 px-6 py-12 text-center transition-colors hover:bg-success/10 sm:px-12"
+          >
+            <ShieldCheck className="size-10 text-success" aria-hidden />
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("trustTitle")}</h2>
+            <p className="max-w-xl text-muted-foreground">{t("trustBody")}</p>
+            <span className="mt-2 inline-flex items-center gap-1.5 font-medium text-success">
+              {t("trustCta")} <ArrowRight className="size-4" />
+            </span>
+          </Link>
+        </Reveal>
+      </Section>
+    </>
+  );
+}
