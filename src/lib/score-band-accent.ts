@@ -9,8 +9,8 @@ export const BAND_ACCENT: Record<ExposureBand, Accent> = {
 };
 
 export const BAND_HEX: Record<ExposureBand, string> = {
-  low: "#15803d",
-  moderate: "#0e4c5c",
-  high: "#dc8e12",
-  severe: "#b91c1c",
+  low: "#ffffff",
+  moderate: "#d4d4d4",
+  high: "#a3a3a3",
+  severe: "#737373",
 };

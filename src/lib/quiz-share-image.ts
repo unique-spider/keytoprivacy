@@ -20,8 +20,8 @@ export function drawShareImage(
   const color = BAND_HEX[opts.band];
 
   const gradient = ctx.createLinearGradient(0, 0, W, H);
-  gradient.addColorStop(0, "#0b1220");
-  gradient.addColorStop(1, "#0e4c5c");
+  gradient.addColorStop(0, "#000000");
+  gradient.addColorStop(1, "#262626");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, W, H);
 
@@ -41,18 +41,18 @@ export function drawShareImage(
   ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (opts.score / 100) * Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = "#f8fafc";
+  ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = "700 96px sans-serif";
   ctx.fillText(String(opts.score), cx, cy - 10);
   ctx.font = "500 24px sans-serif";
-  ctx.fillStyle = "#a0c7cd";
+  ctx.fillStyle = "#a3a3a3";
   ctx.fillText("/ 100", cx, cy + 46);
 
   // Right column text
   ctx.textAlign = "left";
-  ctx.fillStyle = "#f8fafc";
+  ctx.fillStyle = "#ffffff";
   ctx.font = "700 44px sans-serif";
   wrapText(ctx, opts.caption, 540, 220, 560, 54);
 
@@ -60,7 +60,7 @@ export function drawShareImage(
   ctx.font = "600 28px sans-serif";
   ctx.fillText(opts.levelName, 540, 400);
 
-  ctx.fillStyle = "#71abb4";
+  ctx.fillStyle = "#a3a3a3";
   ctx.font = "500 24px sans-serif";
   ctx.fillText(opts.siteName, 540, 460);
 }
