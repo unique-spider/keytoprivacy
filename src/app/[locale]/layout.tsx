@@ -70,7 +70,12 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>
+        {/* No client component outside /quiz calls useTranslations, so we
+            deliberately send an empty message set here rather than let
+            next-intl default to forwarding the entire en/ta message tree
+            into every page's hydration payload. /quiz nests its own
+            provider scoped to just the "quiz" namespace it needs. */}
+        <NextIntlClientProvider messages={{}}>
           <TooltipProvider>
             <a
               href="#main-content"
