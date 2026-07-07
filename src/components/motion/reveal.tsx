@@ -1,53 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { motion, useReducedMotion } from "motion/react";
 
 /**
- * Fades + lifts children in once they scroll into view. Pure CSS transition
- * (transform/opacity only, 250ms ease-out) driven by IntersectionObserver —
- * no animation library, nothing loaded from a third party. Honors
- * prefers-reduced-motion globally via the CSS override in globals.css.
+ * Fades, lifts, and slightly un-blurs children in once they scroll into
+ * view — spring physics via motion/react. Collapses to a plain, instant
+ * render when the user has prefers-reduced-motion set.
  */
 export function Reveal({
   children,
   className,
   delayMs = 0,
+  distance = 20,
 }: {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  distance?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        "transition-[opacity,transform] duration-[250ms] ease-out",
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3",
-        className,
-      )}
-      style={{ transitionDelay: visible ? `${delayMs}ms` : "0ms" }}
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: distance, filter: "blur(4px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{
+        type: "spring",
+        stiffness: 120,
+        damping: 18,
+        delay: delayMs / 1000,
+      }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

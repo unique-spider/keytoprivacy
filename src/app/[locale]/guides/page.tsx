@@ -2,6 +2,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/layout/section";
+import { TiltCard } from "@/components/motion/tilt-card";
+import { Reveal } from "@/components/motion/reveal";
 import { getAllGuides } from "@/lib/guides";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -82,21 +84,22 @@ export default async function GuidesIndexPage({
         <p className="mt-12 text-muted-foreground">{t("noResults")}</p>
       ) : (
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((guide) => (
+          {filtered.map((guide, i) => (
             <li key={guide.slug}>
-              <Link
-                href={`/guides/${guide.slug}`}
-                className="flex h-full flex-col gap-2 rounded-xl border border-border p-5 transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40"
-              >
-                <div className="flex items-center gap-2">
-                  <Badge variant="secondary">{t("level", { level: guide.frontmatter.level })}</Badge>
-                </div>
-                <h2 className="font-semibold text-foreground">{guide.frontmatter.title}</h2>
-                <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
-                <p className="mt-auto pt-2 text-xs text-muted-foreground">
-                  {t("updated", { date: dateFormatter.format(new Date(guide.frontmatter.updated)) })}
-                </p>
-              </Link>
+              <Reveal delayMs={(i % 6) * 60}>
+                <TiltCard className="h-full">
+                  <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col gap-2 p-5">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="secondary">{t("level", { level: guide.frontmatter.level })}</Badge>
+                    </div>
+                    <h2 className="font-semibold text-foreground">{guide.frontmatter.title}</h2>
+                    <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
+                    <p className="mt-auto pt-2 text-xs text-muted-foreground">
+                      {t("updated", { date: dateFormatter.format(new Date(guide.frontmatter.updated)) })}
+                    </p>
+                  </Link>
+                </TiltCard>
+              </Reveal>
             </li>
           ))}
         </ul>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ export function MobileNav({
   menuLabel: string;
 }) {
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="lg:hidden">
@@ -30,32 +32,57 @@ export function MobileNav({
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={open ? "x" : "menu"}
+            initial={reduceMotion ? undefined : { rotate: -45, opacity: 0 }}
+            animate={{ rotate: 0, opacity: 1 }}
+            exit={reduceMotion ? undefined : { rotate: 45, opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="inline-flex"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </motion.span>
+        </AnimatePresence>
       </Button>
 
-      {open && (
-        <div className="absolute inset-x-0 top-16 z-30 border-b border-border bg-background p-4 shadow-lg">
-          <nav className="flex flex-col gap-1" aria-label={menuLabel}>
-            {links.map((link) => (
-              <Button
-                key={link.href}
-                variant="ghost"
-                className="justify-start"
-                onClick={() => setOpen(false)}
-                render={<Link href={link.href} />}
-              >
-                {link.label}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute inset-x-0 top-16 z-30 border-b border-border bg-background p-4 shadow-lg"
+          >
+            <nav className="flex flex-col gap-1" aria-label={menuLabel}>
+              {links.map((link, i) => (
+                <motion.div
+                  key={link.href}
+                  initial={reduceMotion ? undefined : { opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={reduceMotion ? undefined : { delay: i * 0.03, duration: 0.2 }}
+                >
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start"
+                    onClick={() => setOpen(false)}
+                    render={<Link href={link.href} />}
+                  >
+                    {link.label}
+                  </Button>
+                </motion.div>
+              ))}
+              <Button className="mt-2 justify-start" onClick={() => setOpen(false)} render={<Link href="/quiz" />}>
+                {quizLabel}
               </Button>
-            ))}
-            <Button className="mt-2 justify-start" onClick={() => setOpen(false)} render={<Link href="/quiz" />}>
-              {quizLabel}
-            </Button>
-          </nav>
-          <div className="mt-4 border-t border-border pt-4">
-            <LanguageSwitcher label={languageLabel} />
-          </div>
-        </div>
-      )}
+            </nav>
+            <div className="mt-4 border-t border-border pt-4">
+              <LanguageSwitcher label={languageLabel} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

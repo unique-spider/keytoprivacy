@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/layout/section";
 import { EscapeLadder } from "@/components/escape/escape-ladder";
+import { Magnetic } from "@/components/motion/magnetic";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,9 +27,11 @@ export default async function EscapeOverviewPage({ params }: { params: Promise<{
 
       <div className="mt-6 flex items-center gap-3 rounded-lg border border-border bg-secondary/30 p-4">
         <p className="text-sm text-foreground">{t("startHere")}</p>
-        <Button size="sm" variant="outline" render={<Link href="/quiz" />}>
-          {t("startHereCta")} <ArrowRight className="ml-1 size-3.5" />
-        </Button>
+        <Magnetic>
+          <Button size="sm" variant="outline" render={<Link href="/quiz" />}>
+            {t("startHereCta")} <ArrowRight className="ml-1 size-3.5" />
+          </Button>
+        </Magnetic>
       </div>
 
       <div className="mt-10">

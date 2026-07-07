@@ -35,7 +35,7 @@ export default async function MySetupPage({ params }: { params: Promise<{ locale
         <h2 className="text-xl font-semibold text-foreground">{t("appsTitle")}</h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {myApps.map((app) => (
-            <li key={app.name} className="rounded-lg border border-border p-4">
+            <li key={app.name} className="rounded-lg border border-border p-4 transition-colors hover:border-primary/40">
               <p className="font-medium text-foreground">{app.name}</p>
               <p className="mt-1 text-sm text-muted-foreground">{app.role[locale as Locale]}</p>
             </li>

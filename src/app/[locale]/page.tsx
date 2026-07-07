@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/layout/section";
 import { Reveal } from "@/components/motion/reveal";
-import { Logo } from "@/components/brand/logo";
+import { TiltCard } from "@/components/motion/tilt-card";
+import { Magnetic } from "@/components/motion/magnetic";
+import { AnimatedLogo } from "@/components/brand/animated-logo";
 import { EscapeLadder } from "@/components/escape/escape-ladder";
 import { getLatestGuides } from "@/lib/guides";
 import { siteConfig } from "@/data/site-config";
@@ -27,37 +29,45 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       {/* Hero */}
-      <Section className="pb-10 pt-16 sm:pt-24">
-        <div className="flex flex-col items-center text-center">
-          <Reveal>
-            <Logo size="xl" />
-          </Reveal>
-          <Reveal delayMs={80}>
-            <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t("heroTitle")}
-            </h1>
-          </Reveal>
-          <Reveal delayMs={140}>
-            <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{t("heroSubtitle")}</p>
-          </Reveal>
-          <Reveal delayMs={200}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" render={<Link href="/quiz" />}>
-                {t("heroCtaPrimary")} <ArrowRight className="ml-1 size-4" />
-              </Button>
-              {siteConfig.channelUrl && (
-                <Button
-                  size="lg"
-                  variant="outline"
-                  render={<a href={siteConfig.channelUrl} target="_blank" rel="noreferrer noopener" />}
-                >
-                  <Clapperboard className="mr-1 size-4" /> {t("heroCtaSecondary")}
-                </Button>
-              )}
-            </div>
-          </Reveal>
-        </div>
-      </Section>
+      <div className="relative overflow-hidden">
+        <div className="ambient-glow" aria-hidden />
+        <div className="ambient-grid" aria-hidden />
+        <Section className="relative pb-10 pt-16 sm:pt-24">
+          <div className="flex flex-col items-center text-center">
+            <Reveal>
+              <AnimatedLogo size={80} />
+            </Reveal>
+            <Reveal delayMs={80}>
+              <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+                {t("heroTitle")}
+              </h1>
+            </Reveal>
+            <Reveal delayMs={160}>
+              <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{t("heroSubtitle")}</p>
+            </Reveal>
+            <Reveal delayMs={240}>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Magnetic>
+                  <Button size="lg" render={<Link href="/quiz" />}>
+                    {t("heroCtaPrimary")} <ArrowRight className="ml-1 size-4" />
+                  </Button>
+                </Magnetic>
+                {siteConfig.channelUrl && (
+                  <Magnetic>
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      render={<a href={siteConfig.channelUrl} target="_blank" rel="noreferrer noopener" />}
+                    >
+                      <Clapperboard className="mr-1 size-4" /> {t("heroCtaSecondary")}
+                    </Button>
+                  </Magnetic>
+                )}
+              </div>
+            </Reveal>
+          </div>
+        </Section>
+      </div>
 
       {/* KEY acronym */}
       <Section className="py-14 sm:py-16">
@@ -69,14 +79,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {keyCards.map((card, i) => (
-            <Reveal key={card.title} delayMs={i * 80}>
-              <div className="flex h-full flex-col gap-3 rounded-xl border border-border p-6">
-                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <card.icon className="size-5" aria-hidden />
-                </span>
-                <h3 className="font-semibold text-foreground">{card.title}</h3>
-                <p className="text-sm text-muted-foreground">{card.body}</p>
-              </div>
+            <Reveal key={card.title} delayMs={i * 90}>
+              <TiltCard className="h-full">
+                <div className="flex h-full flex-col gap-3 p-6">
+                  <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <card.icon className="size-5" aria-hidden />
+                  </span>
+                  <h3 className="font-semibold text-foreground">{card.title}</h3>
+                  <p className="text-sm text-muted-foreground">{card.body}</p>
+                </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
@@ -90,16 +102,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("escapeTitle")}</h2>
               <p className="mt-2 max-w-xl text-muted-foreground">{t("escapeSubtitle")}</p>
             </div>
-            <Button variant="ghost" className="self-start sm:self-auto" render={<Link href="/escape" />}>
-              {t("escapeCta")} <ArrowRight className="ml-1 size-4" />
-            </Button>
+            <Magnetic className="self-start sm:self-auto">
+              <Button variant="ghost" render={<Link href="/escape" />}>
+                {t("escapeCta")} <ArrowRight className="ml-1 size-4" />
+              </Button>
+            </Magnetic>
           </div>
         </Reveal>
-        <Reveal delayMs={100}>
-          <div className="mt-8">
-            <EscapeLadder locale={locale as Locale} compact />
-          </div>
-        </Reveal>
+        <div className="mt-8">
+          <EscapeLadder locale={locale as Locale} compact />
+        </div>
       </Section>
 
       {/* Latest guides */}
@@ -108,24 +120,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Reveal>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("guidesTitle")}</h2>
-              <Button variant="ghost" className="self-start sm:self-auto" render={<Link href="/guides" />}>
-                {t("guidesCta")} <ArrowRight className="ml-1 size-4" />
-              </Button>
+              <Magnetic className="self-start sm:self-auto">
+                <Button variant="ghost" render={<Link href="/guides" />}>
+                  {t("guidesCta")} <ArrowRight className="ml-1 size-4" />
+                </Button>
+              </Magnetic>
             </div>
           </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {latestGuides.map((guide, i) => (
-              <Reveal key={guide.slug} delayMs={i * 80}>
-                <Link
-                  href={`/guides/${guide.slug}`}
-                  className="flex h-full flex-col gap-2 rounded-xl border border-border p-5 transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40"
-                >
-                  <Badge variant="secondary" className="w-fit">
-                    {guidesT("level", { level: guide.frontmatter.level })}
-                  </Badge>
-                  <h3 className="font-semibold text-foreground">{guide.frontmatter.title}</h3>
-                  <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
-                </Link>
+              <Reveal key={guide.slug} delayMs={i * 90}>
+                <TiltCard className="h-full">
+                  <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col gap-2 p-5">
+                    <Badge variant="secondary" className="w-fit">
+                      {guidesT("level", { level: guide.frontmatter.level })}
+                    </Badge>
+                    <h3 className="font-semibold text-foreground">{guide.frontmatter.title}</h3>
+                    <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
+                  </Link>
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -135,17 +148,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Trust band */}
       <Section className="py-14 sm:py-16">
         <Reveal>
-          <Link
-            href="/privacy"
-            className="flex flex-col items-center gap-4 rounded-2xl border border-success/30 bg-success/5 px-6 py-12 text-center transition-colors hover:bg-success/10 sm:px-12"
-          >
-            <ShieldCheck className="size-10 text-success" aria-hidden />
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("trustTitle")}</h2>
-            <p className="max-w-xl text-muted-foreground">{t("trustBody")}</p>
-            <span className="mt-2 inline-flex items-center gap-1.5 font-medium text-success">
-              {t("trustCta")} <ArrowRight className="size-4" />
-            </span>
-          </Link>
+          <TiltCard strength={4} className="border-success/30 bg-success/5">
+            <Link href="/privacy" className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12">
+              <ShieldCheck className="size-10 text-success" aria-hidden />
+              <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("trustTitle")}</h2>
+              <p className="max-w-xl text-muted-foreground">{t("trustBody")}</p>
+              <span className="mt-2 inline-flex items-center gap-1.5 font-medium text-success">
+                {t("trustCta")} <ArrowRight className="size-4" />
+              </span>
+            </Link>
+          </TiltCard>
         </Reveal>
       </Section>
     </>

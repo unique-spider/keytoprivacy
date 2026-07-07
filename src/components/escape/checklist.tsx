@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion, AnimatePresence } from "motion/react";
+import { CheckCircle2 } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import type { ChecklistTask } from "@/data/escape-levels";
@@ -20,6 +22,7 @@ export function Checklist({
 }) {
   const [state, setState] = useState<Record<string, boolean>>({});
   const [hydrated, setHydrated] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     (async () => {
@@ -37,32 +40,57 @@ export function Checklist({
 
   const doneCount = tasks.filter((t) => state[t.id]).length;
   const pct = tasks.length ? (doneCount / tasks.length) * 100 : 0;
+  const allDone = hydrated && tasks.length > 0 && doneCount === tasks.length;
 
   return (
     <div>
       <div className="mb-4 flex items-center gap-3">
         <Progress value={hydrated ? pct : 0} className="flex-1" />
-        <span className="shrink-0 text-sm text-muted-foreground">
+        <span className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
+          <AnimatePresence mode="wait" initial={false}>
+            {allDone ? (
+              <motion.span
+                key="done"
+                initial={reduceMotion ? undefined : { scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 20 }}
+              >
+                <CheckCircle2 className="size-4 text-success" />
+              </motion.span>
+            ) : null}
+          </AnimatePresence>
           {doneCount}/{tasks.length}
         </span>
       </div>
       <ul className="flex flex-col gap-2.5">
-        {tasks.map((task) => (
-          <li key={task.id}>
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-secondary/40">
-              <Checkbox checked={Boolean(state[task.id])} onCheckedChange={() => toggle(task.id)} />
-              <span
-                className={
-                  state[task.id]
-                    ? "text-sm text-muted-foreground line-through"
-                    : "text-sm text-foreground"
-                }
+        {tasks.map((task) => {
+          const checked = Boolean(state[task.id]);
+          return (
+            <li key={task.id}>
+              <motion.label
+                whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+                className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-secondary/40"
               >
-                {task.text[locale]}
-              </span>
-            </label>
-          </li>
-        ))}
+                <motion.span
+                  animate={reduceMotion ? undefined : { scale: checked ? [1, 1.25, 1] : 1 }}
+                  transition={reduceMotion ? undefined : { duration: 0.35, ease: "easeOut" }}
+                  className="mt-0.5"
+                >
+                  <Checkbox checked={checked} onCheckedChange={() => toggle(task.id)} />
+                </motion.span>
+                <span
+                  className={
+                    checked
+                      ? "text-sm text-muted-foreground line-through decoration-2"
+                      : "text-sm text-foreground"
+                  }
+                >
+                  {task.text[locale]}
+                </span>
+              </motion.label>
+            </li>
+          );
+        })}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">{savedNote}</p>
     </div>

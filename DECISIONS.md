@@ -1,5 +1,60 @@
 # Decisions & Assumptions Log
 
+## Site-wide motion pass ("interactive and marvelous", added post-v1)
+
+- **Added `motion` (Framer Motion) as a real dependency**, a departure from
+  the original brief's "no animation library, CSS only" posture. This was
+  an explicit user request for richer interactivity than the brand's
+  original "one hero reveal + scroll-fade" ceiling allowed. It's still a
+  build-time npm dependency bundled into the app's own JS — nothing is
+  fetched from a third-party CDN at runtime, so the zero-third-party-request
+  constraint still holds.
+- **`prefers-reduced-motion` remains non-negotiable.** Every one of the 12
+  files that imports `motion/react` calls `useReducedMotion()` and either
+  skips the animated path entirely or renders instantly — verified by
+  grepping every motion-importing file for the hook. This was treated as a
+  hard constraint, not a nice-to-have, consistent with the site's WCAG AA
+  commitment elsewhere.
+- **New primitives in `src/components/motion/`**: `Reveal` (spring-based
+  scroll reveal, replaces the old IntersectionObserver+CSS version),
+  `TiltCard` (cursor-tracked 3D tilt + shine, used on every card surface:
+  KEY cards, escape ladder, guide cards, tool cards, trust band),
+  `Magnetic` (cursor-pull wrapper on primary CTAs), `AnimatedCounter`
+  (count-up number, used in the quiz score dial), `PageTransition` (wired
+  through `app/[locale]/template.tsx`, which Next.js remounts on every
+  navigation — this is what makes a route-level fade possible in the App
+  Router without fighting its rendering model).
+- **Quiz flow got the deepest pass**: `AnimatePresence` drives cross-fades
+  between intro/questions/result, individual questions slide
+  directionally (forward vs. back, tracked via a `direction` state var),
+  the score dial's arc draws in with the counter ticking up underneath it,
+  and result sections stagger in. Confirmed via build output that the
+  intro step still server-renders full text content (not just an empty
+  shell) — this matters because an earlier bug (fixed pre-motion-pass) had
+  the quiz page rendering blank until JS hydrated, which hurt both SEO and
+  perceived performance; the AnimatePresence refactor could easily have
+  reintroduced it if `initial` states had hidden content from SSR HTML,
+  so this was checked explicitly rather than assumed.
+- **Ambient hero background is pure CSS** (`.ambient-glow`/`.ambient-grid`
+  in `globals.css`), not JS-driven — it needs to render before hydration
+  and cost nothing on the main thread. Two blurred, slowly-drifting
+  radial gradients plus a masked dot grid, all `opacity`/`transform` only
+  (GPU-cheap), and collapsed to a static frame by the same global
+  `prefers-reduced-motion` media query that already covered every other
+  CSS transition on the site.
+- **Severity red is the only color exception, motion is not a color
+  exception.** The red-alert treatment on `/policies` (from the previous
+  round of work) stays red; nothing about this motion pass reintroduces
+  color elsewhere — tilt shines, ambient glows, and hover states all use
+  `color-mix(in oklch, var(--foreground) …)`, staying inside the
+  monochrome system rather than adding a new accent.
+- Fixed one real accessibility bug in passing: the shared `Accordion`
+  primitive swapped its chevron icon by hiding/showing two separate
+  `<svg>` elements; replaced with a single icon that rotates via CSS
+  `transition-transform`, which is both simpler and avoids a layout
+  flash some screen readers' accessibility trees handled inconsistently
+  with the hidden/shown pair.
+
 ## /policies — third-party policy reviews (added post-v1)
 
 - **Content is grounded in live web research, not training-data memory.**

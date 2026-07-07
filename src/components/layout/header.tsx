@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/motion/magnetic";
 
 export async function Header() {
   const t = await getTranslations("nav");
@@ -38,9 +39,11 @@ export async function Header() {
             <LanguageSwitcher label={t("language")} />
           </div>
           <ThemeToggle label={t("toggleTheme")} />
-          <Button size="sm" className="hidden md:inline-flex" render={<Link href="/quiz" />}>
-            {t("quiz")}
-          </Button>
+          <Magnetic className="hidden md:inline-flex">
+            <Button size="sm" render={<Link href="/quiz" />}>
+              {t("quiz")}
+            </Button>
+          </Magnetic>
           <MobileNav links={links} quizLabel={t("quiz")} languageLabel={t("language")} menuLabel={t("menu")} />
         </div>
       </div>

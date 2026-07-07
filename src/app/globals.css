@@ -175,3 +175,56 @@
     }
   }
 }
+
+/* Ambient hero background: two slow-drifting soft grayscale glows plus a
+   faint dot grid. Pure CSS — renders before JS hydrates, GPU-cheap
+   (opacity/transform only), and collapses to a static frame under the
+   prefers-reduced-motion override above. */
+@keyframes drift-a {
+  0%, 100% { transform: translate(-8%, -6%) scale(1); }
+  50% { transform: translate(6%, 8%) scale(1.15); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(10%, 6%) scale(1.1); }
+  50% { transform: translate(-8%, -10%) scale(0.95); }
+}
+
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-glow::before,
+.ambient-glow::after {
+  content: "";
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  max-width: 640px;
+  max-height: 640px;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+}
+.ambient-glow::before {
+  top: -10%;
+  left: -10%;
+  background: color-mix(in oklch, var(--foreground) 8%, transparent);
+  animation: drift-a 22s ease-in-out infinite;
+}
+.ambient-glow::after {
+  bottom: -15%;
+  right: -10%;
+  background: color-mix(in oklch, var(--foreground) 6%, transparent);
+  animation: drift-b 26s ease-in-out infinite;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 90%);
+  opacity: 0.35;
+}

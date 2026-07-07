@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { Download, RotateCcw, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -22,15 +23,30 @@ import { BAND_ACCENT } from "@/lib/score-band-accent";
 import { drawShareImage, canvasToDownloadBlob } from "@/lib/quiz-share-image";
 import { QuestionCard } from "@/components/quiz/question-card";
 import { ScoreDial } from "@/components/quiz/score-dial";
+import { Magnetic } from "@/components/motion/magnetic";
 
 type Step = "intro" | "questions" | "result";
+
+const STEP_VARIANTS = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -12 },
+};
+
+const QUESTION_VARIANTS = {
+  initial: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 40 : -40 }),
+  animate: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -40 : 40 }),
+};
 
 export function QuizApp() {
   const t = useTranslations("quiz");
   const locale = useLocale() as Locale;
+  const reduceMotion = useReducedMotion();
 
   const [step, setStep] = useState<Step>("intro");
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [score, setScore] = useState<number | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -58,6 +74,7 @@ export function QuizApp() {
 
   async function handleNext() {
     if (index < total - 1) {
+      setDirection(1);
       setIndex(index + 1);
       return;
     }
@@ -73,6 +90,7 @@ export function QuizApp() {
   }
 
   function handleBack() {
+    setDirection(-1);
     setIndex((i) => Math.max(0, i - 1));
   }
 
@@ -81,6 +99,7 @@ export function QuizApp() {
     setAnswers({});
     setScore(null);
     setIndex(0);
+    setDirection(1);
     setStep("intro");
   }
 
@@ -108,63 +127,146 @@ export function QuizApp() {
     URL.revokeObjectURL(url);
   }
 
-  if (step === "intro") {
-    return (
-      <div className="mx-auto max-w-xl text-center">
-        <Badge variant="secondary" className="mb-4">{t("eyebrow")}</Badge>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("title")}</h1>
-        <p className="mt-4 text-muted-foreground">{t("intro")}</p>
-        <Button size="lg" className="mt-8" onClick={() => setStep("questions")}>
-          {t("start")}
-        </Button>
-      </div>
-    );
-  }
+  const stepTransition = reduceMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut" as const };
 
-  if (step === "questions") {
-    return (
-      <div className="mx-auto max-w-xl">
-        <div className="mb-6">
-          <p className="mb-2 text-sm text-muted-foreground">
-            {t("questionOf", { current: index + 1, total })}
-          </p>
-          <Progress value={((index + 1) / total) * 100} />
-        </div>
+  return (
+    <AnimatePresence mode="wait">
+      {step === "intro" && (
+        <motion.div
+          key="intro"
+          initial={reduceMotion ? undefined : STEP_VARIANTS.initial}
+          animate={STEP_VARIANTS.animate}
+          exit={reduceMotion ? undefined : STEP_VARIANTS.exit}
+          transition={stepTransition}
+          className="mx-auto max-w-xl text-center"
+        >
+          <Badge variant="secondary" className="mb-4">{t("eyebrow")}</Badge>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("title")}</h1>
+          <p className="mt-4 text-muted-foreground">{t("intro")}</p>
+          <Magnetic className="mt-8 inline-block">
+            <Button size="lg" onClick={() => setStep("questions")}>
+              {t("start")}
+            </Button>
+          </Magnetic>
+        </motion.div>
+      )}
 
-        <QuestionCard
-          question={currentQuestion}
+      {step === "questions" && (
+        <motion.div
+          key="questions"
+          initial={reduceMotion ? undefined : STEP_VARIANTS.initial}
+          animate={STEP_VARIANTS.animate}
+          exit={reduceMotion ? undefined : STEP_VARIANTS.exit}
+          transition={stepTransition}
+          className="mx-auto max-w-xl"
+        >
+          <div className="mb-6">
+            <p className="mb-2 text-sm text-muted-foreground">
+              {t("questionOf", { current: index + 1, total })}
+            </p>
+            <Progress value={((index + 1) / total) * 100} />
+          </div>
+
+          <div className="relative overflow-hidden">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div
+                key={currentQuestion.id}
+                custom={direction}
+                variants={reduceMotion ? undefined : QUESTION_VARIANTS}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }}
+              >
+                <QuestionCard
+                  question={currentQuestion}
+                  locale={locale}
+                  selected={answers[currentQuestion.id]}
+                  onSelect={handleSelect}
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-8 flex items-center justify-between">
+            <Magnetic>
+              <Button variant="ghost" onClick={handleBack} disabled={index === 0}>
+                {t("back")}
+              </Button>
+            </Magnetic>
+            <Magnetic>
+              <Button onClick={handleNext} disabled={!answers[currentQuestion.id]}>
+                {index === total - 1 ? t("seeResult") : t("next")}
+              </Button>
+            </Magnetic>
+          </div>
+          <p className="mt-4 text-center text-xs text-muted-foreground">{t("savedNote")}</p>
+        </motion.div>
+      )}
+
+      {step === "result" && score !== null && (
+        <ResultView
+          key="result"
+          score={score}
           locale={locale}
-          selected={answers[currentQuestion.id]}
-          onSelect={handleSelect}
+          t={t}
+          reduceMotion={Boolean(reduceMotion)}
+          onRetake={handleRetake}
+          onShare={handleShare}
+          sharing={sharing}
+          canvasRef={canvasRef}
+          stepTransition={stepTransition}
         />
+      )}
+    </AnimatePresence>
+  );
+}
 
-        <div className="mt-8 flex items-center justify-between">
-          <Button variant="ghost" onClick={handleBack} disabled={index === 0}>
-            {t("back")}
-          </Button>
-          <Button onClick={handleNext} disabled={!answers[currentQuestion.id]}>
-            {index === total - 1 ? t("seeResult") : t("next")}
-          </Button>
-        </div>
-        <p className="mt-4 text-center text-xs text-muted-foreground">{t("savedNote")}</p>
-      </div>
-    );
-  }
-
-  // result
-  if (score === null) return null;
+function ResultView({
+  score,
+  locale,
+  t,
+  reduceMotion,
+  onRetake,
+  onShare,
+  sharing,
+  canvasRef,
+  stepTransition,
+}: {
+  score: number;
+  locale: Locale;
+  t: ReturnType<typeof useTranslations>;
+  reduceMotion: boolean;
+  onRetake: () => void;
+  onShare: () => void;
+  sharing: boolean;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
+  stepTransition: Transition;
+}) {
   const band = scoreToBand(score);
   const levelId = scoreToLevelId(score);
   const level = getEscapeLevel(levelId);
   const exposureLabel = t(`exposure${band.charAt(0).toUpperCase()}${band.slice(1)}` as "exposureLow");
 
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <motion.div
+      initial={reduceMotion ? undefined : STEP_VARIANTS.initial}
+      animate={STEP_VARIANTS.animate}
+      exit={reduceMotion ? undefined : STEP_VARIANTS.exit}
+      transition={stepTransition}
+      className="mx-auto max-w-2xl text-center"
+    >
       <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{t("resultTitle")}</p>
       <div className="mt-6 flex justify-center">
         <ScoreDial score={score} accent={BAND_ACCENT[band]} label={t("resultTitle")} />
       </div>
-      <Badge className="mt-4" variant="secondary">{exposureLabel}</Badge>
+      <motion.div
+        initial={reduceMotion ? undefined : { opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={reduceMotion ? { duration: 0 } : { delay: 1.0, type: "spring", stiffness: 300, damping: 20 }}
+      >
+        <Badge className="mt-4" variant="secondary">{exposureLabel}</Badge>
+      </motion.div>
 
       {level && (
         <>
@@ -186,27 +288,33 @@ export function QuizApp() {
             </ul>
           </div>
 
-          <Button size="lg" className="mt-6" render={<Link href={`/escape/${level.id}`} />}>
-            {t("goToLevel", { level: level.number })}
-          </Button>
+          <Magnetic className="mt-6 inline-block">
+            <Button size="lg" render={<Link href={`/escape/${level.id}`} />}>
+              {t("goToLevel", { level: level.number })}
+            </Button>
+          </Magnetic>
         </>
       )}
 
       <div className="mt-8 flex flex-col items-center gap-3 border-t border-border pt-6 sm:flex-row sm:justify-center">
-        <Button variant="outline" onClick={handleRetake}>
-          <RotateCcw className="mr-1.5 size-4" /> {t("retake")}
-        </Button>
-        <Button variant="outline" onClick={handleShare} disabled={sharing}>
-          {sharing ? (
-            <Share2 className="mr-1.5 size-4 animate-pulse" />
-          ) : (
-            <Download className="mr-1.5 size-4" />
-          )}
-          {sharing ? t("shareGenerating") : t("shareCta")}
-        </Button>
+        <Magnetic>
+          <Button variant="outline" onClick={onRetake}>
+            <RotateCcw className="mr-1.5 size-4" /> {t("retake")}
+          </Button>
+        </Magnetic>
+        <Magnetic>
+          <Button variant="outline" onClick={onShare} disabled={sharing}>
+            {sharing ? (
+              <Share2 className="mr-1.5 size-4 animate-pulse" />
+            ) : (
+              <Download className="mr-1.5 size-4" />
+            )}
+            {sharing ? t("shareGenerating") : t("shareCta")}
+          </Button>
+        </Magnetic>
       </div>
       <p className="mt-4 text-xs text-muted-foreground">{t("savedNote")}</p>
       <canvas ref={canvasRef} className="hidden" aria-hidden />
-    </div>
+    </motion.div>
   );
 }

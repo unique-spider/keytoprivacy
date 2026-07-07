@@ -128,7 +128,10 @@ export function PolicyReviewItem({
                 return (
                   <li
                     key={i}
-                    className={cn("flex gap-2.5 rounded-lg border p-3", style.row)}
+                    className={cn(
+                      "flex gap-2.5 rounded-lg border p-3 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-sm",
+                      style.row,
+                    )}
                   >
                     <Icon className={cn("mt-0.5 size-4 shrink-0", style.icon_)} aria-hidden />
                     <div>
