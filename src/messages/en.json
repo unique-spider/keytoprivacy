@@ -148,7 +148,11 @@
     "cons": "Cons",
     "verdict": "Our honest verdict",
     "readOfficial": "Read the official policy",
-    "reviewedOn": "We reviewed this on {date}"
+    "reviewedOn": "We reviewed this on {date}",
+    "severityHigh": "High priority",
+    "severityMedium": "Worth knowing",
+    "severityLow": "Minor",
+    "aiAssistantsNote": "A pattern across all three AI assistants below: each one reserves a broad, undefined \"safety\" exception that can override your opt-out choice. None of them fully explain what triggers it."
   },
   "mySetupPage": {
     "title": "My actual setup",

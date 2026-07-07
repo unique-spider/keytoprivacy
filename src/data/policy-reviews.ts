@@ -5,6 +5,8 @@ export type PolicyCategory =
   | "messaging-social"
   | "productivity"
   | "shopping-voice"
+  | "video-conferencing"
+  | "ai-assistants"
   | "india-apps";
 
 export const POLICY_CATEGORY_LABELS: Record<PolicyCategory, Localized> = {
@@ -12,7 +14,22 @@ export const POLICY_CATEGORY_LABELS: Record<PolicyCategory, Localized> = {
   "messaging-social": { en: "Messaging & Social", ta: "மெசேஜிங் & சமூக ஊடகம்" },
   productivity: { en: "Productivity", ta: "உற்பத்தித்திறன்" },
   "shopping-voice": { en: "Shopping & Voice Assistants", ta: "ஷாப்பிங் & குரல் உதவியாளர்" },
+  "video-conferencing": { en: "Video Conferencing", ta: "வீடியோ கான்ஃபரன்சிங்" },
+  "ai-assistants": { en: "AI Assistants", ta: "AI உதவியாளர்கள்" },
   "india-apps": { en: "India-specific Apps", ta: "இந்திய-குறிப்பிட்ட ஆப்கள்" },
+};
+
+/**
+ * How seriously a trade-off should register with a reader. This is the one
+ * deliberate exception to the site's otherwise monochrome palette — "high"
+ * renders as an actual red alert, because severity here is a functional
+ * signal (how much this should worry you), not brand decoration.
+ */
+export type Severity = "high" | "medium" | "low";
+
+export type Con = {
+  text: Localized;
+  severity: Severity;
 };
 
 export type PolicyReview = {
@@ -25,7 +42,7 @@ export type PolicyReview = {
   summary: Localized;
   eulaNote: Localized;
   pros: Localized[];
-  cons: Localized[];
+  cons: Con[];
   verdict: Localized;
 };
 
@@ -51,9 +68,9 @@ export const policyReviews: PolicyReview[] = [
       { en: "Ad personalization explicitly excludes sensitive categories like race, religion, sexual orientation, and health", ta: "விளம்பர தனிப்பயனாக்கம் இனம், மதம், பாலியல் நோக்குநிலை, ஆரோக்கியம் போன்ற முக்கியமான வகைகளை வெளிப்படையாக விலக்குகிறது" },
     ],
     cons: [
-      { en: "The cross-service data combination has no full opt-out — it's been the default since 2012", ta: "குறுக்கு-சேவை தரவு இணைப்புக்கு முழு ஆப்ட்-அவுட் இல்லை — 2012 முதல் இது இயல்பானதாக உள்ளது" },
-      { en: "Fined €50M (2019), €150M (2021), and €325M (2025) by France's CNIL over consent and cookie violations, including ads inserted into Gmail", ta: "Gmail-இல் விளம்பரங்கள் செருகப்பட்டதற்கு உட்பட ஒப்புதல் மற்றும் குக்கீ மீறல்களுக்காக பிரான்சின் CNIL €50M (2019), €150M (2021), €325M (2025) அபராதம் விதித்தது" },
-      { en: "Fined $170M by the FTC/New York (2019) for collecting children's data on YouTube without parental consent", ta: "பெற்றோர் ஒப்புதல் இல்லாமல் YouTube-இல் குழந்தைகளின் தரவைச் சேகரித்ததற்காக FTC/நியூயார்க் (2019) $170M அபராதம் விதித்தது" },
+      { severity: "high", text: { en: "The cross-service data combination has no full opt-out — it's been the default since 2012", ta: "குறுக்கு-சேவை தரவு இணைப்புக்கு முழு ஆப்ட்-அவுட் இல்லை — 2012 முதல் இது இயல்பானதாக உள்ளது" } },
+      { severity: "high", text: { en: "Fined €50M (2019), €150M (2021), and €325M (2025) by France's CNIL over consent and cookie violations, including ads inserted into Gmail", ta: "Gmail-இல் விளம்பரங்கள் செருகப்பட்டதற்கு உட்பட ஒப்புதல் மற்றும் குக்கீ மீறல்களுக்காக பிரான்சின் CNIL €50M (2019), €150M (2021), €325M (2025) அபராதம் விதித்தது" } },
+      { severity: "high", text: { en: "Fined $170M by the FTC/New York (2019) for collecting children's data on YouTube without parental consent", ta: "பெற்றோர் ஒப்புதல் இல்லாமல் YouTube-இல் குழந்தைகளின் தரவைச் சேகரித்ததற்காக FTC/நியூயார்க் (2019) $170M அபராதம் விதித்தது" } },
     ],
     verdict: {
       en: "If you use any Google product, assume they see the whole picture, not just that one app. Their export and delete tools are genuinely good — the underlying business model of combining everything isn't going away because you asked nicely.",
@@ -80,8 +97,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "States it does not sell personal data and does not use its own ad identifier to track you across other apps", ta: "தனிப்பட்ட தரவை விற்பதில்லை என்றும் மற்ற ஆப்களில் உங்களைக் கண்காணிக்க தன் சொந்த விளம்பர அடையாளத்தைப் பயன்படுத்துவதில்லை என்றும் கூறுகிறது" },
     ],
     cons: [
-      { en: "France's antitrust regulator fined Apple €150M (2025) for making ATT's consent flow needlessly harder for competing apps than for Apple's own", ta: "போட்டி ஆப்களுக்கு ATT-இன் ஒப்புதல் செயல்முறையை Apple-இன் சொந்த ஆப்களை விட தேவையின்றி கடினமாக்கியதற்காக பிரான்சின் போட்டி ஒழுங்குமுறையாளர் Apple-க்கு €150M (2025) அபராதம் விதித்தார்" },
-      { en: "France's CNIL fined Apple €8M (2022) because App Store ad-personalization IDs were on by default without valid consent", ta: "App Store விளம்பர-தனிப்பயனாக்க ஐடிகள் சரியான ஒப்புதல் இல்லாமல் இயல்பாகவே இயங்கியதற்காக பிரான்சின் CNIL Apple-க்கு €8M (2022) அபராதம் விதித்தது" },
+      { severity: "medium", text: { en: "France's antitrust regulator fined Apple €150M (2025) for making ATT's consent flow needlessly harder for competing apps than for Apple's own", ta: "போட்டி ஆப்களுக்கு ATT-இன் ஒப்புதல் செயல்முறையை Apple-இன் சொந்த ஆப்களை விட தேவையின்றி கடினமாக்கியதற்காக பிரான்சின் போட்டி ஒழுங்குமுறையாளர் Apple-க்கு €150M (2025) அபராதம் விதித்தார்" } },
+      { severity: "medium", text: { en: "France's CNIL fined Apple €8M (2022) because App Store ad-personalization IDs were on by default without valid consent", ta: "App Store விளம்பர-தனிப்பயனாக்க ஐடிகள் சரியான ஒப்புதல் இல்லாமல் இயல்பாகவே இயங்கியதற்காக பிரான்சின் CNIL Apple-க்கு €8M (2022) அபராதம் விதித்தது" } },
     ],
     verdict: {
       en: "Apple's privacy marketing is mostly earned — but \"we block other trackers\" and \"we compete fairly with those trackers\" turned out to be two separate promises, and regulators caught Apple breaking the second one.",
@@ -108,8 +125,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "Advertising ID reset and a self-service Privacy Rights Portal for data access requests", ta: "விளம்பர ஐடி மறுஅமைப்பு மற்றும் தரவு அணுகல் கோரிக்கைகளுக்கான சுயசேவை தனியுரிமை உரிமைகள் போர்ட்டல்" },
     ],
     cons: [
-      { en: "In 2015, Samsung's own Smart TV privacy policy warned that spoken words picked up by voice recognition \"will be among the data captured and transmitted to a third party\" (Nuance) — the wording was removed only after public backlash", ta: "2015-ல், Samsung-இன் சொந்த Smart TV தனியுரிமைக் கொள்கை, குரல் அங்கீகாரத்தால் பிடிக்கப்படும் பேசப்பட்ட வார்த்தைகள் \"ஒரு மூன்றாம் தரப்புக்கு (Nuance) பிடிக்கப்பட்டு அனுப்பப்படும் தரவில் இருக்கும்\" என்று எச்சரித்தது — பொது எதிர்ப்புக்குப் பிறகுதான் அந்த வார்த்தைகள் நீக்கப்பட்டன" },
-      { en: "A researcher later found not all voice recordings sent to that third party were encrypted, despite earlier claims that they were", ta: "முன்பு உரிமைகோரப்பட்ட போதிலும், அந்த மூன்றாம் தரப்புக்கு அனுப்பப்பட்ட அனைத்து குரல் பதிவுகளும் என்க்ரிப்ட் செய்யப்படவில்லை என்று ஒரு ஆராய்ச்சியாளர் பின்னர் கண்டறிந்தார்" },
+      { severity: "low", text: { en: "In 2015, Samsung's own Smart TV privacy policy warned that spoken words picked up by voice recognition \"will be among the data captured and transmitted to a third party\" (Nuance) — the wording was removed only after public backlash", ta: "2015-ல், Samsung-இன் சொந்த Smart TV தனியுரிமைக் கொள்கை, குரல் அங்கீகாரத்தால் பிடிக்கப்படும் பேசப்பட்ட வார்த்தைகள் \"ஒரு மூன்றாம் தரப்புக்கு (Nuance) பிடிக்கப்பட்டு அனுப்பப்படும் தரவில் இருக்கும்\" என்று எச்சரித்தது — பொது எதிர்ப்புக்குப் பிறகுதான் அந்த வார்த்தைகள் நீக்கப்பட்டன" } },
+      { severity: "medium", text: { en: "A researcher later found not all voice recordings sent to that third party were encrypted, despite earlier claims that they were", ta: "முன்பு உரிமைகோரப்பட்ட போதிலும், அந்த மூன்றாம் தரப்புக்கு அனுப்பப்பட்ட அனைத்து குரல் பதிவுகளும் என்க்ரிப்ட் செய்யப்படவில்லை என்று ஒரு ஆராய்ச்சியாளர் பின்னர் கண்டறிந்தார்" } },
     ],
     verdict: {
       en: "The 2015 TV incident is a decade old and the wording was fixed — but it's a useful reminder to actually read what a \"smart\" device's microphone feature agrees to on your behalf. Third-party processing of voice data is still completely normal industry practice today.",
@@ -135,8 +152,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "After the 2020 research below went public, Xiaomi shipped an opt-out toggle for the specific browser tracking that was found — a real, if reactive, fix", ta: "கீழே உள்ள 2020 ஆராய்ச்சி வெளியானதும், கண்டறியப்பட்ட குறிப்பிட்ட பிரௌசர் கண்காணிப்புக்கு Xiaomi ஒரு ஆப்ட்-அவுட் டாகிளை வெளியிட்டது — ஒரு உண்மையான, ஆனால் எதிர்வினையான, சரிசெய்தல்" },
     ],
     cons: [
-      { en: "A 2020 security researcher found the default Mi Browser recorded search queries and browsing history — even in Incognito mode — and sent it to servers in Singapore and Russia, affecting apps with 15+ million downloads", ta: "இயல்பான Mi Browser தேடல் வினவல்கள் மற்றும் உலாவல் வரலாற்றை — Incognito பயன்முறையிலும் கூட — பதிவு செய்து சிங்கப்பூர் மற்றும் ரஷ்யாவில் உள்ள சர்வர்களுக்கு அனுப்பியதை 2020-ல் ஒரு பாதுகாப்பு ஆராய்ச்சியாளர் கண்டறிந்தார், இது 15+ மில்லியன் பதிவிறக்கங்கள் கொண்ட ஆப்களைப் பாதித்தது" },
-      { en: "A second researcher disputed Xiaomi's \"anonymized\" claim, showing the data was still tagged with a persistent device ID even in incognito mode", ta: "Xiaomi-இன் \"அநாமதேயமாக்கப்பட்டது\" என்ற கூற்றை இரண்டாவது ஆராய்ச்சியாளர் மறுத்தார், incognito பயன்முறையிலும் தரவு ஒரு நிலையான சாதன ஐடியுடன் குறியிடப்பட்டிருந்தது என்பதைக் காட்டினார்" },
+      { severity: "high", text: { en: "A 2020 security researcher found the default Mi Browser recorded search queries and browsing history — even in Incognito mode — and sent it to servers in Singapore and Russia, affecting apps with 15+ million downloads", ta: "இயல்பான Mi Browser தேடல் வினவல்கள் மற்றும் உலாவல் வரலாற்றை — Incognito பயன்முறையிலும் கூட — பதிவு செய்து சிங்கப்பூர் மற்றும் ரஷ்யாவில் உள்ள சர்வர்களுக்கு அனுப்பியதை 2020-ல் ஒரு பாதுகாப்பு ஆராய்ச்சியாளர் கண்டறிந்தார், இது 15+ மில்லியன் பதிவிறக்கங்கள் கொண்ட ஆப்களைப் பாதித்தது" } },
+      { severity: "high", text: { en: "A second researcher disputed Xiaomi's \"anonymized\" claim, showing the data was still tagged with a persistent device ID even in incognito mode", ta: "Xiaomi-இன் \"அநாமதேயமாக்கப்பட்டது\" என்ற கூற்றை இரண்டாவது ஆராய்ச்சியாளர் மறுத்தார், incognito பயன்முறையிலும் தரவு ஒரு நிலையான சாதன ஐடியுடன் குறியிடப்பட்டிருந்தது என்பதைக் காட்டினார்" } },
     ],
     verdict: {
       en: "If you use a Xiaomi/Redmi phone, the safest assumption is that the bundled first-party apps — the browser especially — are more invasive by default than a neutral alternative. Swapping the default browser is genuinely worth doing on these devices specifically.",
@@ -163,8 +180,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "Disappearing Messages (24 hours/7 days/90 days) and 2025's Advanced Chat Privacy, which blocks exports and auto-downloads in flagged chats", ta: "மறையும் செய்திகள் (24 மணி நேரம்/7 நாட்கள்/90 நாட்கள்) மற்றும் 2025-இன் Advanced Chat Privacy, குறிக்கப்பட்ட உரையாடல்களில் ஏற்றுமதி மற்றும் தானியங்கி பதிவிறக்கத்தைத் தடுக்கிறது" },
     ],
     cons: [
-      { en: "Ireland's DPC fined WhatsApp €225M (2021) for failing to clearly explain its data practices to users and non-users", ta: "பயனர்கள் மற்றும் பயனர் அல்லாதவர்களுக்கு அதன் தரவு நடைமுறைகளை தெளிவாக விளக்கத் தவறியதற்காக அயர்லாந்தின் DPC WhatsApp-க்கு €225M (2021) அபராதம் விதித்தது" },
-      { en: "India's CCI fined WhatsApp ₹213.14 crore (Nov 2024) over the 2021 forced consent update; a 5-year ban on ad-data-sharing with Meta was later overturned on appeal (Nov 2025), though the fine still stands", ta: "2021 கட்டாய ஒப்புதல் புதுப்பிப்புக்காக இந்தியாவின் CCI WhatsApp-க்கு ₹213.14 கோடி (நவம்பர் 2024) அபராதம் விதித்தது; Meta-உடன் விளம்பர-தரவு பகிர்வுக்கான 5-ஆண்டு தடை பின்னர் மேல்முறையீட்டில் ரத்து செய்யப்பட்டது (நவம்பர் 2025), அபராதம் மட்டும் தொடர்கிறது" },
+      { severity: "high", text: { en: "Ireland's DPC fined WhatsApp €225M (2021) for failing to clearly explain its data practices to users and non-users", ta: "பயனர்கள் மற்றும் பயனர் அல்லாதவர்களுக்கு அதன் தரவு நடைமுறைகளை தெளிவாக விளக்கத் தவறியதற்காக அயர்லாந்தின் DPC WhatsApp-க்கு €225M (2021) அபராதம் விதித்தது" } },
+      { severity: "high", text: { en: "India's CCI fined WhatsApp ₹213.14 crore (Nov 2024) over the 2021 forced consent update; a 5-year ban on ad-data-sharing with Meta was later overturned on appeal (Nov 2025), so that specific protection no longer applies even though the fine stands", ta: "2021 கட்டாய ஒப்புதல் புதுப்பிப்புக்காக இந்தியாவின் CCI WhatsApp-க்கு ₹213.14 கோடி (நவம்பர் 2024) அபராதம் விதித்தது; Meta-உடன் விளம்பர-தரவு பகிர்வுக்கான 5-ஆண்டு தடை பின்னர் மேல்முறையீட்டில் ரத்து செய்யப்பட்டது (நவம்பர் 2025), அபராதம் தொடர்ந்தாலும் அந்த குறிப்பிட்ட பாதுகாப்பு இனி பொருந்தாது" } },
     ],
     verdict: {
       en: "The encryption is real and it matters. But \"your messages are private\" and \"your metadata is private\" are two different claims — only the first one is actually true, and regulators in two different countries have fined Meta specifically over how honestly that distinction was communicated.",
@@ -190,7 +207,7 @@ export const policyReviews: PolicyReview[] = [
       { en: "Teen Accounts (Sept 2024) default under-18 accounts to private, restrict who can message them, and filter sensitive content — rolled out to India in early 2025", ta: "Teen Accounts (செப்டம்பர் 2024) 18 வயதுக்குட்பட்டோரின் கணக்குகளை இயல்பாகவே தனிப்பட்டதாக்குகிறது, யார் மெசேஜ் அனுப்பலாம் என்பதைக் கட்டுப்படுத்துகிறது, முக்கியமான உள்ளடக்கத்தை வடிகட்டுகிறது — 2025 தொடக்கத்தில் இந்தியாவில் அறிமுகப்படுத்தப்பட்டது" },
     ],
     cons: [
-      { en: "Ireland's DPC fined Instagram €405M (2022) — the largest such fine at the time — for publicly exposing child users' contact details through a business-account feature and defaulting children's accounts to public", ta: "ஒரு பிசினஸ்-கணக்கு அம்சத்தின் மூலம் குழந்தை பயனர்களின் தொடர்பு விவரங்களை பொதுவில் வெளிப்படுத்தியதற்காகவும், குழந்தைகளின் கணக்குகளை இயல்பாகவே பொதுவானதாக அமைத்ததற்காகவும் அயர்லாந்தின் DPC Instagram-க்கு €405M (2022) — அந்த நேரத்தில் இது போன்ற மிகப்பெரிய அபராதம் — விதித்தது" },
+      { severity: "high", text: { en: "Ireland's DPC fined Instagram €405M (2022) — the largest such fine at the time — for publicly exposing child users' contact details through a business-account feature and defaulting children's accounts to public", ta: "ஒரு பிசினஸ்-கணக்கு அம்சத்தின் மூலம் குழந்தை பயனர்களின் தொடர்பு விவரங்களை பொதுவில் வெளிப்படுத்தியதற்காகவும், குழந்தைகளின் கணக்குகளை இயல்பாகவே பொதுவானதாக அமைத்ததற்காகவும் அயர்லாந்தின் DPC Instagram-க்கு €405M (2022) — அந்த நேரத்தில் இது போன்ற மிகப்பெரிய அபராதம் — விதித்தது" } },
     ],
     verdict: {
       en: "Teen Accounts is a real, meaningful default-safety improvement worth knowing about if you manage a young person's account. The €405M fine over children's data being public by default shows exactly why that default mattered in the first place.",
@@ -216,8 +233,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "The 2019 FTC settlement forced Meta to create an independent privacy oversight board and requires Zuckerberg to personally certify compliance every quarter — a structural check most companies don't have", ta: "2019 FTC தீர்வு Meta-வை ஒரு சுயாதீன தனியுரிமை மேற்பார்வை வாரியத்தை உருவாக்க கட்டாயப்படுத்தியது, ஒவ்வொரு காலாண்டிலும் இணக்கத்தை Zuckerberg தனிப்பட்ட முறையில் சான்றளிக்க வேண்டும் என்று கோருகிறது — பெரும்பாலான நிறுவனங்களிடம் இல்லாத ஒரு கட்டமைப்பு சரிபார்ப்பு" },
     ],
     cons: [
-      { en: "A $5 billion FTC fine (2019) over Cambridge Analytica-era privacy control failures — the largest privacy penalty by any government at the time", ta: "Cambridge Analytica-கால தனியுரிமை கட்டுப்பாட்டு தோல்விகளுக்காக $5 பில்லியன் FTC அபராதம் (2019) — அந்த நேரத்தில் எந்த அரசாங்கமும் விதித்த மிகப்பெரிய தனியுரிமை அபராதம்" },
-      { en: "A €200M EU fine (April 2025) — the first-ever Digital Markets Act penalty — over the \"pay or consent\" ad model", ta: "\"pay or consent\" விளம்பர மாதிரிக்காக €200M EU அபராதம் (ஏப்ரல் 2025) — முதல்-முறை Digital Markets Act அபராதம்" },
+      { severity: "high", text: { en: "A $5 billion FTC fine (2019) over Cambridge Analytica-era privacy control failures — the largest privacy penalty by any government at the time", ta: "Cambridge Analytica-கால தனியுரிமை கட்டுப்பாட்டு தோல்விகளுக்காக $5 பில்லியன் FTC அபராதம் (2019) — அந்த நேரத்தில் எந்த அரசாங்கமும் விதித்த மிகப்பெரிய தனியுரிமை அபராதம்" } },
+      { severity: "medium", text: { en: "A €200M EU fine (April 2025) — the first-ever Digital Markets Act penalty — over the \"pay or consent\" ad model", ta: "\"pay or consent\" விளம்பர மாதிரிக்காக €200M EU அபராதம் (ஏப்ரல் 2025) — முதல்-முறை Digital Markets Act அபராதம்" } },
     ],
     verdict: {
       en: "Facebook's own voluntary privacy improvements are thin — most of what protects you here was imposed by regulators, not offered proactively. Worth remembering when you're deciding how much to trust a default setting.",
@@ -244,8 +261,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "A clear advertising-ID opt-out in Windows Settings, and an explicit no-ad-targeting-from-private-content policy", ta: "Windows Settings-இல் தெளிவான விளம்பர-ஐடி ஆப்ட்-அவுட், தனிப்பட்ட-உள்ளடக்கத்திலிருந்து-விளம்பர-இலக்கு-வைக்காத வெளிப்படையான கொள்கை" },
     ],
     cons: [
-      { en: "France's CNIL fined Microsoft €60M (2022) because Bing's cookie banner made \"accept all\" one click and \"refuse all\" two", ta: "Bing-இன் குக்கீ பேனர் \"அனைத்தையும் ஏற்கவும்\" என்பதை ஒரு கிளிக்காகவும், \"அனைத்தையும் நிராகரி\" என்பதை இரண்டு கிளிக்காகவும் ஆக்கியதற்காக பிரான்சின் CNIL Microsoft-க்கு €60M (2022) அபராதம் விதித்தது" },
-      { en: "Ireland's DPC fined LinkedIn (Microsoft-owned) €310M (2024) for improperly relying on \"consent\" and \"legitimate interest\" to justify behavioral ad targeting", ta: "நடத்தை-அடிப்படையிலான விளம்பர இலக்கு வைப்பை நியாயப்படுத்த \"ஒப்புதல்\" மற்றும் \"நியாயமான நலன்\" ஆகியவற்றை முறையற்ற முறையில் நம்பியதற்காக அயர்லாந்தின் DPC LinkedIn-க்கு (Microsoft-உடையது) €310M (2024) அபராதம் விதித்தது" },
+      { severity: "medium", text: { en: "France's CNIL fined Microsoft €60M (2022) because Bing's cookie banner made \"accept all\" one click and \"refuse all\" two", ta: "Bing-இன் குக்கீ பேனர் \"அனைத்தையும் ஏற்கவும்\" என்பதை ஒரு கிளிக்காகவும், \"அனைத்தையும் நிராகரி\" என்பதை இரண்டு கிளிக்காகவும் ஆக்கியதற்காக பிரான்சின் CNIL Microsoft-க்கு €60M (2022) அபராதம் விதித்தது" } },
+      { severity: "high", text: { en: "Ireland's DPC fined LinkedIn (Microsoft-owned) €310M (2024) for improperly relying on \"consent\" and \"legitimate interest\" to justify behavioral ad targeting", ta: "நடத்தை-அடிப்படையிலான விளம்பர இலக்கு வைப்பை நியாயப்படுத்த \"ஒப்புதல்\" மற்றும் \"நியாயமான நலன்\" ஆகியவற்றை முறையற்ற முறையில் நம்பியதற்காக அயர்லாந்தின் DPC LinkedIn-க்கு (Microsoft-உடையது) €310M (2024) அபராதம் விதித்தது" } },
     ],
     verdict: {
       en: "The email/chat-content carve-out is a genuinely useful, specific promise worth holding them to. The LinkedIn fine is a reminder that \"professional network\" doesn't mean \"exempt from ad-targeting economics.\"",
@@ -272,8 +289,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "Echo devices have a physical microphone-off button that cuts power to the mic", ta: "Echo சாதனங்களில் மைக்ரோஃபோனுக்கான மின்சாரத்தை துண்டிக்கும் ஒரு பிசிக்கல் மைக்-ஆஃப் பட்டன் உள்ளது" },
     ],
     cons: [
-      { en: "The FTC and DOJ fined Amazon $25M (2023) for keeping children's Alexa voice recordings indefinitely and using them to improve Alexa despite promising deletion", ta: "குழந்தைகளின் Alexa குரல் பதிவுகளை காலவரையின்றி வைத்திருந்து, நீக்கம் செய்வதாக வாக்குறுதி அளித்த போதிலும் Alexa-வை மேம்படுத்த அவற்றைப் பயன்படுத்தியதற்காக FTC மற்றும் DOJ Amazon-க்கு $25M (2023) அபராதம் விதித்தன" },
-      { en: "Ring (Amazon-owned) was fined $5.8M (2023) after employees were found watching customers' home camera footage — including in bathrooms and bedrooms — over several months", ta: "பல மாதங்களாக ஊழியர்கள் வாடிக்கையாளர்களின் வீட்டு கேமரா காட்சிகளை — குளியலறைகள், படுக்கையறைகள் உட்பட — பார்த்துக்கொண்டிருந்தது கண்டறியப்பட்டதால் Ring-க்கு (Amazon-உடையது) $5.8M (2023) அபராதம் விதிக்கப்பட்டது" },
+      { severity: "high", text: { en: "The FTC and DOJ fined Amazon $25M (2023) for keeping children's Alexa voice recordings indefinitely and using them to improve Alexa despite promising deletion", ta: "குழந்தைகளின் Alexa குரல் பதிவுகளை காலவரையின்றி வைத்திருந்து, நீக்கம் செய்வதாக வாக்குறுதி அளித்த போதிலும் Alexa-வை மேம்படுத்த அவற்றைப் பயன்படுத்தியதற்காக FTC மற்றும் DOJ Amazon-க்கு $25M (2023) அபராதம் விதித்தன" } },
+      { severity: "high", text: { en: "Ring (Amazon-owned) was fined $5.8M (2023) after employees were found watching customers' home camera footage — including in bathrooms and bedrooms — over several months", ta: "பல மாதங்களாக ஊழியர்கள் வாடிக்கையாளர்களின் வீட்டு கேமரா காட்சிகளை — குளியலறைகள், படுக்கையறைகள் உட்பட — பார்த்துக்கொண்டிருந்தது கண்டறியப்பட்டதால் Ring-க்கு (Amazon-உடையது) $5.8M (2023) அபராதம் விதிக்கப்பட்டது" } },
     ],
     verdict: {
       en: "The Ring case specifically is worth knowing if you're considering a home camera from them — the failure wasn't a hack, it was inadequate internal controls on who could watch your footage.",
@@ -299,8 +316,8 @@ export const policyReviews: PolicyReview[] = [
       { en: "A public unlisting tool (truecaller.com/unlisting) lets anyone — user or not — request their number's removal, usually within about a day", ta: "ஒரு பொது அன்-லிஸ்டிங் கருவி (truecaller.com/unlisting) யாரையும் — பயனராக இருந்தாலும் இல்லாவிட்டாலும் — தங்கள் எண்ணை அகற்ற கோர அனுமதிக்கிறது, பொதுவாக ஒரு நாளுக்குள்" },
     ],
     cons: [
-      { en: "Multiple dark-web listings (2019-2020) of tens of millions of Indian Truecaller-linked records surfaced for sale; Truecaller denies any breach of its own systems", ta: "பத்து மில்லியன் கணக்கான இந்திய Truecaller-தொடர்பான பதிவுகள் விற்பனைக்கு டார்க்-வெப்பில் பல முறை (2019-2020) தோன்றின; Truecaller தன் சொந்த அமைப்புகளின் எந்த மீறலையும் மறுக்கிறது" },
-      { en: "Investigative reporting found the company applies visibly weaker consent standards in India than in the EU or Nigeria, citing India's lighter data-protection law as the reason", ta: "இந்தியாவின் இலகுவான தரவு-பாதுகாப்புச் சட்டத்தைக் காரணமாகக் கூறி, EU அல்லது நைஜீரியாவை விட இந்தியாவில் நிறுவனம் காணக்கூடிய அளவு பலவீனமான ஒப்புதல் தரங்களைப் பயன்படுத்துவதாக விசாரணை அறிக்கை கண்டறிந்தது" },
+      { severity: "medium", text: { en: "Multiple dark-web listings (2019-2020) of tens of millions of Indian Truecaller-linked records surfaced for sale; Truecaller denies any breach of its own systems", ta: "பத்து மில்லியன் கணக்கான இந்திய Truecaller-தொடர்பான பதிவுகள் விற்பனைக்கு டார்க்-வெப்பில் பல முறை (2019-2020) தோன்றின; Truecaller தன் சொந்த அமைப்புகளின் எந்த மீறலையும் மறுக்கிறது" } },
+      { severity: "high", text: { en: "Truecaller's database is built largely without consent — most numbers in it belong to people who never installed the app or agreed to anything, and investigative reporting found India gets visibly weaker consent standards than the EU or Nigeria", ta: "Truecaller-இன் தரவுத்தளம் பெரும்பாலும் ஒப்புதல் இல்லாமல் கட்டமைக்கப்பட்டுள்ளது — அதில் உள்ள பெரும்பாலான எண்கள் ஆப்பை ஒருபோதும் நிறுவாத அல்லது எதற்கும் ஒப்புக்கொள்ளாதவர்களுக்குச் சொந்தமானவை, EU அல்லது நைஜீரியாவை விட இந்தியாவுக்கு காணக்கூடிய அளவு பலவீனமான ஒப்புதல் தரங்கள் வழங்கப்படுவதாக விசாரணை அறிக்கை கண்டறிந்துள்ளது" } },
     ],
     verdict: {
       en: "Unlisting yourself only fixes what's already in their database — it doesn't stop the next person who has your number from re-adding you the moment they install the app. This one is more about managing exposure than eliminating it.",
@@ -327,12 +344,131 @@ export const policyReviews: PolicyReview[] = [
       { en: "Multi-factor authentication (biometric/face ID + UPI PIN + password) for transactions", ta: "பரிவர்த்தனைகளுக்கு பல-காரணி அங்கீகாரம் (பயோமெட்ரிக்/முக அடையாளம் + UPI PIN + பாஸ்வேர்டு)" },
     ],
     cons: [
-      { en: "A Karnataka High Court case (2022-2025) confirmed PhonePe can be legally compelled to hand over a user's confidential transaction data and account credentials to police under a routine investigation notice", ta: "வழக்கமான விசாரணை அறிவிப்பின் கீழ் ஒரு பயனரின் ரகசிய பரிவர்த்தனை தரவையும் கணக்கு நற்சான்றிதழ்களையும் காவல்துறையிடம் ஒப்படைக்க PhonePe சட்டப்படி கட்டாயப்படுத்தப்படலாம் என்று கர்நாடக உயர் நீதிமன்ற வழக்கு (2022-2025) உறுதிப்படுத்தியது" },
-      { en: "The policy doesn't specify how long your data is retained beyond vague \"as lawfully required\" language", ta: "உங்கள் தரவு எவ்வளவு காலம் வைக்கப்படும் என்பதை கொள்கை \"சட்டப்படி தேவைப்படும் வரை\" என்ற தெளிவற்ற மொழிக்கு அப்பால் குறிப்பிடவில்லை" },
+      { severity: "medium", text: { en: "A Karnataka High Court case (2022-2025) confirmed PhonePe can be legally compelled to hand over a user's confidential transaction data and account credentials to police under a routine investigation notice", ta: "வழக்கமான விசாரணை அறிவிப்பின் கீழ் ஒரு பயனரின் ரகசிய பரிவர்த்தனை தரவையும் கணக்கு நற்சான்றிதழ்களையும் காவல்துறையிடம் ஒப்படைக்க PhonePe சட்டப்படி கட்டாயப்படுத்தப்படலாம் என்று கர்நாடக உயர் நீதிமன்ற வழக்கு (2022-2025) உறுதிப்படுத்தியது" } },
+      { severity: "low", text: { en: "The policy doesn't specify how long your data is retained beyond vague \"as lawfully required\" language", ta: "உங்கள் தரவு எவ்வளவு காலம் வைக்கப்படும் என்பதை கொள்கை \"சட்டப்படி தேவைப்படும் வரை\" என்ற தெளிவற்ற மொழிக்கு அப்பால் குறிப்பிடவில்லை" } },
     ],
     verdict: {
       en: "No major PhonePe data breach shows up in the public record, which matters. But remember any UPI app is legally reachable by law enforcement with far less friction than people assume — \"it's encrypted\" isn't the same as \"it's private from the government.\"",
       ta: "பொது பதிவில் எந்த பெரிய PhonePe தரவு மீறலும் தெரியவில்லை, இது முக்கியம். ஆனால் மக்கள் நினைப்பதை விட மிகக் குறைந்த சிரமத்துடன் எந்த UPI ஆப்பும் சட்டரீதியாக சட்ட அமலாக்கத்திற்கு எட்டக்கூடியது என்பதை நினைவில் கொள்ளுங்கள் — \"இது என்க்ரிப்ட் செய்யப்பட்டுள்ளது\" என்பது \"இது அரசாங்கத்திடமிருந்து தனிப்பட்டது\" என்று அர்த்தமல்ல.",
+    },
+  },
+  {
+    id: "zoom",
+    name: "Zoom",
+    category: "video-conferencing",
+    privacyUrl: "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+    termsUrl: "https://www.zoom.com/en/trust/terms/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Zoom has offered real, opt-in end-to-end encryption for meetings since October 2020 — but it comes with trade-offs: cloud recording, live transcription, and phone dial-in all stop working when it's on, and a meeting's host has to turn it on, not each participant.",
+      ta: "அக்டோபர் 2020 முதல் Zoom உண்மையான, ஆப்ட்-இன் end-to-end encryption-ஐ மீட்டிங்குகளுக்கு வழங்குகிறது — ஆனால் இதற்கு சமரசங்கள் உள்ளன: இது இயங்கும்போது க்ளவுட் பதிவு, நேரடி டிரான்ஸ்கிரிப்ஷன், மொபைல் டயல்-இன் அனைத்தும் வேலை செய்யாது, ஒவ்வொரு பங்கேற்பாளரும் அல்ல, மீட்டிங் ஹோஸ்ட்தான் இதை இயக்க வேண்டும்.",
+    },
+    eulaNote: {
+      en: "The FTC found that for years before 2020, Zoom told users its meetings had \"end-to-end, 256-bit encryption\" when they didn't — Zoom itself could access unencrypted meeting content the whole time.",
+      ta: "2020-க்கு முன் பல ஆண்டுகளாக, Zoom தன் மீட்டிங்குகளுக்கு \"end-to-end, 256-bit encryption\" இருப்பதாக பயனர்களிடம் கூறியது, ஆனால் அது இல்லை என்று FTC கண்டறிந்தது — Zoom-ஏ அந்த முழு நேரமும் என்க்ரிப்ட் செய்யப்படாத மீட்டிங் உள்ளடக்கத்தை அணுக முடிந்தது.",
+    },
+    pros: [
+      { en: "Real, opt-in end-to-end encryption is available for meetings up to 200 participants, with Zoom's own servers unable to see the encryption keys", ta: "200 பங்கேற்பாளர்கள் வரையிலான மீட்டிங்குகளுக்கு உண்மையான, ஆப்ட்-இன் end-to-end encryption கிடைக்கிறது, Zoom-இன் சொந்த சர்வர்களால் என்க்ரிப்ஷன் கீகளைப் பார்க்க முடியாது" },
+      { en: "After a 2023 backlash, Zoom rewrote its terms to explicitly rule out training AI models on customer content without explicit consent", ta: "2023 எதிர்ப்புக்குப் பிறகு, வெளிப்படையான ஒப்புதல் இல்லாமல் வாடிக்கையாளர் உள்ளடக்கத்தில் AI மாடல்களைப் பயிற்றுவிப்பதை வெளிப்படையாக விலக்க Zoom தன் விதிமுறைகளை மீண்டும் எழுதியது" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "The FTC found Zoom falsely claimed end-to-end encryption for years, and some recordings sat unencrypted on Zoom's own servers for up to two months (2020 settlement)", ta: "Zoom பல ஆண்டுகளாக end-to-end encryption இருப்பதாக தவறாகக் கூறியது என்று FTC கண்டறிந்தது, சில பதிவுகள் Zoom-இன் சொந்த சர்வர்களில் இரண்டு மாதங்கள் வரை என்க்ரிப்ட் செய்யப்படாமல் இருந்தன (2020 தீர்வு)" } },
+      { severity: "medium", text: { en: "True end-to-end encryption isn't the default — it must be turned on by the host, and disables cloud recording, live transcription, and phone dial-in when active", ta: "உண்மையான end-to-end encryption இயல்பானது அல்ல — ஹோஸ்ட் அதை இயக்க வேண்டும், இயங்கும்போது க்ளவுட் பதிவு, நேரடி டிரான்ஸ்கிரிப்ஷன், மொபைல் டயல்-இனை முடக்குகிறது" } },
+      { severity: "medium", text: { en: "A March 2023 terms update briefly granted Zoom broad rights to use customer content, including meeting video/audio, to train AI models with no opt-out — reversed only after public backlash", ta: "மார்ச் 2023 விதிமுறை புதுப்பிப்பு, மீட்டிங் வீடியோ/ஆடியோ உட்பட வாடிக்கையாளர் உள்ளடக்கத்தை AI மாடல்களைப் பயிற்றுவிக்க பயன்படுத்த ஆப்ட்-அவுட் இல்லாமல் பரந்த உரிமைகளை Zoom-க்கு சுருக்கமாக வழங்கியது — பொது எதிர்ப்புக்குப் பிறகுதான் திரும்பப் பெறப்பட்டது" } },
+    ],
+    verdict: {
+      en: "Zoom's encryption promise was fixed and made real, which is more than most companies do after getting caught. But the 2023 AI-training scare shows the same pattern can repeat with new technology — read what changes before you click \"I agree\" on an update.",
+      ta: "Zoom-இன் என்க்ரிப்ஷன் வாக்குறுதி சரி செய்யப்பட்டு உண்மையாக்கப்பட்டது, இது பிடிபட்ட பிறகு பெரும்பாலான நிறுவனங்கள் செய்வதை விட அதிகம். ஆனால் 2023 AI-பயிற்சி பயம், புதிய தொழில்நுட்பத்துடன் அதே முறை மீண்டும் நிகழக்கூடும் என்பதைக் காட்டுகிறது — ஒரு புதுப்பிப்பில் \"நான் ஒப்புக்கொள்கிறேன்\" கிளிக் செய்வதற்கு முன் என்ன மாறுகிறது என்று படியுங்கள்.",
+    },
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT (OpenAI)",
+    category: "ai-assistants",
+    privacyUrl: "https://openai.com/policies/row-privacy-policy/",
+    termsUrl: "https://openai.com/policies/row-terms-of-use/",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Free and Plus-tier ChatGPT conversations train OpenAI's models by default unless you turn training off in settings. The API and business/enterprise tiers don't train on your data unless you opt in — a meaningfully stricter default than the consumer app. In 2026, OpenAI began showing ads to free-tier users.",
+      ta: "செட்டிங்ஸில் பயிற்சியை நீங்கள் அணைக்காவிட்டால், இலவச மற்றும் Plus-தர ChatGPT உரையாடல்கள் இயல்பாகவே OpenAI-இன் மாடல்களைப் பயிற்றுவிக்கும். நீங்கள் ஒப்புக்கொள்ளாத வரை API மற்றும் பிசினஸ்/நிறுவன தரங்கள் உங்கள் தரவில் பயிற்சி பெறாது — நுகர்வோர் ஆப்பை விட கணிசமாக கண்டிப்பான இயல்பு. 2026-ல், OpenAI இலவச-தர பயனர்களுக்கு விளம்பரங்களைக் காட்டத் தொடங்கியது.",
+    },
+    eulaNote: {
+      en: "\"Temporary Chats\" aren't used for training and don't feed your memory — but they also don't save your conversation history, so it's an explicit trade: privacy for that one chat versus continuity.",
+      ta: "\"தற்காலிக அரட்டைகள்\" பயிற்சிக்குப் பயன்படுத்தப்படாது, உங்கள் நினைவகத்தையும் சேர்க்காது — ஆனால் அவை உங்கள் உரையாடல் வரலாற்றையும் சேமிக்காது, எனவே இது ஒரு வெளிப்படையான பரிமாற்றம்: அந்த ஒரு அரட்டைக்கான தனியுரிமை vs தொடர்ச்சி.",
+    },
+    pros: [
+      { en: "Advertisers get no access to your chats, chat history, memories, or personal details under OpenAI's 2026 ad policy — only aggregate ad-performance numbers", ta: "OpenAI-இன் 2026 விளம்பரக் கொள்கையின் கீழ் விளம்பரதாரர்களுக்கு உங்கள் அரட்டைகள், அரட்டை வரலாறு, நினைவுகள், தனிப்பட்ட விவரங்களுக்கு அணுகல் இல்லை — மொத்த விளம்பர-செயல்திறன் எண்கள் மட்டுமே" },
+      { en: "Conversations and files can be exported or permanently deleted at any time from account settings", ta: "கணக்கு செட்டிங்ஸிலிருந்து எப்போது வேண்டுமானாலும் உரையாடல்களையும் ஃபைல்களையும் ஏற்றுமதி செய்யலாம் அல்லது நிரந்தரமாக நீக்கலாம்" },
+      { en: "API and Enterprise/Team accounts don't train on your data by default — a meaningfully different, stricter default than the free consumer product", ta: "API மற்றும் நிறுவன/குழு கணக்குகள் இயல்பாக உங்கள் தரவில் பயிற்சி பெறாது — இலவச நுகர்வோர் தயாரிப்பை விட கணிசமாக வேறுபட்ட, கண்டிப்பான இயல்பு" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "Italy's data protection authority temporarily banned ChatGPT in 2023 and later fined OpenAI €15M (Dec 2024) for training on personal data without a legal basis, unclear disclosures, and no age-verification for minors", ta: "இத்தாலியின் தரவு பாதுகாப்பு ஆணையம் 2023-ல் ChatGPT-ஐ தற்காலிகமாக தடை செய்தது, சட்டப்பூர்வ அடிப்படையின்றி தனிப்பட்ட தரவில் பயிற்சி, தெளிவற்ற வெளிப்படுத்தல்கள், மைனர்களுக்கு வயது-சரிபார்ப்பு இல்லாதது ஆகியவற்றுக்காக பின்னர் OpenAI-க்கு €15M (டிசம்பர் 2024) அபராதம் விதித்தது" } },
+      { severity: "medium", text: { en: "As of Feb 2026, marketing cookies are on by default for free-tier users to support ChatGPT's new ad business — opt-out is available in settings but it isn't the default", ta: "பிப்ரவரி 2026 நிலவரப்படி, ChatGPT-இன் புதிய விளம்பர வணிகத்தை ஆதரிக்க இலவச-தர பயனர்களுக்கு மார்க்கெட்டிங் குக்கீகள் இயல்பாகவே இயங்குகின்றன — ஆப்ட்-அவுட் செட்டிங்ஸில் உள்ளது, ஆனால் அது இயல்பானது அல்ல" } },
+      { severity: "low", text: { en: "Consumer-tier conversations train OpenAI's models by default; you have to actively find and turn off the \"Improve the model for everyone\" setting to stop it", ta: "நுகர்வோர்-தர உரையாடல்கள் இயல்பாகவே OpenAI-இன் மாடல்களைப் பயிற்றுவிக்கும்; அதை நிறுத்த \"எல்லோருக்கும் மாடலை மேம்படுத்து\" செட்டிங்கை நீங்களே கண்டுபிடித்து அணைக்க வேண்டும்" } },
+    ],
+    verdict: {
+      en: "The gap between the free product and the paid API is the whole story here — if you're pasting anything sensitive, using it through a business/API account with training off is a meaningfully different privacy posture than the free consumer app.",
+      ta: "இலவச தயாரிப்புக்கும் கட்டண API-க்கும் இடையிலான இடைவெளிதான் இங்கு முழுக் கதை — முக்கியமான எதையாவது பேஸ்ட் செய்தால், பயிற்சி அணைக்கப்பட்ட ஒரு பிசினஸ்/API கணக்கு மூலம் பயன்படுத்துவது இலவச நுகர்வோர் ஆப்பை விட கணிசமாக வேறுபட்ட தனியுரிமை நிலைப்பாடு.",
+    },
+  },
+  {
+    id: "claude",
+    name: "Claude (Anthropic)",
+    category: "ai-assistants",
+    privacyUrl: "https://www.anthropic.com/legal/privacy",
+    termsUrl: "https://www.anthropic.com/legal/consumer-terms",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Claude's consumer plans (Free, Pro, Max) don't train on your conversations unless you explicitly opt in — the opposite default of most competitors. If you opt in, data is kept for 5 years; if you don't, standard conversations are kept for only 30 days.",
+      ta: "Claude-இன் நுகர்வோர் திட்டங்கள் (Free, Pro, Max) நீங்கள் வெளிப்படையாக ஒப்புக்கொள்ளாத வரை உங்கள் உரையாடல்களில் பயிற்சி பெறாது — பெரும்பாலான போட்டியாளர்களின் இயல்புக்கு எதிரானது. நீங்கள் ஒப்புக்கொண்டால், தரவு 5 ஆண்டுகள் வைக்கப்படும்; ஒப்புக்கொள்ளாவிட்டால், இயல்பான உரையாடல்கள் 30 நாட்கள் மட்டுமே வைக்கப்படும்.",
+    },
+    eulaNote: {
+      en: "Even if you never opt in to training, Anthropic's policy carves out an exception: conversations flagged for \"safety review\" can still be used to improve models and are kept far longer — up to 2 years for the conversation and 7 years for the safety score attached to it — and Anthropic doesn't disclose exactly what triggers a flag.",
+      ta: "நீங்கள் ஒருபோதும் பயிற்சிக்கு ஒப்புக்கொள்ளாவிட்டாலும், Anthropic-இன் கொள்கை ஒரு விதிவிலக்கை வைத்திருக்கிறது: \"பாதுகாப்பு மதிப்பாய்வு\" என்று குறிக்கப்பட்ட உரையாடல்கள் மாடல்களை மேம்படுத்தப் பயன்படுத்தப்படலாம், மிக நீண்ட காலம் வைக்கப்படும் — உரையாடலுக்கு 2 ஆண்டுகள் வரை, அதனுடன் இணைக்கப்பட்ட பாதுகாப்பு மதிப்பெண்ணுக்கு 7 ஆண்டுகள் வரை — எது ஒரு குறியை தூண்டுகிறது என்பதை Anthropic சரியாக வெளிப்படுத்துவதில்லை.",
+    },
+    pros: [
+      { en: "Model training is opt-in, not opt-out, for consumer plans — a stricter default than most major AI products", ta: "நுகர்வோர் திட்டங்களுக்கு மாடல் பயிற்சி ஆப்ட்-இன், ஆப்ட்-அவுட் அல்ல — பெரும்பாலான முக்கிய AI தயாரிப்புகளை விட கண்டிப்பான இயல்பு" },
+      { en: "States it does not sell personal data, and Claude carries no third-party advertising", ta: "தனிப்பட்ட தரவை விற்பதில்லை என்று கூறுகிறது, Claude எந்த மூன்றாம் தரப்பு விளம்பரத்தையும் கொண்டிருக்கவில்லை" },
+      { en: "Standard, non-training conversations are kept for only 30 days by default", ta: "இயல்பான, பயிற்சி-அல்லாத உரையாடல்கள் இயல்பாக 30 நாட்கள் மட்டுமே வைக்கப்படும்" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "In 2025, a federal judge found Anthropic had pirated more than 7 million books to train Claude's underlying models; Anthropic settled the resulting lawsuit for $1.5 billion — the largest copyright settlement in US history", ta: "2025-ல், Claude-இன் அடிப்படை மாடல்களைப் பயிற்றுவிக்க Anthropic 7 மில்லியனுக்கும் அதிகமான புத்தகங்களைத் திருடியதாக ஒரு கூட்டாட்சி நீதிபதி கண்டறிந்தார்; இதனால் ஏற்பட்ட வழக்கை Anthropic $1.5 பில்லியனுக்கு தீர்வு செய்தது — அமெரிக்க வரலாற்றில் மிகப்பெரிய பதிப்புரிமை தீர்வு" } },
+      { severity: "medium", text: { en: "The \"opt out of training\" choice has an undisclosed carve-out for conversations flagged for safety review, which are still used for training and retained far longer (up to 7 years) regardless of your setting", ta: "\"பயிற்சியிலிருந்து ஆப்ட்-அவுட்\" தேர்வுக்கு பாதுகாப்பு மதிப்பாய்வுக்காக குறிக்கப்பட்ட உரையாடல்களுக்கு வெளிப்படுத்தப்படாத விதிவிலக்கு உள்ளது, அவை உங்கள் செட்டிங் இருந்தாலும் இன்னும் பயிற்சிக்குப் பயன்படுத்தப்பட்டு மிக நீண்ட காலம் (7 ஆண்டுகள் வரை) வைக்கப்படும்" } },
+      { severity: "low", text: { en: "The safety-flag criteria aren't published, so there's no way to know in advance which of your conversations might qualify", ta: "பாதுகாப்பு-குறி அளவுகோல்கள் வெளியிடப்படவில்லை, எனவே உங்கள் எந்த உரையாடல்கள் தகுதி பெறும் என்று முன்கூட்டியே தெரிந்துகொள்ள வழி இல்லை" } },
+    ],
+    verdict: {
+      en: "The opt-in-by-default stance genuinely puts Claude ahead of most competitors on paper. But \"we don't train on your data unless you allow it\" and \"we don't train on your data, full stop\" turned out to be different promises here too — and the $1.5B book-piracy settlement is a reminder that a company's data practices around training data acquisition matter as much as what it does with your own conversations.",
+      ta: "ஆப்ட்-இன்-இயல்பான நிலைப்பாடு காகிதத்தில் Claude-ஐ பெரும்பாலான போட்டியாளர்களை விட முன்னால் வைக்கிறது. ஆனால் \"நீங்கள் அனுமதிக்காத வரை உங்கள் தரவில் பயிற்சி பெறமாட்டோம்\" மற்றும் \"உங்கள் தரவில் பயிற்சி பெறவே மாட்டோம்\" என்பவை இங்கும் வெவ்வேறு வாக்குறுதிகள் என்று தெரிந்தது — $1.5B புத்தக-திருட்டு தீர்வு, ஒரு நிறுவனத்தின் பயிற்சி-தரவு பெறுதல் நடைமுறைகள், உங்கள் சொந்த உரையாடல்களுடன் அது என்ன செய்கிறது என்பதைப் போலவே முக்கியம் என்பதை நினைவூட்டுகிறது.",
+    },
+  },
+  {
+    id: "gemini",
+    name: "Gemini (Google)",
+    category: "ai-assistants",
+    privacyUrl: "https://support.google.com/gemini/answer/13594961",
+    termsUrl: "https://policies.google.com/terms/generative-ai",
+    lastReviewed: "2026-07-07",
+    summary: {
+      en: "Free-tier Gemini conversations can be reviewed by human reviewers and used to improve Google's AI even when your \"Keep Activity\" setting is off — specifically to \"protect Google, users, and the public.\" Paid Gemini API and Vertex AI usage don't train on your data by default.",
+      ta: "உங்கள் \"Keep Activity\" செட்டிங் அணைக்கப்பட்டிருந்தாலும், இலவச-தர Gemini உரையாடல்களை மனித மதிப்பாய்வாளர்கள் பரிசோதித்து Google-இன் AI-ஐ மேம்படுத்த பயன்படுத்தலாம் — குறிப்பாக \"Google, பயனர்கள், பொதுமக்களைப் பாதுகாக்க.\" கட்டண Gemini API மற்றும் Vertex AI பயன்பாடு இயல்பாக உங்கள் தரவில் பயிற்சி பெறாது.",
+    },
+    eulaNote: {
+      en: "Chats pulled in for human review aren't deleted when you delete your activity — Google keeps them, along with your language, device type, and location info, for up to 3 years regardless.",
+      ta: "மனித மதிப்பாய்வுக்கு எடுக்கப்பட்ட அரட்டைகள் உங்கள் செயல்பாட்டை நீக்கும்போது நீக்கப்படாது — Google அவற்றை, உங்கள் மொழி, சாதன வகை, இருப்பிடத் தகவலுடன், எதுவாக இருந்தாலும் 3 ஆண்டுகள் வரை வைத்திருக்கும்.",
+    },
+    pros: [
+      { en: "Paid Gemini API and Vertex AI usage is explicitly excluded from training by Google's own terms", ta: "கட்டண Gemini API மற்றும் Vertex AI பயன்பாடு Google-இன் சொந்த விதிமுறைகளால் பயிற்சியிலிருந்து வெளிப்படையாக விலக்கப்பட்டுள்ளது" },
+      { en: "Google Workspace's Gemini integration won't be reviewed by humans or used to train models without separate permission", ta: "Google Workspace-இன் Gemini ஒருங்கிணைப்பு தனி அனுமதி இல்லாமல் மனிதர்களால் மதிப்பாய்வு செய்யப்படாது அல்லது மாடல்களைப் பயிற்றுவிக்கப் பயன்படுத்தப்படாது" },
+      { en: "Turning off \"Gemini Apps Activity\" stops future conversations from being sent for human review or training", ta: "\"Gemini Apps Activity\"-ஐ அணைப்பது எதிர்கால உரையாடல்கள் மனித மதிப்பாய்வு அல்லது பயிற்சிக்கு அனுப்பப்படுவதை நிறுத்துகிறது" },
+    ],
+    cons: [
+      { severity: "medium", text: { en: "Even with Keep Activity off, some conversations can still be sent to human reviewers \"to protect Google, users, and the public\" — a broad, undefined exception similar in shape to Claude's safety-flag carve-out", ta: "Keep Activity அணைக்கப்பட்டிருந்தாலும், சில உரையாடல்கள் \"Google, பயனர்கள், பொதுமக்களைப் பாதுகாக்க\" மனித மதிப்பாய்வாளர்களுக்கு அனுப்பப்படலாம் — Claude-இன் பாதுகாப்பு-குறி விதிவிலக்கை ஒத்த ஒரு பரந்த, வரையறுக்கப்படாத விதிவிலக்கு" } },
+      { severity: "medium", text: { en: "Data pulled in for human review is retained for up to 3 years and isn't deleted when you delete your activity history", ta: "மனித மதிப்பாய்வுக்கு எடுக்கப்பட்ட தரவு 3 ஆண்டுகள் வரை வைக்கப்படும், உங்கள் செயல்பாட்டு வரலாற்றை நீக்கும்போது நீக்கப்படாது" } },
+      { severity: "low", text: { en: "The free tier trains on your data by default — you have to find and turn off Gemini Apps Activity yourself", ta: "இலவச தரம் இயல்பாகவே உங்கள் தரவில் பயிற்சி பெறுகிறது — Gemini Apps Activity-ஐ நீங்களே கண்டுபிடித்து அணைக்க வேண்டும்" } },
+    ],
+    verdict: {
+      en: "The pattern across Google, OpenAI, and Anthropic's AI products is consistent enough to name plainly: every major AI assistant reserves a \"safety\" exception that can override your opt-out, and none of them fully explain what triggers it. Worth knowing before you paste something sensitive into any of them.",
+      ta: "Google, OpenAI, Anthropic-இன் AI தயாரிப்புகளின் முறை, வெளிப்படையாகக் குறிப்பிட போதுமான அளவு நிலையானது: ஒவ்வொரு முக்கிய AI உதவியாளரும் உங்கள் ஆப்ட்-அவுட்டை மீறக்கூடிய ஒரு \"பாதுகாப்பு\" விதிவிலக்கை வைத்திருக்கிறது, எதுவும் அதை என்ன தூண்டுகிறது என்பதை முழுமையாக விளக்குவதில்லை. அவற்றில் ஏதேனும் ஒன்றில் முக்கியமான எதையாவது பேஸ்ட் செய்வதற்கு முன் தெரிந்துகொள்ளத் தகுந்தது.",
     },
   },
 ];

@@ -35,6 +35,47 @@
   referenced across the quiz questions and guides, rather than an
   arbitrary "top N companies" list.
 
+## /policies — severity ratings + Zoom/ChatGPT/Claude/Gemini (added post-v1, round 2)
+
+- **Severity is a deliberate, scoped exception to the monochrome palette.**
+  Each `con` on `/policies` now carries `severity: "high" | "medium" |
+  "low"`, rendered as an actual red alert for `high`. This was an explicit
+  user request ("make the trade-off... red alerts high priority") and is
+  treated as functional signaling (how much a specific fact should worry a
+  reader), not brand decoration — everything else on the site stays
+  grayscale. `src/components/policies/policy-review-item.tsx` documents
+  this reasoning inline.
+- **Severity was assigned by calibrated judgment, not a formula** — roughly:
+  `high` = a fine/finding directly and currently exposes ordinary users to
+  real harm (children's data, home-camera footage, non-consensual
+  databases, a $1.5B piracy settlement); `medium` = real regulatory
+  findings whose practical exposure to an individual reader is smaller or
+  more procedural (cookie-consent dark patterns, competition-law fines);
+  `low` = disclosed for completeness but not something to lose sleep over
+  (vague retention wording, a fixed decade-old incident). This is a
+  judgment call, not a formula — a different reasonable person could shift
+  one or two of these by a tier.
+- **Claude/Anthropic is covered with the same rigor and the same critical
+  eye as every other entity**, including the $1.5B book-piracy settlement
+  and the safety-flag training carve-out — despite Claude being the
+  assistant that wrote this page. Softening or omitting this would violate
+  the site's own stated standard ("no company is purely good or bad") more
+  than any awkwardness from including it.
+- Added a cross-cutting observation under the AI Assistants category
+  (`aiAssistantsNote` in messages) once research surfaced the same shape
+  of "opt-out doesn't cover safety-flagged content" carve-out independently
+  at Google, OpenAI, and Anthropic — genuinely useful pattern-level insight
+  that a single-entity review wouldn't surface.
+- New URLs added: Zoom (`zoom.com/en/trust/privacy/privacy-statement`,
+  `zoom.com/en/trust/terms`), OpenAI/ChatGPT (`openai.com/policies/
+  row-privacy-policy`, `openai.com/policies/row-terms-of-use` — the
+  Rest-of-World version, since the target audience is India, not the
+  US-specific policy variant), Anthropic/Claude (`anthropic.com/legal/
+  privacy`, `anthropic.com/legal/consumer-terms`), Google Gemini
+  (`support.google.com/gemini/answer/13594961`, `policies.google.com/
+  terms/generative-ai`) — all confirmed live via direct fetch or search,
+  not guessed.
+
 
 Per the build brief's quality rule ("ask zero questions; log assumptions here"),
 every place where the brief was ambiguous or where I substituted a fixed choice

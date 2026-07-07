@@ -9,6 +9,8 @@ import type { Locale } from "@/i18n/routing";
 const CATEGORY_ORDER: PolicyCategory[] = [
   "os-ecosystem",
   "messaging-social",
+  "video-conferencing",
+  "ai-assistants",
   "productivity",
   "shopping-voice",
   "india-apps",
@@ -34,6 +36,9 @@ export default async function PoliciesPage({ params }: { params: Promise<{ local
     privacyPolicy: t("privacyPolicy"),
     termsOfService: t("termsOfService"),
     reviewedOn: t("reviewedOn", { date: "{date}" }),
+    severityHigh: t("severityHigh"),
+    severityMedium: t("severityMedium"),
+    severityLow: t("severityLow"),
   };
 
   return (
@@ -58,6 +63,9 @@ export default async function PoliciesPage({ params }: { params: Promise<{ local
               <h2 className="text-xl font-bold tracking-tight text-foreground">
                 {POLICY_CATEGORY_LABELS[category][locale as Locale]}
               </h2>
+              {category === "ai-assistants" && (
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t("aiAssistantsNote")}</p>
+              )}
               <Accordion hiddenUntilFound className="mt-4 rounded-xl border border-border px-4">
                 {entries.map((review) => (
                   <PolicyReviewItem key={review.id} review={review} locale={locale as Locale} labels={labels} />
