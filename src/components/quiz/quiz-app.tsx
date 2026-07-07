@@ -33,7 +33,6 @@ export function QuizApp() {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [score, setScore] = useState<number | null>(null);
-  const [hydrated, setHydrated] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [sharing, setSharing] = useState(false);
 
@@ -45,7 +44,6 @@ export function QuizApp() {
         setScore(savedResult.score);
         setStep("result");
       }
-      setHydrated(true);
     })();
   }, []);
 
@@ -109,8 +107,6 @@ export function QuizApp() {
     a.click();
     URL.revokeObjectURL(url);
   }
-
-  if (!hydrated) return null;
 
   if (step === "intro") {
     return (
