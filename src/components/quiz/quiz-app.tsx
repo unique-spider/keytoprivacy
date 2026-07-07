@@ -191,8 +191,8 @@ export function QuizApp() {
             </ul>
           </div>
 
-          <Button asChild size="lg" className="mt-6">
-            <Link href={`/escape/${level.id}`}>{t("goToLevel", { level: level.number })}</Link>
+          <Button size="lg" className="mt-6" render={<Link href={`/escape/${level.id}`} />}>
+            {t("goToLevel", { level: level.number })}
           </Button>
         </>
       )}

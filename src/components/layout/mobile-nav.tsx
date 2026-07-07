@@ -40,15 +40,15 @@ export function MobileNav({
               <Button
                 key={link.href}
                 variant="ghost"
-                asChild
                 className="justify-start"
                 onClick={() => setOpen(false)}
+                render={<Link href={link.href} />}
               >
-                <Link href={link.href}>{link.label}</Link>
+                {link.label}
               </Button>
             ))}
-            <Button asChild className="mt-2 justify-start" onClick={() => setOpen(false)}>
-              <Link href="/quiz">{quizLabel}</Link>
+            <Button className="mt-2 justify-start" onClick={() => setOpen(false)} render={<Link href="/quiz" />}>
+              {quizLabel}
             </Button>
           </nav>
           <div className="mt-4 border-t border-border pt-4">

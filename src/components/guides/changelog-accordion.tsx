@@ -9,7 +9,7 @@ import type { ChangelogEntry } from "@/lib/guides";
 export function ChangelogAccordion({ entries, title }: { entries: ChangelogEntry[]; title: string }) {
   if (entries.length === 0) return null;
   return (
-    <Accordion type="single" collapsible className="mt-12 border-t border-border pt-6">
+    <Accordion className="mt-12 border-t border-border pt-6">
       <AccordionItem value="changelog">
         <AccordionTrigger className="text-sm font-semibold text-foreground">{title}</AccordionTrigger>
         <AccordionContent>

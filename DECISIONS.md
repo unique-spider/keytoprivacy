@@ -62,6 +62,13 @@ is recorded below, newest last.
   field is non-empty. Fill it in before launch. The GitHub URL uses the
   `unique-spider` account the brief itself specified, so that one is not a
   guess.
+- **`/my-setup` content is seeded from the exact stack recommended on
+  `/tools`** (Firefox, Proton Mail, Signal, Bitwarden, Ente Photos, Proton
+  VPN, plus a Nextcloud/Immich/Pi-hole homelab), on GrapheneOS/Pixel as the
+  brief's own content seed specifies. This keeps the page internally
+  consistent and plausible rather than inventing unverifiable personal
+  specifics (serial numbers, dates, etc.) — the site owner should edit it
+  to match their actual day-to-day setup before launch.
 - Tool picks in `/tools` are chosen against the brief's own stated criteria
   (open source preferred, no ad-based business model, honest about limits,
   UPI-payable/no-foreign-card-required for India) using publicly known,

@@ -26,8 +26,8 @@ export async function Header() {
 
         <nav aria-label={t("menu")} className="hidden lg:flex items-center gap-1">
           {links.map((link) => (
-            <Button key={link.href} variant="ghost" asChild size="sm">
-              <Link href={link.href}>{link.label}</Link>
+            <Button key={link.href} variant="ghost" size="sm" render={<Link href={link.href} />}>
+              {link.label}
             </Button>
           ))}
         </nav>
@@ -37,8 +37,8 @@ export async function Header() {
             <LanguageSwitcher label={t("language")} />
           </div>
           <ThemeToggle label={t("toggleTheme")} />
-          <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="/quiz">{t("quiz")}</Link>
+          <Button size="sm" className="hidden md:inline-flex" render={<Link href="/quiz" />}>
+            {t("quiz")}
           </Button>
           <MobileNav links={links} quizLabel={t("quiz")} languageLabel={t("language")} menuLabel={t("menu")} />
         </div>

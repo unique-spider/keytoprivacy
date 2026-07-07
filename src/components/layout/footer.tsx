@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Github, Rss, Youtube, ShieldCheck } from "lucide-react";
+import { Code2, Rss, Clapperboard, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 import { siteConfig } from "@/data/site-config";
@@ -41,13 +41,13 @@ export async function Footer() {
                 {siteConfig.channelUrl && (
                   <li>
                     <a href={siteConfig.channelUrl} className="inline-flex items-center gap-1.5 hover:text-foreground" target="_blank" rel="noreferrer noopener">
-                      <Youtube className="size-3.5" /> {t("channel")}
+                      <Clapperboard className="size-3.5" /> {t("channel")}
                     </a>
                   </li>
                 )}
                 <li>
                   <a href={siteConfig.githubUrl} className="inline-flex items-center gap-1.5 hover:text-foreground" target="_blank" rel="noreferrer noopener">
-                    <Github className="size-3.5" /> {t("github")}
+                    <Code2 className="size-3.5" /> {t("github")}
                   </a>
                 </li>
                 <li>

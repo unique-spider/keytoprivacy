@@ -145,16 +145,26 @@
   "aboutPage": {
     "title": "About KEY to Privacy",
     "missionTitle": "The mission",
+    "missionBody": "Big Tech's default settings are built to extract as much of your life as possible, as quietly as possible. Most people aren't careless — they've just never been shown where the levers are, or told that flipping them doesn't mean giving up the apps they actually use. KEY to Privacy exists to close that gap: honest, step-by-step, India-first guidance that respects both your time and your intelligence.",
     "acronymTitle": "Why \"KEY\"",
-    "whoTitle": "Who's behind this"
+    "acronymBody": "KEY stands for Keep Everything Yours. Not \"delete everything,\" not \"go dark\" — keep. You keep your accounts, your habits, your convenience. You just stop handing the details of your life to companies that were never entitled to them by default.",
+    "whoTitle": "Who's behind this",
+    "whoBody": "This project is written and maintained by one person in Tamil Nadu who got tired of privacy advice that was either too extreme to follow or too vague to act on. Every guide here is something actually done, not just researched — including the honesty about what didn't fully work.",
+    "notAbsolutistTitle": "One honest limit",
+    "notAbsolutistBody": "Nothing on this site will make you anonymous, and anyone who promises that is selling something. Privacy and anonymity are different goals — this site is almost entirely about the first one. We say so on every page that matters, on purpose."
   },
   "privacyPage": {
     "title": "We collect nothing. Here's proof.",
     "subtitle": "Not a legal disclaimer nobody reads — an honest explanation, and a link to check our work.",
     "noCookiesTitle": "No cookies",
+    "noCookiesBody": "This site sets zero cookies. Not even a \"necessary\" one. There's nothing to consent to, so there's no cookie banner — a banner would just be theater.",
     "noAnalyticsTitle": "No analytics",
+    "noAnalyticsBody": "No Google Analytics, no Meta Pixel, no self-hosted analytics either, at launch. We don't know how many people visit this site, what they click, or where they came from. If that ever changes, it will be a cookieless, self-hosted tool like Umami — never anything that phones home to a third party — and this page will say so.",
     "quizTitle": "Your quiz stays on your device",
+    "quizBody": "Your answers, your score, and your checklist progress are written to your browser's IndexedDB — a local database that lives only on your device. None of it is sent to a server, because this site doesn't have one that would want it. Clear your browser data and it's gone, permanently, because we never had a copy.",
+    "storageListTitle": "Every key this site ever writes to your device",
     "repoTitle": "Check our work",
+    "repoBody": "\"Trust us\" isn't proof. The entire codebase — including this privacy page — is public. Open the network tab in your browser's dev tools on any page of this site; every request should resolve to this site's own origin.",
     "repoCta": "View the source on GitHub"
   }
 }

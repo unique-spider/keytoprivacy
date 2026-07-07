@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { KeyRound, Layers, User, ShieldCheck, ArrowRight, Youtube } from "lucide-react";
+import { KeyRound, Layers, User, ShieldCheck, ArrowRight, Clapperboard } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -42,16 +42,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Reveal>
           <Reveal delayMs={200}>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/quiz">
-                  {t("heroCtaPrimary")} <ArrowRight className="ml-1 size-4" />
-                </Link>
+              <Button size="lg" render={<Link href="/quiz" />}>
+                {t("heroCtaPrimary")} <ArrowRight className="ml-1 size-4" />
               </Button>
               {siteConfig.channelUrl && (
-                <Button asChild size="lg" variant="outline">
-                  <a href={siteConfig.channelUrl} target="_blank" rel="noreferrer noopener">
-                    <Youtube className="mr-1 size-4" /> {t("heroCtaSecondary")}
-                  </a>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  render={<a href={siteConfig.channelUrl} target="_blank" rel="noreferrer noopener" />}
+                >
+                  <Clapperboard className="mr-1 size-4" /> {t("heroCtaSecondary")}
                 </Button>
               )}
             </div>
@@ -90,10 +90,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("escapeTitle")}</h2>
               <p className="mt-2 max-w-xl text-muted-foreground">{t("escapeSubtitle")}</p>
             </div>
-            <Button asChild variant="ghost" className="self-start sm:self-auto">
-              <Link href="/escape">
-                {t("escapeCta")} <ArrowRight className="ml-1 size-4" />
-              </Link>
+            <Button variant="ghost" className="self-start sm:self-auto" render={<Link href="/escape" />}>
+              {t("escapeCta")} <ArrowRight className="ml-1 size-4" />
             </Button>
           </div>
         </Reveal>
@@ -110,10 +108,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Reveal>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t("guidesTitle")}</h2>
-              <Button asChild variant="ghost" className="self-start sm:self-auto">
-                <Link href="/guides">
-                  {t("guidesCta")} <ArrowRight className="ml-1 size-4" />
-                </Link>
+              <Button variant="ghost" className="self-start sm:self-auto" render={<Link href="/guides" />}>
+                {t("guidesCta")} <ArrowRight className="ml-1 size-4" />
               </Button>
             </div>
           </Reveal>

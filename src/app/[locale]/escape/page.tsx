@@ -26,10 +26,8 @@ export default async function EscapeOverviewPage({ params }: { params: Promise<{
 
       <div className="mt-6 flex items-center gap-3 rounded-lg border border-border bg-secondary/30 p-4">
         <p className="text-sm text-foreground">{t("startHere")}</p>
-        <Button asChild size="sm" variant="outline">
-          <Link href="/quiz">
-            {t("startHereCta")} <ArrowRight className="ml-1 size-3.5" />
-          </Link>
+        <Button size="sm" variant="outline" render={<Link href="/quiz" />}>
+          {t("startHereCta")} <ArrowRight className="ml-1 size-3.5" />
         </Button>
       </div>
 
