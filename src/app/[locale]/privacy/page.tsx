@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Cookie, ChartNoAxesColumn, HardDrive, Code2 } from "lucide-react";
+import { Cookie, ChartNoAxesColumn, HardDrive, Code2, WifiOff } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/data/site-config";
@@ -66,6 +66,15 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               ))}
             </ul>
           </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="mt-10">
+          <h2 className="flex items-center gap-2 text-xl font-semibold text-foreground">
+            <WifiOff className="size-5 text-primary" aria-hidden /> {t("offlineTitle")}
+          </h2>
+          <p className="mt-3 leading-relaxed text-foreground/90">{t("offlineBody")}</p>
         </section>
       </Reveal>
 

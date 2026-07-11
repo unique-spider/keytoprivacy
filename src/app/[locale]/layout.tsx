@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { routing } from "@/i18n/routing";
+import { ServiceWorkerRegister } from "@/components/layout/service-worker-register";
+import { routing, type Locale } from "@/i18n/routing";
 import { inter, notoSansTamil } from "@/lib/fonts";
 import { siteConfig } from "@/data/site-config";
 import "../globals.css";
@@ -13,6 +14,13 @@ import "../globals.css";
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
+};
 
 export async function generateMetadata({
   params,
@@ -34,6 +42,16 @@ export async function generateMetadata({
       siteName: t("siteName"),
       locale: locale === "ta" ? "ta_IN" : "en_IN",
       type: "website",
+    },
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "KEY",
     },
   };
 }
@@ -82,11 +100,12 @@ export default async function LocaleLayout({
             >
               {t("skipToContent")}
             </a>
-            <Header />
+            <Header locale={locale as Locale} />
             <main id="main-content" className="flex-1">
               {children}
             </main>
             <Footer />
+            <ServiceWorkerRegister />
           </TooltipProvider>
         </NextIntlClientProvider>
       </body>

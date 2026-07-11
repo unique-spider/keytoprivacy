@@ -20,7 +20,9 @@
     "privacy": "Privacy",
     "language": "Language",
     "toggleTheme": "Toggle dark mode",
-    "menu": "Menu"
+    "menu": "Menu",
+    "search": "Search",
+    "searchShortcut": "Search (⌘K)"
   },
   "footer": {
     "collectsNothing": "This site collects nothing.",
@@ -166,6 +168,16 @@
     "severityLow": "Minor",
     "aiAssistantsNote": "A pattern across all three AI assistants below: each one reserves a broad, undefined \"safety\" exception that can override your opt-out choice. None of them fully explain what triggers it."
   },
+  "search": {
+    "placeholder": "Search guides, tools, policy reviews, escape levels…",
+    "empty": "Nothing found. Try a different word.",
+    "hint": "Type to search — everything here is searched on your device, nothing is sent anywhere.",
+    "typeGuide": "Guide",
+    "typeTool": "Tool",
+    "typePolicy": "Policy review",
+    "typeEscape": "Escape level",
+    "closeHint": "Press Esc to close"
+  },
   "progressPage": {
     "title": "My Progress",
     "subtitle": "Everything below is read from your own device — nothing here was ever sent to us. Clear your browser data and this page goes back to empty, because we never had a copy to begin with.",
@@ -214,6 +226,8 @@
     "quizTitle": "Your quiz stays on your device",
     "quizBody": "Your answers, your score, and your checklist progress are written to your browser's IndexedDB — a local database that lives only on your device. None of it is sent to a server, because this site doesn't have one that would want it. Clear your browser data and it's gone, permanently, because we never had a copy.",
     "storageListTitle": "Every key this site ever writes to your device",
+    "offlineTitle": "This site works offline, on purpose",
+    "offlineBody": "Once you've opened it, this site can keep working with no internet connection at all — including the quiz. That's done with a service worker, a browser feature that caches pages you've visited in a local Cache Storage area, similar in spirit to IndexedDB: it lives only on your device, holds only the pages themselves (not your answers or any personal data), and we have no way to read it. You can clear it any time from your browser's site-data settings.",
     "repoTitle": "Check our work",
     "repoBody": "\"Trust us\" isn't proof. The entire codebase — including this privacy page — is public. Open the network tab in your browser's dev tools on any page of this site; every request should resolve to this site's own origin.",
     "repoCta": "View the source on GitHub"

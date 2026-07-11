@@ -6,9 +6,12 @@ import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/magnetic";
+import { SearchDialog } from "@/components/search/search-dialog";
+import type { Locale } from "@/i18n/routing";
 
-export async function Header() {
+export async function Header({ locale }: { locale: Locale }) {
   const t = await getTranslations("nav");
+  const searchT = await getTranslations("search");
 
   const links = [
     { href: "/escape", label: t("escape") },
@@ -36,6 +39,19 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <SearchDialog
+            locale={locale}
+            labels={{
+              search: t("search"),
+              placeholder: searchT("placeholder"),
+              empty: searchT("empty"),
+              hint: searchT("hint"),
+              typeGuide: searchT("typeGuide"),
+              typeTool: searchT("typeTool"),
+              typePolicy: searchT("typePolicy"),
+              typeEscape: searchT("typeEscape"),
+            }}
+          />
           <div className="hidden sm:block">
             <LanguageSwitcher label={t("language")} />
           </div>

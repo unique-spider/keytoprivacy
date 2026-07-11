@@ -259,3 +259,45 @@ is recorded below, newest last.
   payment methods). No unverifiable claims (e.g. exact pricing that changes
   often) are hard-coded as absolute; prices are described as "from ₹X" or
   "free" where that is stable.
+
+## Feature batch: search, PWA, comparison, progress dashboard (post-v1)
+
+- **PWA icons were rasterized locally with `sharp`**, not fetched or
+  guessed — `public/icons/icon-source.svg` is a fresh, simple key-silhouette
+  icon designed specifically for small-size legibility (existing wordmark
+  logo wasn't meant for this), kept within the maskable-icon safe zone
+  (content within the center ~80%) so Android's adaptive-icon masking
+  doesn't clip it.
+- **Service worker is hand-rolled, not Workbox.** ~70 lines, every fetch
+  handler checks `url.origin === self.location.origin` before touching the
+  cache — same-origin by construction, so it can't proxy or cache a
+  third-party request even by accident. Precaches `/en`, `/ta`, `/en/quiz`,
+  `/ta/quiz` on install specifically so the quiz's "works offline" claim is
+  guaranteed on first visit, not just after the user happens to revisit.
+  Registration is deferred to `window.load` and fails silently — offline
+  support is a progressive enhancement, not something any page depends on.
+- **Added an honest disclosure of the service worker's local cache to
+  `/privacy`**, since the page's whole premise is "here's every key we
+  write to your device" — Cache Storage is a new one, so it goes in the
+  list even though (unlike IndexedDB) it holds page responses, not
+  personal data.
+- **Search index is a static per-locale JSON route** (`/en/search-index.json`),
+  not embedded in every page's JS bundle — the search UI fetches it lazily
+  on first open (Cmd/Ctrl+K or the header icon). Guides need `fs` access to
+  build, so the index has to be assembled server-side; a route handler with
+  `force-static` was the option that keeps it a build-time artifact rather
+  than a per-request cost.
+- **Tool comparison selection is deliberately not persisted** — it's a
+  same-session browsing aid, not a preference worth writing to IndexedDB.
+  Rebuilding `ToolCard` to support it surfaced a real correctness issue:
+  the old markup would have needed a checkbox nested inside the card's
+  `<a>`, which is invalid HTML. Fixed by making the tool name the link and
+  the compare toggle a separate control instead of stretching the anchor
+  over the whole card.
+- **My Progress dashboard hit the same SSR-blank-until-hydration class of
+  bug caught earlier on the quiz page** — the initial pre-fix render
+  returned `null` until an effect loaded IndexedDB state. Since the
+  dashboard's "nothing tracked yet" empty state is already the correct
+  thing to show before that load completes, the hydration gate was
+  removed rather than papered over, matching the same fix applied to
+  `quiz-app.tsx` earlier.
