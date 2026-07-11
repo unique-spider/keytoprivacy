@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Download, RotateCcw, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -26,12 +26,6 @@ import { ScoreDial } from "@/components/quiz/score-dial";
 import { Magnetic } from "@/components/motion/magnetic";
 
 type Step = "intro" | "questions" | "result";
-
-const STEP_VARIANTS = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -12 },
-};
 
 const QUESTION_VARIANTS = {
   initial: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 40 : -40 }),
@@ -127,19 +121,17 @@ export function QuizApp() {
     URL.revokeObjectURL(url);
   }
 
-  const stepTransition = reduceMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut" as const };
-
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    // Plain conditional rendering, not AnimatePresence mode="wait": that mode
+    // defers mounting the next step until the outgoing step's exit animation
+    // reports complete, which is a Framer Motion requestAnimationFrame
+    // callback — on a backgrounded/throttled tab it can fail to fire at all,
+    // which left "Start the quiz" (and Next/back-to-result) appearing to do
+    // nothing. The .page-transition CSS class still gives each step a fade+
+    // rise on entry (see globals.css), it just can't block navigation.
+    <>
       {step === "intro" && (
-        <motion.div
-          key="intro"
-          initial={reduceMotion ? undefined : STEP_VARIANTS.initial}
-          animate={STEP_VARIANTS.animate}
-          exit={reduceMotion ? undefined : STEP_VARIANTS.exit}
-          transition={stepTransition}
-          className="mx-auto max-w-xl text-center"
-        >
+        <div key="intro" className="page-transition mx-auto max-w-xl text-center">
           <Badge variant="secondary" className="mb-4">{t("eyebrow")}</Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("title")}</h1>
           <p className="mt-4 text-muted-foreground">{t("intro")}</p>
@@ -148,18 +140,11 @@ export function QuizApp() {
               {t("start")}
             </Button>
           </Magnetic>
-        </motion.div>
+        </div>
       )}
 
       {step === "questions" && (
-        <motion.div
-          key="questions"
-          initial={reduceMotion ? undefined : STEP_VARIANTS.initial}
-          animate={STEP_VARIANTS.animate}
-          exit={reduceMotion ? undefined : STEP_VARIANTS.exit}
-          transition={stepTransition}
-          className="mx-auto max-w-xl"
-        >
+        <div key="questions" className="page-transition mx-auto max-w-xl">
           <div className="mb-6">
             <p className="mb-2 text-sm text-muted-foreground">
               {t("questionOf", { current: index + 1, total })}
@@ -201,7 +186,7 @@ export function QuizApp() {
             </Magnetic>
           </div>
           <p className="mt-4 text-center text-xs text-muted-foreground">{t("savedNote")}</p>
-        </motion.div>
+        </div>
       )}
 
       {step === "result" && score !== null && (
@@ -210,15 +195,13 @@ export function QuizApp() {
           score={score}
           locale={locale}
           t={t}
-          reduceMotion={Boolean(reduceMotion)}
           onRetake={handleRetake}
           onShare={handleShare}
           sharing={sharing}
           canvasRef={canvasRef}
-          stepTransition={stepTransition}
         />
       )}
-    </AnimatePresence>
+    </>
   );
 }
 
@@ -226,22 +209,18 @@ function ResultView({
   score,
   locale,
   t,
-  reduceMotion,
   onRetake,
   onShare,
   sharing,
   canvasRef,
-  stepTransition,
 }: {
   score: number;
   locale: Locale;
   t: ReturnType<typeof useTranslations>;
-  reduceMotion: boolean;
   onRetake: () => void;
   onShare: () => void;
   sharing: boolean;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
-  stepTransition: Transition;
 }) {
   const band = scoreToBand(score);
   const levelId = scoreToLevelId(score);
@@ -249,24 +228,12 @@ function ResultView({
   const exposureLabel = t(`exposure${band.charAt(0).toUpperCase()}${band.slice(1)}` as "exposureLow");
 
   return (
-    <motion.div
-      initial={reduceMotion ? undefined : STEP_VARIANTS.initial}
-      animate={STEP_VARIANTS.animate}
-      exit={reduceMotion ? undefined : STEP_VARIANTS.exit}
-      transition={stepTransition}
-      className="mx-auto max-w-2xl text-center"
-    >
+    <div className="page-transition mx-auto max-w-2xl text-center">
       <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{t("resultTitle")}</p>
       <div className="mt-6 flex justify-center">
         <ScoreDial score={score} accent={BAND_ACCENT[band]} label={t("resultTitle")} />
       </div>
-      <motion.div
-        initial={reduceMotion ? undefined : { opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={reduceMotion ? { duration: 0 } : { delay: 1.0, type: "spring", stiffness: 300, damping: 20 }}
-      >
-        <Badge className="mt-4" variant="secondary">{exposureLabel}</Badge>
-      </motion.div>
+      <Badge className="mt-4" variant="secondary">{exposureLabel}</Badge>
 
       {level && (
         <>
@@ -315,6 +282,6 @@ function ResultView({
       </div>
       <p className="mt-4 text-xs text-muted-foreground">{t("savedNote")}</p>
       <canvas ref={canvasRef} className="hidden" aria-hidden />
-    </motion.div>
+    </div>
   );
 }

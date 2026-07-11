@@ -4,7 +4,11 @@ import { useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 
 /**
- * Counts up from 0 to `value` once scrolled into view. Falls back to a
+ * Counts up from 0 to `value` once scrolled into view. Renders the correct
+ * final value by default (not "0") so the number displayed is never wrong
+ * — the count-up is a one-off flourish layered on top via a spring's
+ * requestAnimationFrame-driven onChange callback, which is not guaranteed
+ * to ever fire (e.g. on a backgrounded/throttled tab). Falls back to a
  * static number instantly when prefers-reduced-motion is set.
  */
 export function AnimatedCounter({
@@ -44,7 +48,8 @@ export function AnimatedCounter({
 
   return (
     <motion.span ref={ref} className={className}>
-      0{suffix}
+      {value}
+      {suffix}
     </motion.span>
   );
 }

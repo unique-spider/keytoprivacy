@@ -253,18 +253,6 @@ export const tools: ToolEntry[] = [
     worksInIndia: true,
     note: { en: "Zero-knowledge encryption, generous free tier.", ta: "Zero-knowledge encryption, தாராளமான இலவச திட்டம்." },
   },
-  {
-    id: "nextcloud",
-    name: "Nextcloud",
-    url: "https://nextcloud.com",
-    category: "cloud",
-    pricing: "free",
-    openSource: true,
-    platforms: ["Self-hosted", "Android", "iOS"],
-    difficulty: advanced,
-    worksInIndia: true,
-    note: { en: "Full control if you're willing to self-host — see /my-setup.", ta: "நீங்கள் சொந்தமாக நடத்த தயாராக இருந்தால் முழு கட்டுப்பாடு — /my-setup-ஐப் பார்க்கவும்." },
-  },
   // VPN
   {
     id: "proton-vpn",

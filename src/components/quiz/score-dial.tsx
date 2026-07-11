@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { ACCENT_CLASSES } from "@/lib/accent";
 import type { Accent } from "@/lib/accent";
@@ -22,7 +22,7 @@ export function ScoreDial({ score, accent, label }: { score: number; accent: Acc
       />
       <svg width="180" height="180" viewBox="0 0 180 180" className="-rotate-90">
         <circle cx="90" cy="90" r={r} fill="none" strokeWidth="16" className="stroke-border" />
-        <motion.circle
+        <circle
           cx="90"
           cy="90"
           r={r}
@@ -30,11 +30,14 @@ export function ScoreDial({ score, accent, label }: { score: number; accent: Acc
           strokeWidth="16"
           strokeLinecap="round"
           strokeDasharray={circumference}
-          className={colorClass}
+          // Renders directly at the correct offset for this score, always
+          // — a wrong ring (even briefly, even only on devices where a
+          // requestAnimationFrame-driven draw-in never gets to run) is
+          // worse than skipping the flourish. See reveal.tsx for the same
+          // fail-open reasoning applied to scroll-in content.
+          strokeDashoffset={offset}
+          className={cn(colorClass, !reduceMotion && "transition-[stroke-dashoffset] duration-1000 ease-out")}
           stroke="currentColor"
-          initial={reduceMotion ? undefined : { strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: offset }}
-          transition={reduceMotion ? { duration: 0 } : { duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
         />
       </svg>
       <div className="absolute flex flex-col items-center">
