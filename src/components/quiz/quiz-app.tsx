@@ -130,7 +130,7 @@ export function QuizApp() {
   const stepTransition = reduceMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut" as const };
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       {step === "intro" && (
         <motion.div
           key="intro"
