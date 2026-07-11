@@ -37,6 +37,8 @@ export default async function PoliciesPage({ params }: { params: Promise<{ local
     privacyPolicy: t("privacyPolicy"),
     termsOfService: t("termsOfService"),
     reviewedOn: t("reviewedOn", { date: "{date}" }),
+    reviewDue: t("reviewDue"),
+    reviewDueBadge: t("reviewDueBadge"),
     severityHigh: t("severityHigh"),
     severityMedium: t("severityMedium"),
     severityLow: t("severityLow"),

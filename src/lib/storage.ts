@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   quizAnswers: "key-to-privacy:quiz-answers",
   quizResult: "key-to-privacy:quiz-result",
   checklist: (levelId: string) => `key-to-privacy:checklist:${levelId}`,
+  guidesRead: "key-to-privacy:guides-read",
 } as const;
 
 export async function loadQuizAnswers(): Promise<Record<string, string> | undefined> {
@@ -43,4 +44,16 @@ export async function loadChecklist(levelId: string): Promise<Record<string, boo
 
 export async function saveChecklist(levelId: string, state: Record<string, boolean>) {
   await set(STORAGE_KEYS.checklist(levelId), state);
+}
+
+/** slug -> ISO timestamp of first view. Marked passively when a guide page
+ * is opened — not a claim that you finished it, just that you got there. */
+export async function loadGuidesRead(): Promise<Record<string, string> | undefined> {
+  return get(STORAGE_KEYS.guidesRead);
+}
+
+export async function markGuideRead(slug: string) {
+  const current = (await get<Record<string, string>>(STORAGE_KEYS.guidesRead)) ?? {};
+  if (current[slug]) return;
+  await set(STORAGE_KEYS.guidesRead, { ...current, [slug]: new Date().toISOString() });
 }

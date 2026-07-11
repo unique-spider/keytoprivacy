@@ -589,8 +589,165 @@ export const policyReviews: PolicyReview[] = [
       ta: "Dropbox-இன் கணக்கு-பாதுகாப்பு அம்சங்கள் உண்மையிலேயே உறுதியானவை, ஆனால் அடிப்படை கட்டமைப்பு என்னவென்றால், Dropbox ஹேக் செய்யப்படாது என்று மட்டும் நம்பவில்லை, உங்கள் ஃபைல் உள்ளடக்கத்தையே Dropbox-இடம் நம்புகிறீர்கள். முக்கியமான எதற்கும், ஒரு zero-knowledge மாற்று ஒரு மார்க்கெட்டிங் வேறுபாடு மட்டுமல்ல, அர்த்தமுள்ள வேறுபட்ட தனியுரிமை நிலைப்பாடு.",
     },
   },
+  {
+    id: "nothing",
+    name: "Nothing",
+    category: "os-ecosystem",
+    privacyUrl: "https://intl.nothing.tech/pages/privacy-policy",
+    termsUrl: "https://nothing.tech/pages/user-agreement",
+    lastReviewed: "2026-07-08",
+    summary: {
+      en: "Nothing (the UK company behind Nothing Phone, founded by ex-OnePlus co-founder Carl Pei) collects contact details and device identifiers like IMEI and MAC address, similar to most Android phone makers. In December 2022, the company disclosed a vulnerability that exposed community members' email addresses.",
+      ta: "Nothing (OnePlus-இன் முன்னாள் இணை-நிறுவனர் Carl Pei உருவாக்கிய, Nothing Phone-இன் பின்னணியில் உள்ள UK நிறுவனம்) IMEI, MAC முகவரி போன்ற தொடர்பு விவரங்களையும் சாதன அடையாளங்களையும் சேகரிக்கிறது, பெரும்பாலான Android மொபைல் தயாரிப்பாளர்களைப் போலவே. டிசம்பர் 2022-ல், சமூக உறுப்பினர்களின் மின்னஞ்சல் முகவரிகளை வெளிப்படுத்திய ஒரு பாதிப்பை நிறுவனம் வெளிப்படுத்தியது.",
+    },
+    eulaNote: {
+      en: "Nothing publicly disclosed the December 2022 email-address vulnerability itself, rather than waiting to be caught by outside researchers — worth noting as a contrast to how some larger competitors have handled similar incidents.",
+      ta: "வெளி ஆராய்ச்சியாளர்களால் பிடிபடும் வரை காத்திராமல், டிசம்பர் 2022 மின்னஞ்சல்-முகவரி பாதிப்பை Nothing தானே பொதுவில் வெளிப்படுத்தியது — சில பெரிய போட்டியாளர்கள் இதே போன்ற சம்பவங்களை எப்படி கையாண்டனர் என்பதற்கு மாறாக இது குறிப்பிடத்தக்கது.",
+    },
+    pros: [
+      { en: "Disclosed the 2022 vulnerability proactively, stating no names, passwords, or payment data were affected", ta: "பெயர்கள், பாஸ்வேர்டுகள், அல்லது கட்டணத் தரவு பாதிக்கப்படவில்லை என்று கூறி, 2022 பாதிப்பை முன்கூட்டியே வெளிப்படுத்தியது" },
+      { en: "Nothing OS ships close to stock Android with comparatively few bundled first-party apps, similar to OnePlus's positioning", ta: "OnePlus-இன் நிலைப்பாட்டைப் போலவே, குறைவான மொகுப்பாக்கப்பட்ட முதல்-தரப்பு ஆப்களுடன் Nothing OS stock Android-க்கு நெருக்கமாக வருகிறது" },
+    ],
+    cons: [
+      { severity: "medium", text: { en: "Confirmed a vulnerability (Dec 2022) that exposed community members' email addresses — a real incident, even though contained", ta: "சமூக உறுப்பினர்களின் மின்னஞ்சல் முகவரிகளை வெளிப்படுத்திய ஒரு பாதிப்பை (டிசம்பர் 2022) உறுதிப்படுத்தியது — கட்டுப்படுத்தப்பட்டிருந்தாலும், ஒரு உண்மையான சம்பவம்" } },
+      { severity: "low", text: { en: "As a smaller, newer company (founded 2020), Nothing's data practices have had far less independent security research scrutiny than Google, Apple, or Samsung — an absence of findings isn't the same as a clean record", ta: "ஒரு சிறிய, புதிய நிறுவனமாக (2020-ல் நிறுவப்பட்டது), Google, Apple, அல்லது Samsung-ஐ விட Nothing-இன் தரவு நடைமுறைகள் மிகக் குறைவான சுயாதீன பாதுகாப்பு ஆராய்ச்சி கவனத்தைப் பெற்றுள்ளன — கண்டுபிடிப்புகள் இல்லாதது ஒரு சுத்தமான பதிவைக் குறிக்காது" } },
+    ],
+    verdict: {
+      en: "Nothing's public handling of its one confirmed incident was more transparent than most. But it's also a young company that hasn't been through the years of adversarial security research that older brands have — that's not a strike against it, just a reason to treat \"no major scandal found\" as provisional, not a guarantee.",
+      ta: "Nothing தன் ஒரே உறுதிப்படுத்தப்பட்ட சம்பவத்தை பெரும்பாலோரை விட வெளிப்படையாக கையாண்டது. ஆனால் இது பழைய பிராண்டுகள் கடந்து வந்த பல ஆண்டுகால எதிர்மறை பாதுகாப்பு ஆராய்ச்சியைக் கடக்காத ஒரு இளம் நிறுவனமும் கூட — இது அதற்கு எதிரான ஒரு குறை அல்ல, \"பெரிய சர்ச்சை எதுவும் கிடைக்கவில்லை\" என்பதை உத்தரவாதமாக அல்ல, தற்காலிகமாகக் கருத வேண்டிய ஒரு காரணம் மட்டுமே.",
+    },
+  },
+  {
+    id: "motorola",
+    name: "Motorola (Lenovo)",
+    category: "os-ecosystem",
+    privacyUrl: "https://motorola.com/device-privacy",
+    termsUrl: "https://www.motorola.com/us/en/legal/terms-of-use",
+    lastReviewed: "2026-07-08",
+    summary: {
+      en: "Motorola (owned by Lenovo since 2014) collects device serial/IMEI, IP address, and usage information, and — only with explicit consent — coarse location data accurate to roughly 5x5 km. Motorola and Lenovo share collected data with wireless carriers and their affiliates.",
+      ta: "Motorola (2014 முதல் Lenovo-வுக்குச் சொந்தமானது) சாதன சீரியல்/IMEI, IP முகவரி, பயன்பாட்டுத் தகவலைச் சேகரிக்கிறது, மேலும் — வெளிப்படையான ஒப்புதலுடன் மட்டும் — சுமார் 5x5 கிமீ துல்லியமான தோராயமான இருப்பிடத் தரவை. Motorola மற்றும் Lenovo சேகரிக்கப்பட்ட தரவை மொபைல் நிறுவனங்கள் மற்றும் அவற்றின் துணை நிறுவனங்களுடன் பகிர்கின்றன.",
+    },
+    eulaNote: {
+      en: "Motorola's policy specifically states location data is collected \"only when the user provides explicit consent\" and is deliberately coarsened to roughly 5x5 km rather than precise GPS — a more conservative default than many competitors disclose.",
+      ta: "இருப்பிடத் தரவு \"பயனர் வெளிப்படையான ஒப்புதல் அளிக்கும்போது மட்டுமே\" சேகரிக்கப்படுகிறது என்றும், துல்லியமான GPS-க்குப் பதிலாக வேண்டுமென்றே சுமார் 5x5 கிமீ-க்கு தோராயமாக்கப்படுகிறது என்றும் Motorola-இன் கொள்கை குறிப்பாகக் கூறுகிறது — பல போட்டியாளர்கள் வெளிப்படுத்துவதை விட கண்டிப்பான இயல்பு.",
+    },
+    pros: [
+      { en: "Location collection requires explicit opt-in and is deliberately coarsened rather than precise by default", ta: "இருப்பிடச் சேகரிப்புக்கு வெளிப்படையான ஆப்ட்-இன் தேவை, இயல்பாகவே துல்லியமானதற்குப் பதிலாக வேண்டுமென்றே தோராயமாக்கப்பட்டுள்ளது" },
+      { en: "Near-stock Android on most Motorola models, with less bundled first-party software than heavily skinned competitors", ta: "பெரும்பாலான Motorola மாடல்களில் stock Android-க்கு நெருக்கமானது, கனமாக skin செய்யப்பட்ட போட்டியாளர்களை விட குறைவான மொகுப்பாக்கப்பட்ட மென்பொருள்" },
+    ],
+    cons: [
+      { severity: "medium", text: { en: "Data is shared with wireless carriers and their affiliates/service providers, expanding who has access beyond Motorola/Lenovo itself", ta: "தரவு மொபைல் நிறுவனங்கள் மற்றும் அவற்றின் துணை நிறுவனங்கள்/சேவை வழங்குநர்களுடன் பகிரப்படுகிறது, Motorola/Lenovo-வுக்கு அப்பால் யாருக்கு அணுகல் உள்ளது என்பதை விரிவுபடுத்துகிறது" } },
+      { severity: "low", text: { en: "As a Lenovo subsidiary, Motorola's data can flow into the broader Lenovo corporate ecosystem, whose privacy statement covers a much wider range of PC/hardware products, making it harder to see exactly what stays within just the phone business", ta: "Lenovo-இன் துணை நிறுவனமாக, Motorola-இன் தரவு பரந்த Lenovo கார்ப்பரேட் இயற்சூழலுக்குள் பாயலாம், அதன் தனியுரிமை அறிக்கை மிகவும் பரந்த அளவிலான PC/ஹார்ட்வேர் தயாரிப்புகளை உள்ளடக்கியது, மொபைல் வணிகத்திற்குள் மட்டும் என்ன இருக்கிறது என்பதைத் துல்லியமாகப் பார்ப்பதை கடினமாக்குகிறது" } },
+    ],
+    verdict: {
+      en: "Motorola's coarse-by-default, consent-gated location approach is genuinely more conservative than the industry norm. The carrier-sharing clause is standard for the industry, not unique to Motorola — but \"standard\" doesn't mean \"no one else knows.\"",
+      ta: "Motorola-இன் இயல்பாக-தோராயமான, ஒப்புதல்-கட்டுப்படுத்தப்பட்ட இருப்பிட அணுகுமுறை தொழில்துறை விதிமுறையை விட உண்மையிலேயே கண்டிப்பானது. மொபைல் நிறுவன-பகிர்வு விதி தொழில்துறைக்கு நிலையானது, Motorola-க்கு தனித்துவமானது அல்ல — ஆனால் \"நிலையானது\" என்பது \"வேறு யாருக்கும் தெரியாது\" என்று அர்த்தமல்ல.",
+    },
+  },
+  {
+    id: "realme",
+    name: "Realme",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.realme.com/in/legal/privacy-policy",
+    termsUrl: "https://www.realme.com/in/legal/terms-sales",
+    lastReviewed: "2026-07-08",
+    summary: {
+      en: "Realme — a fourth BBK Electronics-family brand alongside OPPO, Vivo, and OnePlus — runs its own Android skin (realme UI, built on ColorOS) and stores personal data across data centers in China, France, Singapore, and India.",
+      ta: "Realme — OPPO, Vivo, OnePlus-உடன் நான்காவது BBK Electronics-குடும்ப பிராண்டு — தன் சொந்த Android skin-இல் (ColorOS-இல் கட்டமைக்கப்பட்ட realme UI) இயங்குகிறது, சீனா, பிரான்ஸ், சிங்கப்பூர், இந்தியாவில் உள்ள டேட்டா சென்டர்கள் முழுவதும் தனிப்பட்ட தரவை சேமிக்கிறது.",
+    },
+    eulaNote: {
+      en: "Realme is the fourth BBK-family phone brand on this page (with OPPO, Vivo, and OnePlus) — all four ultimately answer to the same parent conglomerate, even though they're marketed as separate, competing brands.",
+      ta: "இந்தப் பக்கத்தில் Realme நான்காவது BBK-குடும்ப மொபைல் பிராண்டு (OPPO, Vivo, OnePlus-உடன்) — நான்கும் தனித் தனி, போட்டியிடும் பிராண்டுகளாக மார்க்கெட் செய்யப்பட்டாலும், இறுதியில் அதே பெற்றோர் நிறுவனத்திற்குப் பொறுப்புக் கூறுகின்றன.",
+    },
+    pros: [
+      { en: "Publishes an India-specific version of its privacy policy rather than only a generic global one", ta: "ஒரு பொதுவான உலகளாவிய கொள்கை மட்டுமல்லாமல், ஒரு இந்திய-குறிப்பிட்ட தனியுரிமைக் கொள்கைப் பதிப்பை வெளியிடுகிறது" },
+      { en: "India remains one of Realme's explicit primary markets, with dedicated local support infrastructure", ta: "இந்தியா Realme-இன் வெளிப்படையான முதன்மை சந்தைகளில் ஒன்றாகவே உள்ளது, தனி உள்ளூர் ஆதரவு உள்கட்டமைப்புடன்" },
+    ],
+    cons: [
+      { severity: "medium", text: { en: "Personal data is stored across data centers in four countries, including China — meaning Indian users' data can be processed outside India's borders", ta: "தனிப்பட்ட தரவு சீனா உட்பட நான்கு நாடுகளில் உள்ள டேட்டா சென்டர்கள் முழுவதும் சேமிக்கப்படுகிறது — அதாவது இந்திய பயனர்களின் தரவு இந்திய எல்லைக்கு வெளியே செயலாக்கப்படலாம்" } },
+      { severity: "medium", text: { en: "As with Vivo and OPPO, Realme was swept into India's 2021 IT Ministry data-practice scrutiny and the broader tax-evasion investigation covering BBK-family brands", ta: "Vivo, OPPO-வைப் போலவே, 2021 இந்திய IT அமைச்சக தரவு-நடைமுறை ஆய்வு மற்றும் BBK-குடும்ப பிராண்டுகளை உள்ளடக்கிய பரந்த வரி-ஏய்ப்பு விசாரணையில் Realme-ம் சேர்க்கப்பட்டது" } },
+      { severity: "low", text: { en: "Being the fourth BBK-family brand on this page means the same \"which brand do I actually trust more\" question applies here too", ta: "இந்தப் பக்கத்தில் நான்காவது BBK-குடும்ப பிராண்டாக இருப்பது, \"எந்த பிராண்டை உண்மையில் அதிகம் நம்பலாம்\" என்ற அதே கேள்வி இங்கும் பொருந்தும் என்று அர்த்தம்" } },
+    ],
+    verdict: {
+      en: "If you already read the OnePlus/Vivo/OPPO entries above, you've essentially read Realme's too — same parent company, same regulatory scrutiny, same cross-border data storage pattern. Treat all four as one company wearing four faces, not four independent choices.",
+      ta: "மேலே உள்ள OnePlus/Vivo/OPPO பதிவுகளை ஏற்கனவே படித்திருந்தால், Realme-இன் பதிவையும் அடிப்படையில் படித்துவிட்டீர்கள் — அதே பெற்றோர் நிறுவனம், அதே ஒழுங்குமுறை ஆய்வு, அதே எல்லை-தாண்டிய தரவு சேமிப்பு முறை. நான்கையும் நான்கு சுயாதீன தேர்வுகளாக அல்ல, நான்கு முகங்களை அணிந்த ஒரு நிறுவனமாகக் கருதுங்கள்.",
+    },
+  },
+  {
+    id: "transsion",
+    name: "Transsion (Tecno / Infinix / itel)",
+    category: "os-ecosystem",
+    privacyUrl: "https://infinixmobiles.in/pages/privacy-policy",
+    termsUrl: "https://wap.infinixmobility.com/termsuse",
+    lastReviewed: "2026-07-08",
+    summary: {
+      en: "Transsion — the Chinese conglomerate behind Tecno, Infinix, and itel, the dominant phone brands across Africa and increasingly South Asia — ships every device with first-party telemetry frameworks called Athena and oneID, wired at the system level with full device privileges.",
+      ta: "Transsion — ஆப்பிரிக்காவிலும் தென் ஆசியாவிலும் ஆதிக்கம் செலுத்தும் Tecno, Infinix, itel பிராண்டுகளின் பின்னணியில் உள்ள சீன நிறுவனத் தொகுப்பு — ஒவ்வொரு சாதனத்திலும் Athena, oneID என்ற முதல்-தரப்பு டெலிமெட்ரி அமைப்புகளுடன் வருகிறது, முழு சாதன அதிகாரங்களுடன் சிஸ்டம் மட்டத்தில் இணைக்கப்பட்டுள்ளது.",
+    },
+    eulaNote: {
+      en: "Security researchers who decrypted this telemetry traffic (published July 2026) found it collects GPS location, cell-tower signal data, which app is in the foreground, per-app network usage, and which apps have opened the camera — reported through roughly 14 persistent, non-resettable device identifiers, regardless of any individual app's own privacy settings.",
+      ta: "இந்த டெலிமெட்ரி ட்ராஃபிக்கை டிக்ரிப்ட் செய்த பாதுகாப்பு ஆராய்ச்சியாளர்கள் (ஜூலை 2026 வெளியிடப்பட்டது), இது GPS இருப்பிடம், செல்-டவர் சிக்னல் தரவு, எந்த ஆப் முன்னணியில் உள்ளது, ஆப் வாரியான நெட்வொர்க் பயன்பாடு, எந்த ஆப்கள் கேமராவைத் திறந்தன என்பதைச் சேகரிக்கிறது என்று கண்டறிந்தனர் — தனிப்பட்ட ஆப்பின் சொந்த தனியுரிமை அமைப்புகள் இருந்தாலும், சுமார் 14 நிலையான, மீட்டமைக்க முடியாத சாதன அடையாளங்கள் மூலம் தெரிவிக்கப்படுகிறது.",
+    },
+    pros: [
+      { en: "Transsion phones are typically the most affordable smartphones available in their markets, extending phone access to people who couldn't otherwise afford one", ta: "Transsion மொபைல்கள் பொதுவாக அவற்றின் சந்தைகளில் கிடைக்கும் மிகவும் மலிவான ஸ்மார்ட்போன்கள், இல்லையெனில் ஒன்றை வாங்க முடியாதவர்களுக்கு மொபைல் அணுகலை விரிவுபடுத்துகின்றன" },
+      { en: "Following past incidents, Transsion has previously issued security patches when malware/adware was found pre-installed on some models", ta: "கடந்த சம்பவங்களைத் தொடர்ந்து, சில மாடல்களில் மால்வேர்/ஆட்வேர் முன்பே நிறுவப்பட்டிருப்பது கண்டறியப்பட்டபோது Transsion முன்பு பாதுகாப்பு பேட்ச்களை வெளியிட்டுள்ளது" },
+    ],
+    cons: [
+      { severity: "high", text: { en: "July 2026 security research decrypted Transsion's Athena/oneID telemetry system and found it monitors 60+ apps per device — including financial apps like M-Pesa — sending data to shalltry.com servers regardless of individual app consent settings", ta: "ஜூலை 2026 பாதுகாப்பு ஆராய்ச்சி Transsion-இன் Athena/oneID டெலிமெட்ரி அமைப்பை டிக்ரிப்ட் செய்தது, ஒரு சாதனத்தில் 60+ ஆப்களை — M-Pesa போன்ற நிதி ஆப்கள் உட்பட — கண்காணிக்கிறது என்று கண்டறிந்தது, தனிப்பட்ட ஆப் ஒப்புதல் அமைப்புகள் இருந்தாலும் shalltry.com சர்வர்களுக்கு தரவை அனுப்புகிறது" } },
+      { severity: "high", text: { en: "A 2020 investigation by anti-fraud firm Upstream found pre-installed malware/adware on tens of thousands of Tecno phones sold across Ethiopia, Cameroon, Ghana, Egypt, and South Africa", ta: "எதியோப்பியா, கேமரூன், கானா, எகிப்து, தென்னாப்பிரிக்கா முழுவதும் விற்கப்பட்ட பத்தாயிரக்கணக்கான Tecno மொபைல்களில் முன்பே நிறுவப்பட்ட மால்வேர்/ஆட்வேரை மோசடி-எதிர்ப்பு நிறுவனமான Upstream-இன் 2020 விசாரணை கண்டறிந்தது" } },
+      { severity: "medium", text: { en: "The system-level telemetry component is reportedly very difficult for an ordinary user to remove or disable", ta: "சிஸ்டம்-மட்ட டெலிமெட்ரி கூறு ஒரு சாதாரண பயனர் நீக்குவது அல்லது முடக்குவது மிகவும் கடினம் என்று தெரிவிக்கப்படுகிறது" } },
+    ],
+    verdict: {
+      en: "This is the most serious set of findings on this entire page. Transsion devices dominate the market specifically in the price range and regions with the least regulatory protection and the fewest realistic alternatives — which is exactly why the scale here (roughly 1 in 2 phones sold in Africa) matters more than the technical details of any single framework.",
+      ta: "இது இந்த முழுப் பக்கத்திலும் உள்ள மிகக் கடுமையான கண்டுபிடிப்புகளின் தொகுப்பு. மிகக் குறைந்த ஒழுங்குமுறை பாதுகாப்பும் மிகக் குறைந்த யதார்த்தமான மாற்றுகளும் உள்ள விலை வரம்பிலும் பகுதிகளிலும் குறிப்பாக Transsion சாதனங்கள் சந்தையில் ஆதிக்கம் செலுத்துகின்றன — இதனால்தான் இங்குள்ள அளவு (ஆப்பிரிக்காவில் விற்கப்படும் ஒவ்வொரு 2 மொபைல்களில் 1) எந்த ஒரு தனி அமைப்பின் தொழில்நுட்ப விவரங்களை விட முக்கியமானது.",
+    },
+  },
+  {
+    id: "lava",
+    name: "Lava",
+    category: "os-ecosystem",
+    privacyUrl: "https://www.lavamobiles.com/privacy-policy",
+    termsUrl: "https://www.lavamobiles.com/terms-and-conditions",
+    lastReviewed: "2026-07-08",
+    summary: {
+      en: "Lava is one of the few major Indian-owned phone manufacturers, with its own manufacturing and R&D facilities in Noida built under the Make in India initiative — a structurally different position from every other phone brand on this page, all of which are headquartered outside India.",
+      ta: "Lava சில முக்கிய இந்திய-உடைமையிலான மொபைல் தயாரிப்பாளர்களில் ஒன்று, Make in India முயற்சியின் கீழ் நொய்டாவில் தன் சொந்த உற்பத்தி மற்றும் R&D வசதிகளுடன் — இந்தப் பக்கத்தில் உள்ள மற்ற ஒவ்வொரு மொபைல் பிராண்டிலிருந்தும் கட்டமைப்பு ரீதியாக வேறுபட்ட நிலை, அவை அனைத்தும் இந்தியாவுக்கு வெளியே தலைமையகம் கொண்டவை.",
+    },
+    eulaNote: {
+      en: "No major documented data-privacy breach or research finding turned up in this review — worth stating honestly rather than assuming a clean record, since Lava has also had far less independent security research attention than Samsung, Xiaomi, or the BBK-family brands.",
+      ta: "இந்த மதிப்பாய்வில் எந்த பெரிய ஆவணப்படுத்தப்பட்ட தரவு-தனியுரிமை மீறலும் ஆராய்ச்சி கண்டுபிடிப்பும் கிடைக்கவில்லை — ஒரு சுத்தமான பதிவு என்று கருதுவதற்குப் பதிலாக நேர்மையாகக் கூறத் தகுந்தது, ஏனெனில் Samsung, Xiaomi, அல்லது BBK-குடும்ப பிராண்டுகளை விட Lava-வும் மிகக் குறைவான சுயாதீன பாதுகாப்பு ஆராய்ச்சி கவனத்தைப் பெற்றுள்ளது.",
+    },
+    pros: [
+      { en: "Indian-owned and Indian-manufactured, which structurally means less of your data's journey depends on trusting a foreign government's data-access laws", ta: "இந்திய-உடைமை, இந்திய-உற்பத்தி, இது கட்டமைப்பு ரீதியாக உங்கள் தரவின் பயணம் ஒரு வெளிநாட்டு அரசாங்கத்தின் தரவு-அணுகல் சட்டங்களை நம்புவதைச் சார்ந்திருப்பது குறைவு என்று அர்த்தம்" },
+      { en: "Has a dedicated privacy officer contact and a stated process for escalating complaints to India's Data Protection Board", ta: "ஒரு தனி தனியுரிமை அதிகாரி தொடர்பு மற்றும் இந்தியாவின் தரவு பாதுகாப்பு வாரியத்திற்கு புகார்களை அனுப்பும் ஒரு குறிப்பிட்ட செயல்முறை உள்ளது" },
+    ],
+    cons: [
+      { severity: "low", text: { en: "A smaller company means less independent security research scrutiny — \"no major incident found\" reflects a smaller research surface, not a proven clean record", ta: "ஒரு சிறிய நிறுவனம் என்பது குறைவான சுயாதீன பாதுகாப்பு ஆராய்ச்சி ஆய்வைக் குறிக்கிறது — \"பெரிய சம்பவம் எதுவும் கிடைக்கவில்லை\" என்பது ஒரு சிறிய ஆராய்ச்சி பரப்பைப் பிரதிபலிக்கிறது, நிரூபிக்கப்பட்ட சுத்தமான பதிவை அல்ல" } },
+      { severity: "low", text: { en: "Lava's software ecosystem is less mature and less transparently documented than larger competitors', making it harder to independently verify specific claims", ta: "Lava-இன் மென்பொருள் இயற்சூழல் பெரிய போட்டியாளர்களை விட குறைவான முதிர்ச்சியடைந்தது, குறைவான வெளிப்படையாக ஆவணப்படுத்தப்பட்டது, குறிப்பிட்ட உரிமைகோரல்களை சுயாதீனமாக சரிபார்ப்பதை கடினமாக்குகிறது" } },
+    ],
+    verdict: {
+      en: "If where your phone's parent company is headquartered — and which country's courts and laws actually apply to it — matters to your specific threat model, Lava is structurally the most straightforward option on this page. That's a genuinely different value proposition from \"we found no evidence of wrongdoing\" for the bigger brands above.",
+      ta: "உங்கள் மொபைலின் பெற்றோர் நிறுவனம் எங்கு தலைமையகம் கொண்டுள்ளது — எந்த நாட்டின் நீதிமன்றங்களும் சட்டங்களும் அதற்கு உண்மையில் பொருந்தும் — என்பது உங்கள் குறிப்பிட்ட அச்சுறுத்தல் மாடலுக்கு முக்கியமானால், இந்தப் பக்கத்தில் கட்டமைப்பு ரீதியாக மிகவும் நேரடியான விருப்பம் Lava-தான். மேலே உள்ள பெரிய பிராண்டுகளுக்கான \"தவறு எதுவும் கிடைக்கவில்லை\" என்பதிலிருந்து இது உண்மையிலேயே வேறுபட்ட மதிப்பு முன்மொழிவு.",
+    },
+  },
 ];
 
 export function getPolicyReviewsByCategory(category: PolicyCategory): PolicyReview[] {
   return policyReviews.filter((p) => p.category === category);
+}
+
+/** Policies change; a review older than this is flagged so the honesty
+ * claim on this page ("policies go stale") is backed by something visible,
+ * not just stated. Computed at build time, same as the footer's copyright
+ * year — refreshes on each redeploy. */
+export const REVIEW_STALE_AFTER_DAYS = 182;
+
+export function daysSinceReview(lastReviewed: string, now: Date = new Date()): number {
+  const reviewed = new Date(lastReviewed);
+  return Math.floor((now.getTime() - reviewed.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+export function isReviewStale(lastReviewed: string, now: Date = new Date()): boolean {
+  return daysSinceReview(lastReviewed, now) > REVIEW_STALE_AFTER_DAYS;
 }

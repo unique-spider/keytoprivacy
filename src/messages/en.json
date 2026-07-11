@@ -14,6 +14,7 @@
     "guides": "Guides",
     "tools": "Tools",
     "policies": "Policies",
+    "progress": "My Progress",
     "mySetup": "My Setup",
     "about": "About",
     "privacy": "Privacy",
@@ -106,6 +107,7 @@
     "allTopics": "All topics",
     "updated": "Updated {date}",
     "level": "Level {level}",
+    "readingTime": "{minutes} min read",
     "noResults": "No guides match those filters yet."
   },
   "guidePage": {
@@ -133,7 +135,15 @@
     "paid": "Paid",
     "freemium": "Free + paid tier",
     "difficulty": "Difficulty",
-    "platforms": "Platforms"
+    "platforms": "Platforms",
+    "compare": "Compare",
+    "compareBarLabel": "{count}/{max} selected to compare",
+    "compareCta": "Compare",
+    "clearSelection": "Clear",
+    "comparisonTitle": "Comparing {count} tools",
+    "comparisonDescription": "Side by side, so you don't have to hold it all in your head.",
+    "note": "Our take",
+    "pricing": "Pricing"
   },
   "policiesPage": {
     "title": "What you actually agreed to",
@@ -149,10 +159,31 @@
     "verdict": "Our honest verdict",
     "readOfficial": "Read the official policy",
     "reviewedOn": "We reviewed this on {date}",
+    "reviewDueBadge": "Review due",
+    "reviewDue": "Review due — this policy may have changed since we last checked",
     "severityHigh": "High priority",
     "severityMedium": "Worth knowing",
     "severityLow": "Minor",
     "aiAssistantsNote": "A pattern across all three AI assistants below: each one reserves a broad, undefined \"safety\" exception that can override your opt-out choice. None of them fully explain what triggers it."
+  },
+  "progressPage": {
+    "title": "My Progress",
+    "subtitle": "Everything below is read from your own device — nothing here was ever sent to us. Clear your browser data and this page goes back to empty, because we never had a copy to begin with.",
+    "quizTitle": "Privacy quiz",
+    "quizNotTaken": "You haven't taken the quiz yet.",
+    "quizTakeCta": "Take the quiz",
+    "quizRetakeCta": "Retake the quiz",
+    "quizScoreLabel": "Exposure score",
+    "escapeTitle": "Escape Levels",
+    "escapeOverallLabel": "Overall checklist progress",
+    "guidesTitle": "Guides",
+    "guidesReadLabel": "{read} of {total} guides opened",
+    "guidesEmpty": "You haven't opened any guides yet.",
+    "guidesBrowseCta": "Browse guides",
+    "guideReadBadge": "Opened",
+    "startHereTitle": "Nothing tracked yet?",
+    "startHereBody": "That's fine — this page has nothing to show until you actually use the site. Start with the quiz; it takes about two minutes and points you at exactly which Escape Level to open first.",
+    "startHereCta": "Take the 2-minute quiz"
   },
   "mySetupPage": {
     "title": "My actual setup",

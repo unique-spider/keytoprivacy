@@ -132,9 +132,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Reveal key={guide.slug} delayMs={i * 90}>
                 <TiltCard className="h-full">
                   <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col gap-2 p-5">
-                    <Badge variant="secondary" className="w-fit">
-                      {guidesT("level", { level: guide.frontmatter.level })}
-                    </Badge>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="secondary" className="w-fit">
+                        {guidesT("level", { level: guide.frontmatter.level })}
+                      </Badge>
+                      <span className="text-xs text-muted-foreground">{guidesT("readingTime", { minutes: guide.readingMinutes })}</span>
+                    </div>
                     <h3 className="font-semibold text-foreground">{guide.frontmatter.title}</h3>
                     <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
                   </Link>

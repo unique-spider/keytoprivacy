@@ -1,10 +1,10 @@
-import { ExternalLink, ThumbsUp, ScrollText, Gavel, AlertOctagon, AlertTriangle, Info } from "lucide-react";
+import { ExternalLink, ThumbsUp, ScrollText, Gavel, AlertOctagon, AlertTriangle, Info, Clock } from "lucide-react";
 import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import type { PolicyReview, Severity } from "@/data/policy-reviews";
+import { isReviewStale, type PolicyReview, type Severity } from "@/data/policy-reviews";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +55,8 @@ export function PolicyReviewItem({
     privacyPolicy: string;
     termsOfService: string;
     reviewedOn: string;
+    reviewDue: string;
+    reviewDueBadge: string;
     severityHigh: string;
     severityMedium: string;
     severityLow: string;
@@ -65,6 +67,7 @@ export function PolicyReviewItem({
     month: "long",
     day: "numeric",
   }).format(new Date(review.lastReviewed));
+  const stale = isReviewStale(review.lastReviewed);
 
   const severityLabel: Record<Severity, string> = {
     high: labels.severityHigh,
@@ -79,7 +82,18 @@ export function PolicyReviewItem({
   return (
     <AccordionItem value={review.id}>
       <AccordionTrigger className="text-base font-semibold text-foreground">
-        {review.name}
+        <span className="inline-flex items-center gap-2">
+          {review.name}
+          {stale && (
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-400"
+              title={labels.reviewDue}
+            >
+              <Clock className="size-3" aria-hidden />
+              {labels.reviewDueBadge}
+            </span>
+          )}
+        </span>
       </AccordionTrigger>
       <AccordionContent>
         <div className="flex flex-col gap-5 pb-2">

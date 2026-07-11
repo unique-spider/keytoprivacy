@@ -21,6 +21,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     STORAGE_KEYS.quizAnswers,
     STORAGE_KEYS.quizResult,
     `${STORAGE_KEYS.checklist("level-1")} … level-4`,
+    STORAGE_KEYS.guidesRead,
   ];
 
   return (

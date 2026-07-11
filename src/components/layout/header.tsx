@@ -15,6 +15,7 @@ export async function Header() {
     { href: "/guides", label: t("guides") },
     { href: "/tools", label: t("tools") },
     { href: "/policies", label: t("policies") },
+    { href: "/progress", label: t("progress") },
     { href: "/my-setup", label: t("mySetup") },
     { href: "/about", label: t("about") },
   ];

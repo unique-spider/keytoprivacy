@@ -9,6 +9,7 @@ import { Section } from "@/components/layout/section";
 import { TableOfContents } from "@/components/guides/table-of-contents";
 import { ChangelogAccordion } from "@/components/guides/changelog-accordion";
 import { VideoCompanion } from "@/components/guides/video-companion";
+import { MarkGuideRead } from "@/components/guides/mark-guide-read";
 import { getMdxComponents } from "@/components/guides/mdx-components";
 import { getAllGuideSlugs, getGuide, getAdjacentGuides } from "@/lib/guides";
 import { extractToc } from "@/lib/toc";
@@ -59,6 +60,7 @@ export default async function GuidePage({
 
   return (
     <Section className="max-w-4xl">
+      <MarkGuideRead slug={slug} />
       <Link href="/guides" className="text-sm text-muted-foreground hover:text-foreground">
         ← {t("backToGuides")}
       </Link>
@@ -66,6 +68,7 @@ export default async function GuidePage({
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{guidesT("level", { level: guide.frontmatter.level })}</Badge>
         <Badge variant="outline">{guidesT("updated", { date: dateFormatter.format(new Date(guide.frontmatter.updated)) })}</Badge>
+        <span className="text-sm text-muted-foreground">{guidesT("readingTime", { minutes: guide.readingMinutes })}</span>
       </div>
 
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

@@ -1,6 +1,10 @@
-import { Check, X } from "lucide-react";
+"use client";
+
+import { Check, X, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { TiltCard } from "@/components/motion/tilt-card";
+import { useToolsComparison } from "@/components/tools/tools-comparison-context";
 import type { ToolEntry } from "@/data/tools";
 import type { Locale } from "@/i18n/routing";
 
@@ -19,15 +23,25 @@ export function ToolCard({
     freemium: string;
     difficulty: string;
     platforms: string;
+    compare: string;
   };
 }) {
   const pricingLabel = { free: labels.free, paid: labels.paid, freemium: labels.freemium }[tool.pricing];
+  const { isSelected, toggle, canAddMore } = useToolsComparison();
+  const selected = isSelected(tool.id);
 
   return (
     <TiltCard className="h-full">
-      <a href={tool.url} target="_blank" rel="noreferrer noopener" className="flex h-full flex-col gap-3 p-5">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-semibold text-foreground">{tool.name}</h3>
+      <div className="flex h-full flex-col gap-3 p-5">
+        <div className="flex items-start justify-between gap-2">
+          <a
+            href={tool.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline"
+          >
+            {tool.name} <ExternalLink className="size-3 text-muted-foreground" aria-hidden />
+          </a>
           <Badge variant="secondary">{pricingLabel}</Badge>
         </div>
 
@@ -46,7 +60,16 @@ export function ToolCard({
         <p className="text-xs text-muted-foreground">
           {labels.difficulty}: {tool.difficulty[locale]} · {labels.platforms}: {tool.platforms.join(", ")}
         </p>
-      </a>
+
+        <label className="mt-1 flex cursor-pointer items-center gap-2 border-t border-border pt-3 text-xs text-foreground">
+          <Checkbox
+            checked={selected}
+            onCheckedChange={() => toggle(tool)}
+            disabled={!selected && !canAddMore}
+          />
+          {labels.compare}
+        </label>
+      </div>
     </TiltCard>
   );
 }

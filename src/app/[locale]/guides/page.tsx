@@ -91,6 +91,7 @@ export default async function GuidesIndexPage({
                   <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col gap-2 p-5">
                     <div className="flex items-center gap-2">
                       <Badge variant="secondary">{t("level", { level: guide.frontmatter.level })}</Badge>
+                      <span className="text-xs text-muted-foreground">{t("readingTime", { minutes: guide.readingMinutes })}</span>
                     </div>
                     <h2 className="font-semibold text-foreground">{guide.frontmatter.title}</h2>
                     <p className="line-clamp-3 text-sm text-muted-foreground">{guide.frontmatter.description}</p>
