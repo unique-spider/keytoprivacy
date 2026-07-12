@@ -328,3 +328,45 @@ is recorded below, newest last.
   `navigator.clipboard` first, and if it's missing, select the feed-URL
   text via the Selection API instead so the user can still copy it
   manually with Ctrl+C, rather than the button silently doing nothing.
+
+## Logo redesign — padlock + keyhole, plus social links
+
+- **User shared three reference images** (a padlock+keyhole glyph, a blank
+  frame, and a black wordmark banner) and asked to replace the site's logo
+  everywhere. Those images arrive as chat content, not files on disk — no
+  path exists to read the original asset. Flagged that and, since the site
+  already builds its logo as hand-drawn SVG rather than a raster image
+  (crisp at any size, zero external asset, consistent with the
+  zero-third-party-request posture), redrew the padlock+keyhole glyph as a
+  new SVG matching the reference rather than blocking on a file upload.
+  Approximation, not a pixel-perfect reproduction of whatever the user's
+  original source file actually is.
+- **Replaced in `Logo` and `AnimatedLogo`** (`src/components/brand/`),
+  keeping the same `currentColor`/`text-brand-500 dark:text-brand-300`
+  theming convention and the existing draw-in-then-idle-pulse animation
+  structure — just re-mapped to the new shackle/body/keyhole shapes instead
+  of the old ring-and-teeth key.
+- **Regenerated every favicon/PWA icon** (`icon-192.png`, `icon-512.png`,
+  `icon-maskable-512.png`, `apple-touch-icon.png`) from a new
+  `public/icons/icon-source.svg` via the same `sharp` rasterization
+  approach used originally — black background, white glyph, matching the
+  reference images' color treatment (a departure from the previous
+  light-background favicon). The glyph is scaled to occupy ~62% of the
+  512px canvas, comfortably inside the ~80% maskable safe zone, so the same
+  source works for both the regular and maskable variants without a
+  separate design.
+- **Social links**: user gave the handle "keytoprivacy" for YouTube,
+  Instagram, Facebook, and X, and explicitly said not to verify these
+  accounts exist or belong to the project — recorded as an assumption in
+  `site-config.ts`'s own comment, not just here. Instagram/Facebook/X/
+  Twitter brand icons are all missing from this lucide-react version (the
+  same gap already hit for GitHub/YouTube earlier — see the very first
+  entries in this log), so used generic stand-ins: Camera (Instagram),
+  Users (Facebook), MessageSquare (X). Lucide does export an `X` icon, but
+  it's the close/cross glyph, not the X/Twitter brand mark — using it for
+  the link would read as a dead-end "close" button, not a social link.
+- **Fixed a footer bug found in passing**: the column holding
+  channel/GitHub/RSS links was headed "Language" (`footer.language`) —
+  clearly a copy-paste leftover, since the real language switcher lives in
+  the header under `nav.language`. Renamed the heading to "Elsewhere" and
+  removed the now-orphaned `footer.language` key from both message files.

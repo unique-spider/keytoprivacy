@@ -24,13 +24,12 @@ export function Logo({ size = "md", className, withWordmark = false }: LogoProps
         fill="none"
         role="img"
         aria-label="KEY to Privacy logo"
+        className="text-brand-500 dark:text-brand-300"
       >
-        <circle cx="16" cy="24" r="10" stroke="currentColor" strokeWidth="3" className="text-brand-500 dark:text-brand-300" />
-        <circle cx="16" cy="24" r="3.5" fill="currentColor" className="text-amber-500" />
-        <rect x="24" y="22" width="20" height="4" rx="1" fill="currentColor" className="text-brand-500 dark:text-brand-300" />
-        <rect x="30" y="26" width="3" height="7" rx="1" fill="currentColor" className="text-brand-500 dark:text-brand-300" />
-        <rect x="36" y="26" width="3" height="10" rx="1" fill="currentColor" className="text-brand-500 dark:text-brand-300" />
-        <rect x="41" y="26" width="3" height="5" rx="1" fill="currentColor" className="text-amber-500" />
+        <path d="M17 21v-6a7 7 0 0 1 14 0v6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <rect x="11" y="21" width="26" height="22" rx="5" stroke="currentColor" strokeWidth="3" />
+        <circle cx="24" cy="29" r="3" fill="currentColor" />
+        <path d="M22.3 31h3.4l-1 5h-1.4z" fill="currentColor" />
       </svg>
       {withWordmark && (
         <span className="font-semibold tracking-tight text-foreground">

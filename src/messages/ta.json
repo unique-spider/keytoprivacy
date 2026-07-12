@@ -28,10 +28,13 @@
     "collectsNothing": "இந்த தளம் எதையும் சேகரிக்காது.",
     "collectsNothingLink": "எப்படி என்று பாருங்கள் →",
     "channel": "சேனலைப் பார்க்க",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "x": "X",
     "github": "GitHub-இல் மூலக் குறியீடு",
     "rss": "RSS ஃபீட்",
     "rights": "© {year} கீ டு பிரைவசி. தமிழ்நாட்டில் உருவானது.",
-    "language": "மொழி"
+    "elsewhere": "வேறு எங்கே"
   },
   "home": {
     "heroTitle": "KEY — எல்லாமே உங்களுடையதாகவே இருக்கட்டும்.",

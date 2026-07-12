@@ -28,10 +28,13 @@
     "collectsNothing": "This site collects nothing.",
     "collectsNothingLink": "See how →",
     "channel": "Watch the channel",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "x": "X",
     "github": "Source on GitHub",
     "rss": "RSS feed",
     "rights": "© {year} KEY to Privacy. Built in Tamil Nadu.",
-    "language": "Language"
+    "elsewhere": "Elsewhere"
   },
   "home": {
     "heroTitle": "KEY — Keep Everything Yours.",

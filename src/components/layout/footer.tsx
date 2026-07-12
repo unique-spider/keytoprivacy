@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Code2, Rss, Clapperboard, ShieldCheck } from "lucide-react";
+import { Code2, Rss, Clapperboard, Camera, Users, MessageSquare, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 import { siteConfig } from "@/data/site-config";
@@ -36,12 +36,33 @@ export async function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground">{t("language")}</h3>
+              <h3 className="text-sm font-semibold text-foreground">{t("elsewhere")}</h3>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 {siteConfig.channelUrl && (
                   <li>
                     <a href={siteConfig.channelUrl} className="inline-flex items-center gap-1.5 hover:text-foreground" target="_blank" rel="noreferrer noopener">
                       <Clapperboard className="size-3.5" /> {t("channel")}
+                    </a>
+                  </li>
+                )}
+                {siteConfig.instagramUrl && (
+                  <li>
+                    <a href={siteConfig.instagramUrl} className="inline-flex items-center gap-1.5 hover:text-foreground" target="_blank" rel="noreferrer noopener">
+                      <Camera className="size-3.5" /> {t("instagram")}
+                    </a>
+                  </li>
+                )}
+                {siteConfig.facebookUrl && (
+                  <li>
+                    <a href={siteConfig.facebookUrl} className="inline-flex items-center gap-1.5 hover:text-foreground" target="_blank" rel="noreferrer noopener">
+                      <Users className="size-3.5" /> {t("facebook")}
+                    </a>
+                  </li>
+                )}
+                {siteConfig.xUrl && (
+                  <li>
+                    <a href={siteConfig.xUrl} className="inline-flex items-center gap-1.5 hover:text-foreground" target="_blank" rel="noreferrer noopener">
+                      <MessageSquare className="size-3.5" /> {t("x")}
                     </a>
                   </li>
                 )}
