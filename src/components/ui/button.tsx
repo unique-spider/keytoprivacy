@@ -44,12 +44,21 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  render,
+  nativeButton,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      render={render}
+      // Base UI's nativeButton defaults to true, which assumes the element
+      // it renders is an actual <button>. Every render override in this
+      // codebase swaps in a Link/anchor instead (a "button" that navigates),
+      // so default to false whenever render is provided — that's what Base
+      // UI itself warns to do when it detects the mismatch.
+      nativeButton={nativeButton ?? !render}
       {...props}
     />
   )
