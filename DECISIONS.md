@@ -301,3 +301,30 @@ is recorded below, newest last.
   thing to show before that load completes, the hydration gate was
   removed rather than papered over, matching the same fix applied to
   `quiz-app.tsx` earlier.
+
+## `/newsletter` — RSS instead of email, on request
+
+- **User asked for a "newsletter page."** A literal email-collection form
+  needs an email service provider — a third-party dependency, and exactly
+  the kind of thing the homepage trust band and `/privacy` promise this
+  site doesn't have ("no third-party requests," "we collect nothing").
+  Flagged the conflict and asked before building; user chose promoting the
+  existing `/rss.xml` feed instead of adding real email collection, so
+  `/newsletter` is a plain-language explainer of what RSS is, why there's
+  no email signup, the feed address with a copy button, three open-source
+  reader app recommendations (NetNewsWire, Feeder, Miniflux — same "open
+  source preferred, no ad-based business model" bar as `/tools`), and an
+  honest note that the feed currently covers guides only, not policy or
+  tool-list updates.
+- **Footer's "RSS feed" link now points at `/newsletter` instead of
+  straight to `/rss.xml`** — a raw XML file is a confusing landing spot for
+  a non-technical reader; the explainer page is the better entry point,
+  and the actual feed address is right there on it.
+- **Copy-to-clipboard fallback**: `navigator.clipboard` is `undefined` in
+  an insecure context (plain HTTP, non-localhost — e.g. testing over a LAN
+  IP), which would throw an uncaught `TypeError` on `.writeText()`. Won't
+  happen on the real HTTPS production site, but caught it live while
+  testing via the LAN IP and fixed it properly: feature-detect
+  `navigator.clipboard` first, and if it's missing, select the feed-URL
+  text via the Selection API instead so the user can still copy it
+  manually with Ctrl+C, rather than the button silently doing nothing.

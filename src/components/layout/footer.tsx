@@ -51,7 +51,7 @@ export async function Footer() {
                   </a>
                 </li>
                 <li>
-                  <Link href={siteConfig.rssPath} className="inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Link href="/newsletter" className="inline-flex items-center gap-1.5 hover:text-foreground">
                     <Rss className="size-3.5" /> {t("rss")}
                   </Link>
                 </li>

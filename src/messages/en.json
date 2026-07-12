@@ -237,5 +237,28 @@
     "repoTitle": "Check our work",
     "repoBody": "\"Trust us\" isn't proof. The entire codebase — including this privacy page — is public. Open the network tab in your browser's dev tools on any page of this site; every request should resolve to this site's own origin.",
     "repoCta": "View the source on GitHub"
+  },
+  "newsletterPage": {
+    "title": "Get updates — no inbox required",
+    "subtitle": "We don't run an email newsletter. Here's what we do instead, and why.",
+    "whyNoEmailTitle": "Why there's no email signup here",
+    "whyNoEmailBody": "An email newsletter means collecting your address and handing it to a mailing-list company — exactly the kind of third-party dependency this site promises not to have. So instead of asking for your email, we publish an RSS feed. You pick the reader app; we never see who's subscribed.",
+    "whatIsRssTitle": "What RSS actually is",
+    "whatIsRssBody": "RSS is a plain, open format websites publish new content in. An RSS reader app checks the feeds you've added and shows you what's new — a personal inbox for websites, except no one has your email address, and no algorithm decides what you see.",
+    "feedTitle": "Our feed",
+    "feedBody": "New and updated guides get added here. Paste this address into any RSS reader.",
+    "feedUrlLabel": "Feed address",
+    "copyButton": "Copy",
+    "copiedButton": "Copied",
+    "readersTitle": "Reader apps worth using",
+    "readersBody": "Same criteria as everywhere else on this site: open source preferred, no ad-based business model.",
+    "reader1Name": "NetNewsWire",
+    "reader1Body": "Free, open source, no tracking. iOS and Mac.",
+    "reader2Name": "Feeder",
+    "reader2Body": "Free, open source, no account needed. Android.",
+    "reader3Name": "Miniflux",
+    "reader3Body": "Minimalist; self-host it if you want full control — see /my-setup for what that looks like in practice.",
+    "honestNoteTitle": "What this feed covers",
+    "honestNoteBody": "Right now it only includes guides — not policy review updates or tool list changes. If we start covering those too, we'll expand this feed rather than add a second one."
   }
 }
