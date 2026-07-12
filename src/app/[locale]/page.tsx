@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { KeyRound, Layers, User, ShieldCheck, ArrowRight, Clapperboard } from "lucide-react";
+import { KeyRound, Layers, User, ShieldCheck, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +9,7 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { Magnetic } from "@/components/motion/magnetic";
 import { AnimatedLogo } from "@/components/brand/animated-logo";
 import { EscapeLadder } from "@/components/escape/escape-ladder";
+import { PersonalizedHero } from "@/components/home/personalized-hero";
 import { getLatestGuides } from "@/lib/guides";
 import { siteConfig } from "@/data/site-config";
 import type { Locale } from "@/i18n/routing";
@@ -37,34 +38,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Reveal>
               <AnimatedLogo size={80} />
             </Reveal>
-            <Reveal delayMs={80}>
-              <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                {t("heroTitle")}
-              </h1>
-            </Reveal>
-            <Reveal delayMs={160}>
-              <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{t("heroSubtitle")}</p>
-            </Reveal>
-            <Reveal delayMs={240}>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Magnetic>
-                  <Button size="lg" render={<Link href="/quiz" />}>
-                    {t("heroCtaPrimary")} <ArrowRight className="ml-1 size-4" />
-                  </Button>
-                </Magnetic>
-                {siteConfig.channelUrl && (
-                  <Magnetic>
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      render={<a href={siteConfig.channelUrl} target="_blank" rel="noreferrer noopener" />}
-                    >
-                      <Clapperboard className="mr-1 size-4" /> {t("heroCtaSecondary")}
-                    </Button>
-                  </Magnetic>
-                )}
-              </div>
-            </Reveal>
+            <PersonalizedHero
+              locale={locale as Locale}
+              fallbackTitle={t("heroTitle")}
+              fallbackSubtitle={t("heroSubtitle")}
+              ctaPrimary={t("heroCtaPrimary")}
+              ctaSecondary={t("heroCtaSecondary")}
+              channelUrl={siteConfig.channelUrl}
+              welcomeBackTitle={t("heroWelcomeBackTitle")}
+              welcomeBackProgress={t.raw("heroWelcomeBackProgress")}
+              welcomeBackComplete={t.raw("heroWelcomeBackComplete")}
+              continueCta={t("heroContinueCta")}
+              viewLevelsCta={t("heroViewLevelsCta")}
+              progressCta={t("heroProgressCta")}
+            />
           </div>
         </Section>
       </div>
