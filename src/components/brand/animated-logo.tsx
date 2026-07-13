@@ -45,6 +45,19 @@ export function AnimatedLogo({ size = 80, className }: { size?: number; classNam
           animate={reduceMotion ? undefined : { pathLength: 1, opacity: 1 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
         />
+        <motion.rect
+          x="14.5"
+          y="24.5"
+          width="19"
+          height="15"
+          rx="3"
+          stroke="currentColor"
+          strokeWidth="1"
+          opacity="0.4"
+          initial={reduceMotion ? undefined : { opacity: 0 }}
+          animate={reduceMotion ? undefined : { opacity: 0.4 }}
+          transition={reduceMotion ? undefined : { duration: 0.4, ease: "easeOut", delay: 0.8 }}
+        />
         <motion.circle
           cx="24"
           cy="31"

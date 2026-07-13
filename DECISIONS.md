@@ -370,3 +370,40 @@ is recorded below, newest last.
   clearly a copy-paste leftover, since the real language switcher lives in
   the header under `nav.language`. Renamed the heading to "Elsewhere" and
   removed the now-orphaned `footer.language` key from both message files.
+
+## Project moved; real logo source files surfaced via Syncthing
+
+- **Repo moved** from `~/projects/Privacy/keytoprivacy` to
+  `~/projects/KeyToPrivacy`, per direct request. Plain filesystem `mv`,
+  not `git mv` — irrelevant for a whole-repo move since Git only tracks
+  paths relative to its own root; verified `git status`/`git log`/`git
+  remote -v` all came through clean at the new location.
+- **The old path immediately became a live Syncthing folder** (a
+  `.stfolder` marker appeared at the exact move timestamp) and synced in
+  a `Key to Privacy logo design/exports/` directory from what must be
+  another of the user's devices — containing the actual original logo
+  files: `key-to-privacy-icon-black.png`, `-icon-transparent.png` (both
+  1024×1024), and `-logo-black.png` (the wordmark banner). This is the
+  authoritative source the earlier hand-drawn SVG recreation was only
+  approximating from a chat screenshot. Per the standing Syncthing rule
+  in this user's global instructions ("if a sync folder/marker appears,
+  stop, alert, never auto-delete or move") — did not touch that folder;
+  copied (not moved) the four export files into a new top-level
+  `brand-assets/` in this repo instead, so the sync source stays
+  untouched and the real assets are now actually versioned here.
+- **Regenerated every favicon/PWA icon from the real
+  `key-to-privacy-icon-black.png`** instead of the earlier SVG
+  rasterization. The raw export has a lot of built-in padding (content
+  bounding box is only ~32%×46% of the 1024px canvas), which read as
+  too small/illegible at 192px — found the exact alpha-channel bounding
+  box, cropped a square region around it with headroom, composited onto
+  a black background, then resized down to each target size. Two failed
+  attempts first: chaining `.composite().resize()` directly on a sharp
+  `create()` canvas threw "Image to composite must have same dimensions
+  or smaller" even when the buffers verifiably matched — fixed by
+  materializing the composited image to a buffer before the resize step
+  runs as its own pipeline, rather than chaining both in one.
+- **Refined the inline `Logo`/`AnimatedLogo` SVGs** to add the subtle
+  inset rounded-rect "panel" stroke inside the body that the real
+  transparent-background export has and the from-screenshot recreation
+  had missed — now a closer match to the authoritative design.

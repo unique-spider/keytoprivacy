@@ -28,6 +28,7 @@ export function Logo({ size = "md", className, withWordmark = false }: LogoProps
       >
         <path d="M17 21v-6a7 7 0 0 1 14 0v6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
         <rect x="11" y="21" width="26" height="22" rx="5" stroke="currentColor" strokeWidth="3" />
+        <rect x="14.5" y="24.5" width="19" height="15" rx="3" stroke="currentColor" strokeWidth="1" opacity="0.4" />
         <circle cx="24" cy="29" r="3" fill="currentColor" />
         <path d="M22.3 31h3.4l-1 5h-1.4z" fill="currentColor" />
       </svg>
