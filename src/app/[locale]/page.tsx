@@ -10,8 +10,12 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { AnimatedLogo } from "@/components/brand/animated-logo";
 import { EscapeLadder } from "@/components/escape/escape-ladder";
 import { PersonalizedHero } from "@/components/home/personalized-hero";
-import { getLatestGuides } from "@/lib/guides";
+import { StatsBento } from "@/components/home/stats-bento";
+import { getAllGuideSlugs, getLatestGuides } from "@/lib/guides";
 import { siteConfig } from "@/data/site-config";
+import { escapeLevels } from "@/data/escape-levels";
+import { tools } from "@/data/tools";
+import { policyReviews } from "@/data/policy-reviews";
 import type { Locale } from "@/i18n/routing";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -55,6 +59,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </Section>
       </div>
+
+      {/* Stats */}
+      <Section className="py-14 sm:py-16">
+        <StatsBento
+          title={t("statsTitle")}
+          subtitle={t("statsSubtitle")}
+          requestsLabel={t("statsRequests")}
+          toolsCount={tools.length}
+          toolsLabel={t("statsTools")}
+          policiesCount={policyReviews.length}
+          policiesLabel={t("statsPolicies")}
+          levelsCount={escapeLevels.length}
+          levelsLabel={t("statsLevels")}
+          guidesCount={getAllGuideSlugs().length}
+          guidesLabel={t("statsGuides")}
+        />
+      </Section>
 
       {/* KEY acronym */}
       <Section className="py-14 sm:py-16">
