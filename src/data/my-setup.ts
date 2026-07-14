@@ -17,7 +17,8 @@ export const myApps: SetupApp[] = [
   { name: "DuckDuckGo", role: { en: "Default search", ta: "இயல்பான தேடல்" } },
   { name: "Proton Mail", role: { en: "Primary email, with aliases for every signup", ta: "முதன்மை மின்னஞ்சல், ஒவ்வொரு பதிவுக்கும் alias-உடன்" } },
   { name: "Signal", role: { en: "Default messaging; WhatsApp kept only for contacts who haven't moved yet", ta: "இயல்பான மெசேஜிங்; இன்னும் மாறாத தொடர்புகளுக்கு மட்டும் WhatsApp" } },
-  { name: "Bitwarden", role: { en: "Passwords and 2FA codes", ta: "பாஸ்வேர்டுகள் மற்றும் 2FA குறியீடுகள்" } },
+  { name: "Proton Pass", role: { en: "Passwords, synced across devices", ta: "பாஸ்வேர்டுகள், சாதனங்கள் முழுவதும் சிங்க் செய்யப்படுகிறது" } },
+  { name: "Proton Authenticator", role: { en: "2FA codes", ta: "2FA குறியீடுகள்" } },
   { name: "Proton VPN", role: { en: "Public Wi-Fi and mobile data", ta: "பொது Wi-Fi மற்றும் மொபைல் டேட்டா" } },
 ];
 
@@ -30,6 +31,7 @@ export const homelabServices: HomelabService[] = [
 ];
 
 export const mySetupChangelog: ChangelogEntry[] = [
+  { date: "2026-07-14", note: "Switched from Bitwarden to Proton Pass + Proton Authenticator, consolidating passwords and 2FA into the Proton ecosystem already in use for email and VPN." },
   { date: "2026-07-14", note: "Dropped Ente Photos from daily apps; Immich is now the primary photo backup, not just a second one." },
   { date: "2026-07-06", note: "Initial publish of this page." },
 ];
