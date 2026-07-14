@@ -7,16 +7,16 @@
       "title": "Complete Tamil guide translations",
       "status": "complete",
       "attempts": 1,
-      "commit": "pending",
+      "commit": "7d80951",
       "notes": "Added ta/ mdx for all 3 remaining slugs. Verified via prod build: fallback badge (translationComingNote) no longer renders on any /ta/guides/* route. tsc, eslint, next build all clean; zero external URLs in new content."
     },
     {
       "id": "phase-2",
       "title": "Bootstrap test coverage (Vitest)",
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "No test runner exists yet; adding minimal infra + first tests."
+      "status": "complete",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Added vitest + fake-indexeddb as devDependencies (node env, no browser needed). 32 tests across quiz-scoring, guides (incl. a rule-6 bilingual-parity regression guard), and storage (incl. a rule-7 clearQuiz-scope guard). All pass; tsc/eslint/build clean; confirmed test deps don't leak into .next/static."
     },
     {
       "id": "phase-3",
