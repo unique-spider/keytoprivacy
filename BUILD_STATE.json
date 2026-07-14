@@ -1,6 +1,7 @@
 {
   "branch": "feat/keytoprivacy-v1",
   "updated": "2026-07-14",
+  "roadmap_status": "all approved phases complete — awaiting new phases before continuing",
   "phases": [
     {
       "id": "phase-1",
@@ -31,7 +32,7 @@
       "title": "Cross-link Escape Levels, Guides, and Tools",
       "status": "complete",
       "attempts": 1,
-      "commit": "pending",
+      "commit": "81f96a2",
       "notes": "Scope adjusted after inspection: Escape Level <-> Guides linking already existed (level.guideSlugs). The real gap was Tools, which nothing linked to. Added level.toolCategories: ToolCategory[] (only where a checklist task genuinely maps to a real tool category -- level-4 stays empty on purpose, it's conceptual, not tool-driven), a 'Tools that help' section on each level page linking to /tools#category, and id={category}+scroll-mt-24 anchors on /tools so the deep links land correctly under the sticky header without making /tools dynamic. Added escape-levels.test.ts: a data-integrity regression guard asserting every guideSlugs/toolCategories reference points at something real, since a typo in a plain string wouldn't be caught by TypeScript. New bilingual escapePage.toolsTitle key. tsc/eslint/build/vitest (40 tests) all clean; verified live in both locales that /en/tools#vpn and /ta/tools#phone-os anchors resolve and level-4 correctly renders no Tools section."
     }
   ],
