@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -22,10 +22,26 @@ export function MobileNav({
 }) {
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  function close() {
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    function handleKeydown(e: KeyboardEvent) {
+      if (e.key === "Escape") close();
+    }
+    window.addEventListener("keydown", handleKeydown);
+    return () => window.removeEventListener("keydown", handleKeydown);
+  }, [open]);
 
   return (
     <div className="lg:hidden">
       <Button
+        ref={triggerRef}
         variant="ghost"
         size="icon"
         aria-label={menuLabel}
@@ -66,14 +82,14 @@ export function MobileNav({
                   <Button
                     variant="ghost"
                     className="w-full justify-start"
-                    onClick={() => setOpen(false)}
+                    onClick={close}
                     render={<Link href={link.href} />}
                   >
                     {link.label}
                   </Button>
                 </motion.div>
               ))}
-              <Button className="mt-2 justify-start" onClick={() => setOpen(false)} render={<Link href="/quiz" />}>
+              <Button className="mt-2 justify-start" onClick={close} render={<Link href="/quiz" />}>
                 {quizLabel}
               </Button>
             </nav>

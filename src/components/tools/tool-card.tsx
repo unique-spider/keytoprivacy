@@ -24,6 +24,8 @@ export function ToolCard({
     difficulty: string;
     platforms: string;
     compare: string;
+    yes: string;
+    no: string;
   };
 }) {
   const pricingLabel = { free: labels.free, paid: labels.paid, freemium: labels.freemium }[tool.pricing];
@@ -49,11 +51,21 @@ export function ToolCard({
 
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            {tool.openSource ? <Check className="size-3.5 text-success" /> : <X className="size-3.5" />}
+            {tool.openSource ? (
+              <Check className="size-3.5 text-success" aria-hidden />
+            ) : (
+              <X className="size-3.5" aria-hidden />
+            )}
+            <span className="sr-only">{tool.openSource ? labels.yes : labels.no}</span>
             {labels.openSource}
           </span>
           <span className="inline-flex items-center gap-1">
-            {tool.worksInIndia ? <Check className="size-3.5 text-success" /> : <X className="size-3.5" />}
+            {tool.worksInIndia ? (
+              <Check className="size-3.5 text-success" aria-hidden />
+            ) : (
+              <X className="size-3.5" aria-hidden />
+            )}
+            <span className="sr-only">{tool.worksInIndia ? labels.yes : labels.no}</span>
             {labels.worksInIndia}
           </span>
         </div>

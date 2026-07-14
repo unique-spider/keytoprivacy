@@ -15,16 +15,16 @@
       "title": "Bootstrap test coverage (Vitest)",
       "status": "complete",
       "attempts": 1,
-      "commit": "pending",
+      "commit": "4e74579",
       "notes": "Added vitest + fake-indexeddb as devDependencies (node env, no browser needed). 32 tests across quiz-scoring, guides (incl. a rule-6 bilingual-parity regression guard), and storage (incl. a rule-7 clearQuiz-scope guard). All pass; tsc/eslint/build clean; confirmed test deps don't leak into .next/static."
     },
     {
       "id": "phase-3",
       "title": "Accessibility audit pass",
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Scope depends on audit findings."
+      "status": "complete",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Audit (general-purpose subagent, read-only) found 5 real issues, all fixed: (1) tool comparison table's Check/X icons had no text alternative for open-source/works-in-India columns — added aria-hidden on icons + sr-only Yes/No text, new bilingual 'yes'/'no' keys in toolsPage namespace; (2) comparison table missing scope=\"col\"/\"row\" and an accessible name — added scope attrs + sr-only <caption>; (3) mobile nav had no Escape-to-close or focus-return to trigger — added both; (4) same missing sr-only Yes/No on the tool-card summary icons; (5) search input had outline-none with no focus-visible replacement — added ring to match site convention. Also found and fixed a real bug this phase's own tsc run exposed: the stray untracked KeyToPrivacy/ duplicate (flagged after phase 1, left untouched) was being swept into `tsc --noEmit` via tsconfig's include glob and failing the build on its stale copy of tools/page.tsx — excluded it in tsconfig.json (non-destructive; the folder itself is still untouched, still awaiting user decision). tsc/eslint/build/vitest all clean; verified via prod build that sr-only EN \"Yes\"/\"No\" and TA \"ஆம்\"/\"இல்லை\" both render."
     },
     {
       "id": "phase-4",

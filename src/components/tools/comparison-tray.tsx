@@ -34,11 +34,14 @@ export function ComparisonTray({
     free: string;
     paid: string;
     freemium: string;
+    yes: string;
+    no: string;
   };
 }) {
   const { selected, clear, max } = useToolsComparison();
   const reduceMotion = useReducedMotion();
   const pricingLabel = { free: labels.free, paid: labels.paid, freemium: labels.freemium };
+  const tableCaption = labels.comparisonTitle.replace("{count}", String(selected.length));
 
   return (
     <>
@@ -73,11 +76,19 @@ export function ComparisonTray({
 
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[480px] border-collapse text-sm">
+                        <caption className="sr-only">{tableCaption}</caption>
                         <thead>
                           <tr>
-                            <th className="w-32 shrink-0 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground" />
+                            <th
+                              scope="col"
+                              className="w-32 shrink-0 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                            />
                             {selected.map((tool) => (
-                              <th key={tool.id} className="border-b border-border px-3 py-2 text-left align-top">
+                              <th
+                                key={tool.id}
+                                scope="col"
+                                className="border-b border-border px-3 py-2 text-left align-top"
+                              >
                                 <a
                                   href={tool.url}
                                   target="_blank"
@@ -92,7 +103,7 @@ export function ComparisonTray({
                         </thead>
                         <tbody>
                           <tr>
-                            <th className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <th scope="row" className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                               {labels.pricing}
                             </th>
                             {selected.map((tool) => (
@@ -102,35 +113,37 @@ export function ComparisonTray({
                             ))}
                           </tr>
                           <tr>
-                            <th className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <th scope="row" className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                               {labels.openSource}
                             </th>
                             {selected.map((tool) => (
                               <td key={tool.id} className="border-b border-border px-3 py-2">
                                 {tool.openSource ? (
-                                  <Check className="size-4 text-success" />
+                                  <Check className="size-4 text-success" aria-hidden />
                                 ) : (
-                                  <X className="size-4 text-muted-foreground" />
+                                  <X className="size-4 text-muted-foreground" aria-hidden />
                                 )}
+                                <span className="sr-only">{tool.openSource ? labels.yes : labels.no}</span>
                               </td>
                             ))}
                           </tr>
                           <tr>
-                            <th className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <th scope="row" className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                               {labels.worksInIndia}
                             </th>
                             {selected.map((tool) => (
                               <td key={tool.id} className="border-b border-border px-3 py-2">
                                 {tool.worksInIndia ? (
-                                  <Check className="size-4 text-success" />
+                                  <Check className="size-4 text-success" aria-hidden />
                                 ) : (
-                                  <X className="size-4 text-muted-foreground" />
+                                  <X className="size-4 text-muted-foreground" aria-hidden />
                                 )}
+                                <span className="sr-only">{tool.worksInIndia ? labels.yes : labels.no}</span>
                               </td>
                             ))}
                           </tr>
                           <tr>
-                            <th className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <th scope="row" className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                               {labels.difficulty}
                             </th>
                             {selected.map((tool) => (
@@ -140,7 +153,7 @@ export function ComparisonTray({
                             ))}
                           </tr>
                           <tr>
-                            <th className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <th scope="row" className="border-b border-border py-2 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                               {labels.platforms}
                             </th>
                             {selected.map((tool) => (
@@ -150,7 +163,7 @@ export function ComparisonTray({
                             ))}
                           </tr>
                           <tr>
-                            <th className="py-2 pr-3 text-left align-top text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            <th scope="row" className="py-2 pr-3 text-left align-top text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                               {labels.note}
                             </th>
                             {selected.map((tool) => (

@@ -46,6 +46,8 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
     comparisonDescription: t("comparisonDescription"),
     note: t("note"),
     pricing: t("pricing"),
+    yes: t("yes"),
+    no: t("no"),
   };
 
   return (

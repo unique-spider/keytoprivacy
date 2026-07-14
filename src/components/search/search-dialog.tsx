@@ -107,7 +107,7 @@ export function SearchDialog({
         <DialogHeader>
           <DialogTitle className="sr-only">{labels.search}</DialogTitle>
           <DialogDescription className="sr-only">{labels.hint}</DialogDescription>
-          <div className="flex items-center gap-2 rounded-lg border border-input px-3">
+          <div className="flex items-center gap-2 rounded-lg border border-input px-3 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
             <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
             <input
               autoFocus
