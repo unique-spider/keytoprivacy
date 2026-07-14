@@ -82,7 +82,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
             const entries = getToolsByCategory(category);
             if (entries.length === 0) return null;
             return (
-              <section key={category}>
+              <section key={category} id={category} className="scroll-mt-24">
                 <h2 className="text-xl font-bold tracking-tight text-foreground">
                   {TOOL_CATEGORY_LABELS[category][locale as Locale]}
                 </h2>

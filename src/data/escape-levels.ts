@@ -1,3 +1,5 @@
+import type { ToolCategory } from "./tools";
+
 export type Localized = { en: string; ta: string };
 
 export type ChecklistTask = {
@@ -16,6 +18,7 @@ export type EscapeLevel = {
   checklist: ChecklistTask[];
   honesty: { en: string[]; ta: string[] };
   guideSlugs: string[];
+  toolCategories: ToolCategory[];
 };
 
 export const escapeLevels: EscapeLevel[] = [
@@ -62,6 +65,7 @@ export const escapeLevels: EscapeLevel[] = [
       "password-manager-2fa-30-minutes",
       "app-permissions-audit-android",
     ],
+    toolCategories: ["browser", "search", "password-manager", "2fa"],
   },
   {
     id: "level-2",
@@ -103,6 +107,7 @@ export const escapeLevels: EscapeLevel[] = [
       "gmail-to-proton-aliases",
       "signal-for-sensitive-chats-whatsapp-reality",
     ],
+    toolCategories: ["email", "messaging", "photos", "cloud"],
   },
   {
     id: "level-3",
@@ -141,6 +146,7 @@ export const escapeLevels: EscapeLevel[] = [
       ],
     },
     guideSlugs: [],
+    toolCategories: ["vpn", "phone-os"],
   },
   {
     id: "level-4",
@@ -178,6 +184,7 @@ export const escapeLevels: EscapeLevel[] = [
       ],
     },
     guideSlugs: [],
+    toolCategories: [],
   },
 ];
 

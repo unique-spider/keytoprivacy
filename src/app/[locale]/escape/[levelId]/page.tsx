@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/layout/section";
 import { Checklist } from "@/components/escape/checklist";
 import { escapeLevels, getEscapeLevel, getEscapeLevelByNumber } from "@/data/escape-levels";
+import { TOOL_CATEGORY_LABELS } from "@/data/tools";
 import { getGuide } from "@/lib/guides";
 import { ACCENT_CLASSES } from "@/lib/accent";
 import type { Locale } from "@/i18n/routing";
@@ -88,6 +89,24 @@ export default async function EscapeLevelPage({
                     {locale === "ta" ? `நிலை ${guide.frontmatter.level}` : `Level ${guide.frontmatter.level}`}
                   </Badge>
                   <p className="font-medium text-foreground">{guide.frontmatter.title}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {level.toolCategories.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold text-foreground">{t("toolsTitle")}</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {level.toolCategories.map((category) => (
+              <li key={category}>
+                <Link
+                  href={`/tools#${category}`}
+                  className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                >
+                  {TOOL_CATEGORY_LABELS[category][locale as Locale]}
                 </Link>
               </li>
             ))}

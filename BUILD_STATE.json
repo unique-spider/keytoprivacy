@@ -23,16 +23,16 @@
       "title": "Accessibility audit pass",
       "status": "complete",
       "attempts": 1,
-      "commit": "pending",
+      "commit": "093b9eb",
       "notes": "Audit (general-purpose subagent, read-only) found 5 real issues, all fixed: (1) tool comparison table's Check/X icons had no text alternative for open-source/works-in-India columns — added aria-hidden on icons + sr-only Yes/No text, new bilingual 'yes'/'no' keys in toolsPage namespace; (2) comparison table missing scope=\"col\"/\"row\" and an accessible name — added scope attrs + sr-only <caption>; (3) mobile nav had no Escape-to-close or focus-return to trigger — added both; (4) same missing sr-only Yes/No on the tool-card summary icons; (5) search input had outline-none with no focus-visible replacement — added ring to match site convention. Also found and fixed a real bug this phase's own tsc run exposed: the stray untracked KeyToPrivacy/ duplicate (flagged after phase 1, left untouched) was being swept into `tsc --noEmit` via tsconfig's include glob and failing the build on its stale copy of tools/page.tsx — excluded it in tsconfig.json (non-destructive; the folder itself is still untouched, still awaiting user decision). tsc/eslint/build/vitest all clean; verified via prod build that sr-only EN \"Yes\"/\"No\" and TA \"ஆம்\"/\"இல்லை\" both render."
     },
     {
       "id": "phase-4",
       "title": "Cross-link Escape Levels, Guides, and Tools",
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Contextual links between the three content systems."
+      "status": "complete",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Scope adjusted after inspection: Escape Level <-> Guides linking already existed (level.guideSlugs). The real gap was Tools, which nothing linked to. Added level.toolCategories: ToolCategory[] (only where a checklist task genuinely maps to a real tool category -- level-4 stays empty on purpose, it's conceptual, not tool-driven), a 'Tools that help' section on each level page linking to /tools#category, and id={category}+scroll-mt-24 anchors on /tools so the deep links land correctly under the sticky header without making /tools dynamic. Added escape-levels.test.ts: a data-integrity regression guard asserting every guideSlugs/toolCategories reference points at something real, since a typo in a plain string wouldn't be caught by TypeScript. New bilingual escapePage.toolsTitle key. tsc/eslint/build/vitest (40 tests) all clean; verified live in both locales that /en/tools#vpn and /ta/tools#phone-os anchors resolve and level-4 correctly renders no Tools section."
     }
   ],
   "known_issues": [
