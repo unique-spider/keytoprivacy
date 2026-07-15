@@ -72,10 +72,22 @@
     "trustCta": "Read our privacy policy"
   },
   "escapeLevels": {
-    "level1": { "name": "Stop the bleeding", "short": "Browser, search, permissions, 2FA + password manager" },
-    "level2": { "name": "Take your data back", "short": "Email, messaging, photos, cloud drive" },
-    "level3": { "name": "Disappear from tracking", "short": "VPN, de-Googled Android, data broker opt-outs" },
-    "level4": { "name": "True anonymity", "short": "Tor, compartmentalization — most people don't need this" }
+    "level1": {
+      "name": "Stop the bleeding",
+      "short": "Browser, search, permissions, 2FA + password manager"
+    },
+    "level2": {
+      "name": "Take your data back",
+      "short": "Email, messaging, photos, cloud drive"
+    },
+    "level3": {
+      "name": "Disappear from tracking",
+      "short": "VPN, de-Googled Android, data broker opt-outs"
+    },
+    "level4": {
+      "name": "True anonymity",
+      "short": "Tor, compartmentalization — most people don't need this"
+    }
   },
   "quiz": {
     "eyebrow": "2-minute privacy quiz",
@@ -214,7 +226,11 @@
     "guideReadBadge": "Opened",
     "startHereTitle": "Nothing tracked yet?",
     "startHereBody": "That's fine — this page has nothing to show until you actually use the site. Start with the quiz; it takes about two minutes and points you at exactly which Escape Level to open first.",
-    "startHereCta": "Take the 2-minute quiz"
+    "startHereCta": "Take the 2-minute quiz",
+    "overallTitle": "Overall completion",
+    "tasksDoneLabel": "{done} of {total} tasks done",
+    "nextUpLabel": "Next up",
+    "allDoneLabel": "All levels complete. Genuinely impressive."
   },
   "mySetupPage": {
     "title": "My actual setup",
