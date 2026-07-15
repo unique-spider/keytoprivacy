@@ -88,7 +88,10 @@ export default async function GuidesIndexPage({
             <li key={guide.slug}>
               <Reveal delayMs={(i % 6) * 60}>
                 <TiltCard className="h-full">
-                  <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col gap-2 p-5">
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="flex h-full flex-col gap-2 rounded-xl p-5 outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50"
+                  >
                     <div className="flex items-center gap-2">
                       <Badge variant="secondary">{t("level", { level: guide.frontmatter.level })}</Badge>
                       <span className="text-xs text-muted-foreground">{t("readingTime", { minutes: guide.readingMinutes })}</span>

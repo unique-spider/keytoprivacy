@@ -139,7 +139,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {latestGuides.map((guide, i) => (
               <Reveal key={guide.slug} delayMs={i * 90}>
                 <TiltCard className="h-full">
-                  <Link href={`/guides/${guide.slug}`} className="flex h-full flex-col gap-2 p-5">
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="flex h-full flex-col gap-2 rounded-xl p-5 outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50"
+                  >
                     <div className="flex items-center gap-2">
                       <Badge variant="secondary" className="w-fit">
                         {guidesT("level", { level: guide.frontmatter.level })}
@@ -160,7 +163,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Section className="py-14 sm:py-16">
         <Reveal>
           <TiltCard strength={4} className="border-success/30 bg-success/5">
-            <Link href="/privacy" className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12">
+            <Link
+              href="/privacy"
+              className="flex flex-col items-center gap-4 rounded-xl px-6 py-12 text-center outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 sm:px-12"
+            >
               <ShieldCheck className="size-10 text-success" aria-hidden />
               <h2 className="text-2xl font-bold tracking-tight text-foreground">{t("trustTitle")}</h2>
               <p className="max-w-xl text-muted-foreground">{t("trustBody")}</p>

@@ -19,7 +19,10 @@ export function EscapeLadder({ locale, compact = false }: { locale: Locale; comp
           <li key={level.id}>
             <Reveal delayMs={i * 70}>
               <TiltCard strength={7} className={cn("h-full", accent.border)}>
-                <Link href={`/escape/${level.id}`} className="flex h-full flex-col gap-3 p-5">
+                <Link
+                  href={`/escape/${level.id}`}
+                  className="flex h-full flex-col gap-3 rounded-xl p-5 outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50"
+                >
                   <div className={cn("inline-flex size-10 items-center justify-center rounded-lg", accent.bg)}>
                     <Icon className={cn("size-5", accent.text)} aria-hidden />
                   </div>
