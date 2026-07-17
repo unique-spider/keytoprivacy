@@ -37,6 +37,13 @@ function setDark(next: boolean) {
   listeners.forEach((onChange) => onChange());
 }
 
+/** Exported so other UI (e.g. the command palette) can toggle theme through
+ * the same module-owned listener set, keeping every ThemeToggle instance in
+ * sync instead of mutating the DOM class directly and drifting out of sync. */
+export function toggleTheme() {
+  setDark(!document.documentElement.classList.contains("dark"));
+}
+
 export function ThemeToggle({ label }: { label: string }) {
   const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const reduceMotion = useReducedMotion();

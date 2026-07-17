@@ -50,6 +50,22 @@ export async function Header({ locale }: { locale: Locale }) {
               typeTool: searchT("typeTool"),
               typePolicy: searchT("typePolicy"),
               typeEscape: searchT("typeEscape"),
+              closeHint: searchT("closeHint"),
+              groupGuides: searchT("groupGuides"),
+              groupTools: searchT("groupTools"),
+              groupPolicies: searchT("groupPolicies"),
+              groupPages: searchT("groupPages"),
+              groupActions: searchT("groupActions"),
+              actionToggleTheme: searchT("actionToggleTheme"),
+              actionSwitchToTamil: searchT("actionSwitchToTamil"),
+              actionSwitchToEnglish: searchT("actionSwitchToEnglish"),
+              actionTakeQuiz: searchT("actionTakeQuiz"),
+              actionMyProgress: searchT("actionMyProgress"),
+              actionEscapeLevels: searchT("actionEscapeLevels"),
+              kbdNavigate: searchT("kbdNavigate"),
+              kbdOpen: searchT("kbdOpen"),
+              kbdClose: searchT("kbdClose"),
+              resultsCount: searchT("resultsCount"),
             }}
           />
           <div className="hidden sm:block">

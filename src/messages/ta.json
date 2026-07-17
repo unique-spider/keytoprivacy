@@ -207,7 +207,22 @@
     "typeTool": "கருவி",
     "typePolicy": "கொள்கை மதிப்பாய்வு",
     "typeEscape": "விடுதலை நிலை",
-    "closeHint": "மூட Esc அழுத்தவும்"
+    "closeHint": "மூட Esc அழுத்தவும்",
+    "groupGuides": "வழிகாட்டிகள்",
+    "groupTools": "கருவிகள்",
+    "groupPolicies": "கொள்கைகள்",
+    "groupPages": "விடுதலை நிலைகள்",
+    "groupActions": "விரைவு செயல்கள்",
+    "actionToggleTheme": "தோற்றத்தை மாற்று",
+    "actionSwitchToTamil": "தமிழுக்கு மாற்று",
+    "actionSwitchToEnglish": "ஆங்கிலத்திற்கு மாற்று",
+    "actionTakeQuiz": "வினாடி வினா எடுங்கள்",
+    "actionMyProgress": "என் முன்னேற்றம்",
+    "actionEscapeLevels": "விடுதலை நிலைகள்",
+    "kbdNavigate": "நகர்த்த",
+    "kbdOpen": "திற",
+    "kbdClose": "மூடு",
+    "resultsCount": "{count} முடிவுகள் கிடைத்தன"
   },
   "progressPage": {
     "title": "என் முன்னேற்றம்",

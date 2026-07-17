@@ -207,7 +207,22 @@
     "typeTool": "Tool",
     "typePolicy": "Policy review",
     "typeEscape": "Escape level",
-    "closeHint": "Press Esc to close"
+    "closeHint": "Press Esc to close",
+    "groupGuides": "Guides",
+    "groupTools": "Tools",
+    "groupPolicies": "Policies",
+    "groupPages": "Escape levels",
+    "groupActions": "Quick actions",
+    "actionToggleTheme": "Toggle theme",
+    "actionSwitchToTamil": "Switch to Tamil",
+    "actionSwitchToEnglish": "Switch to English",
+    "actionTakeQuiz": "Take the quiz",
+    "actionMyProgress": "My Progress",
+    "actionEscapeLevels": "Escape Levels",
+    "kbdNavigate": "navigate",
+    "kbdOpen": "open",
+    "kbdClose": "close",
+    "resultsCount": "{count} {count, plural, one {result} other {results}} found"
   },
   "progressPage": {
     "title": "My Progress",
