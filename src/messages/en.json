@@ -282,6 +282,16 @@
     "repoBody": "\"Trust us\" isn't proof. The entire codebase — including this privacy page — is public. Open the network tab in your browser's dev tools on any page of this site; every request should resolve to this site's own origin.",
     "repoCta": "View the source on GitHub"
   },
+  "notFoundPage": {
+    "eyebrow": "404",
+    "title": "This page went dark.",
+    "subtitle": "The one page even we can't track down — because we never kept logs of where anyone goes, including you, just now.",
+    "homeCta": "Back home",
+    "escapeCta": "Escape Levels",
+    "guidesCta": "Guides",
+    "toolsCta": "Tools",
+    "searchHint": "Press ⌘K (or Ctrl+K) to search instead."
+  },
   "newsletterPage": {
     "title": "Get updates — no inbox required",
     "subtitle": "We don't run an email newsletter. Here's what we do instead, and why.",
