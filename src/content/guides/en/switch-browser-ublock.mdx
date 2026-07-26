@@ -1,0 +1,78 @@
+---
+title: "Switch your browser, and add uBlock Origin"
+description: "The single highest-leverage change you can make today — a private browser plus one extension that blocks trackers before they load."
+level: 1
+topics: ["browser", "ad-blocking"]
+updated: "2026-07-06"
+changelog:
+  - date: "2026-07-06"
+    note: "Initial publish."
+---
+
+If you only do one thing from this entire site, do this one. It takes about
+ten minutes and it's the closest thing to a free lunch in privacy: nothing
+you already do stops working, and a huge amount of passive tracking just...
+stops.
+
+## Why your browser matters more than any setting inside it
+
+Chrome is made by the company whose core business is knowing what you look
+at. That's not an insult, it's the business model — Chrome's job is to work
+well *and* to feed data back to Google. Samsung Internet and most
+carrier-preloaded browsers on Android are no better; several ship extra
+tracking of their own on top.
+
+Switching browsers doesn't require switching anything else. Your bookmarks,
+saved passwords, and habits move with you.
+
+## Step 1 — Pick a browser
+
+Two solid choices, pick based on how you want ad-blocking to work:
+
+- **Brave** — blocks most trackers and ads by default, no extra setup
+  needed. Good if you want privacy without touching a single setting.
+- **Firefox** — strong privacy defaults (Enhanced Tracking Protection) and
+  the most flexible extension ecosystem. Good if you want to add exactly
+  the extensions below.
+
+Install whichever one from your phone's app store or from
+`brave.com` / `firefox.com` on desktop, sign in to sync bookmarks if you
+want, and set it as your **default browser** in your phone's settings —
+this is the step people skip, and it's the one that actually matters,
+since it's what opens links from WhatsApp, email, and every other app.
+
+## Step 2 — Add uBlock Origin (Firefox and desktop Brave/Chrome)
+
+uBlock Origin blocks ad and tracker requests before they ever load — the
+page doesn't get slower, it gets faster, because it's not loading the junk.
+
+1. Go to your browser's extension store (`addons.mozilla.org` for Firefox).
+2. Search **uBlock Origin** — by developer *Raymond Hill (gorhill)*. There
+   are copycat extensions with similar names; confirm the developer name.
+3. Install, pin it to the toolbar, done. Default settings are good enough
+   for almost everyone.
+
+Brave has an equivalent blocker built in (Brave Shields) — you don't need
+uBlock Origin on Brave, just leave Shields on (it is, by default).
+
+<IndiaNote>
+Some Indian news and streaming sites use aggressive anti-adblock popups.
+If a specific site breaks, click the extension icon and disable it for
+that one site only — you don't need to turn off protection everywhere to
+fix one page.
+</IndiaNote>
+
+## Step 3 — Import what you had
+
+Both Brave and Firefox offer a one-click "import bookmarks and passwords
+from Chrome" option during first setup. Use it — there's no reason to
+start from zero.
+
+## What this does and doesn't do
+
+It blocks tracking scripts, ad networks, and most fingerprinting attempts
+on the pages you visit. It does **not** stop the sites you deliberately log
+into (your bank, your email) from knowing you're you — that's not tracking,
+that's just being logged in. It also doesn't touch anything outside the
+browser — your phone's other apps still do whatever they do, which is
+what the rest of [Level 1](/escape/level-1) is for.

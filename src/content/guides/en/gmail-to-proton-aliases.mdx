@@ -1,0 +1,74 @@
+---
+title: "Gmail → Proton, with aliases"
+description: "You don't have to delete your Gmail today. Here's how to move your primary inbox without losing access to anything, plus a habit that pays off for years."
+level: 2
+topics: ["email"]
+updated: "2026-07-06"
+changelog:
+  - date: "2026-07-06"
+    note: "Initial publish."
+---
+
+This is a Level 2 guide because it takes longer and touches more of your
+life than Level 1's changes. Budget a weekend, not thirty minutes — and
+know that you can do this gradually rather than all at once.
+
+## Step 1 — Set up Proton Mail
+
+Proton Mail is end-to-end encrypted, based in Switzerland (outside both
+Indian and US data-request jurisdictions by default, for whatever that's
+worth to your threat model), and its free tier is genuinely usable, not a
+crippled trial. Sign up at `proton.me`, on web or the mobile app.
+
+## Step 2 — Don't delete Gmail yet. Forward it instead.
+
+The single biggest mistake people make is switching cold. Instead:
+
+1. In Gmail settings → **Forwarding and POP/IMAP**, set up forwarding to
+   your new Proton address.
+2. Keep Gmail open for a few weeks as a safety net while you update
+   accounts one by one (Step 3).
+3. Only once nothing important is landing in Gmail anymore, stop
+   forwarding — you can keep the Gmail account dormant as an archive, or
+   delete it later, on your own timeline.
+
+## Step 3 — Update your "keystone" accounts first
+
+Your email address is the recovery method for almost every other account
+you have — which makes it the highest-value target, and also the most
+tedious to migrate. Prioritize:
+
+1. Banking and UPI apps
+2. Government portals (Aadhaar-linked services, income tax e-filing, etc.)
+3. Your phone's account recovery email
+4. Then everything else, as you naturally encounter it
+
+You don't need a spreadsheet of every account you've ever made. Update the
+ones that matter when you touch them; let the rest lapse naturally.
+
+## Step 4 — Start using aliases for everything new
+
+This is the habit that compounds. Proton lets you generate aliases (e.g.
+`yourname.shopping@proton.me`) for free, tied to your real inbox but
+distinct per signup. From today onward:
+
+- Use a fresh alias for every new app/newsletter/e-commerce signup.
+- If an alias starts getting spam or shows up in a breach, you know
+  exactly which company leaked it, and you can kill just that alias
+  without touching your main address.
+
+<IndiaNote>
+Several Indian e-commerce and UPI onboarding flows insist on a "real"
+looking email and reject obvious `+alias` tricks — Proton's aliases look
+like normal email addresses, not `you+tag@gmail.com`, so they pass these
+checks far more often.
+</IndiaNote>
+
+## What this does and doesn't do
+
+It stops Gmail from reading new mail to build an ad profile, and it means
+a future breach at any single company only ever exposes one disposable
+alias, not your real address. It does **not** delete mail Google has
+already scanned over the years, and it does not make email itself
+anonymous — Proton knows your account exists, even though it can't read
+encrypted mail contents between Proton users.

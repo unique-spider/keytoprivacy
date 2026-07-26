@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion, AnimatePresence } from "motion/react";
+import { CheckCircle2 } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Progress } from "@/components/ui/progress";
+import type { ChecklistTask } from "@/data/escape-levels";
+import type { Locale } from "@/i18n/routing";
+import { loadChecklist, saveChecklist } from "@/lib/storage";
+
+export function Checklist({
+  levelId,
+  tasks,
+  locale,
+  savedNote,
+  progressLabel,
+}: {
+  levelId: string;
+  tasks: ChecklistTask[];
+  locale: Locale;
+  savedNote: string;
+  progressLabel: string;
+}) {
+  const [state, setState] = useState<Record<string, boolean>>({});
+  const [hydrated, setHydrated] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    (async () => {
+      const saved = await loadChecklist(levelId);
+      if (saved) setState(saved);
+      setHydrated(true);
+    })();
+  }, [levelId]);
+
+  async function toggle(taskId: string) {
+    const next = { ...state, [taskId]: !state[taskId] };
+    setState(next);
+    await saveChecklist(levelId, next);
+  }
+
+  const doneCount = tasks.filter((t) => state[t.id]).length;
+  const pct = tasks.length ? (doneCount / tasks.length) * 100 : 0;
+  const allDone = hydrated && tasks.length > 0 && doneCount === tasks.length;
+
+  return (
+    <div>
+      <div className="mb-4 flex items-center gap-3">
+        <Progress value={hydrated ? pct : 0} aria-label={progressLabel} className="flex-1" />
+        <span className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
+          <AnimatePresence initial={false}>
+            {allDone ? (
+              <motion.span
+                key="done"
+                initial={reduceMotion ? undefined : { scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 20 }}
+              >
+                <CheckCircle2 className="size-4 text-success" />
+              </motion.span>
+            ) : null}
+          </AnimatePresence>
+          {doneCount}/{tasks.length}
+        </span>
+      </div>
+      <ul className="flex flex-col gap-2.5">
+        {tasks.map((task) => {
+          const checked = Boolean(state[task.id]);
+          return (
+            <li key={task.id}>
+              <label
+                // Plain <label>, not motion.label with whileTap: Framer
+                // Motion's press gesture unconditionally makes any element
+                // carrying whileTap/whileHover keyboard-focusable, even
+                // overriding an explicit tabIndex={-1} prop on re-render
+                // (verified via a real hydration mismatch this caused) — the
+                // Checkbox one level down already has its own, properly
+                // focus-visible tab stop. The active: CSS class below gives
+                // the same tap feedback without fighting the gesture library.
+                className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition hover:bg-secondary/40 active:scale-[0.985]"
+              >
+                <motion.span
+                  animate={reduceMotion ? undefined : { scale: checked ? [1, 1.25, 1] : 1 }}
+                  transition={reduceMotion ? undefined : { duration: 0.35, ease: "easeOut" }}
+                  className="mt-0.5"
+                >
+                  <Checkbox checked={checked} onCheckedChange={() => toggle(task.id)} />
+                </motion.span>
+                <span
+                  className={
+                    checked
+                      ? "text-sm text-muted-foreground line-through decoration-2"
+                      : "text-sm text-foreground"
+                  }
+                >
+                  {task.text[locale]}
+                </span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-xs text-muted-foreground">{savedNote}</p>
+    </div>
+  );
+}
