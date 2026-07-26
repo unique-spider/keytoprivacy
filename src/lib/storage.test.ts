@@ -5,11 +5,13 @@ import {
   STORAGE_KEYS,
   clearQuiz,
   loadChecklist,
+  loadChecklistCheckedAt,
   loadGuidesRead,
   loadQuizAnswers,
   loadQuizResult,
   markGuideRead,
   saveChecklist,
+  saveChecklistCheckedAt,
   saveQuizAnswers,
   saveQuizResult,
 } from "./storage";
@@ -20,6 +22,7 @@ afterEach(async () => {
   await del(STORAGE_KEYS.quizAnswers);
   await del(STORAGE_KEYS.quizResult);
   await del(STORAGE_KEYS.checklist(TEST_LEVEL_ID));
+  await del(STORAGE_KEYS.checklistCheckedAt(TEST_LEVEL_ID));
   await del(STORAGE_KEYS.guidesRead);
 });
 
@@ -60,6 +63,26 @@ describe("checklist", () => {
 
   it("is undefined for a level that was never touched", async () => {
     expect(await loadChecklist("level-4")).toBeUndefined();
+  });
+});
+
+describe("checklist checked-at (recurring tasks)", () => {
+  it("round-trips per-level, per-task timestamps", async () => {
+    const timestamp = "2026-07-14T00:00:00.000Z";
+    await saveChecklistCheckedAt(TEST_LEVEL_ID, { "broker-opt-out": timestamp });
+    expect(await loadChecklistCheckedAt(TEST_LEVEL_ID)).toEqual({ "broker-opt-out": timestamp });
+  });
+
+  it("is undefined for a level with no recurring task ever checked", async () => {
+    expect(await loadChecklistCheckedAt("level-4")).toBeUndefined();
+  });
+
+  /** Rule 7 again: clearing the quiz must not touch checklist-checked-at,
+   * same as the plain checklist state it sits alongside. */
+  it("clearQuiz does not touch checklist-checked-at", async () => {
+    await saveChecklistCheckedAt(TEST_LEVEL_ID, { "broker-opt-out": "2026-07-14T00:00:00.000Z" });
+    await clearQuiz();
+    expect(await loadChecklistCheckedAt(TEST_LEVEL_ID)).toEqual({ "broker-opt-out": "2026-07-14T00:00:00.000Z" });
   });
 });
 

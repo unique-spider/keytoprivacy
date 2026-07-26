@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   quizAnswers: "key-to-privacy:quiz-answers",
   quizResult: "key-to-privacy:quiz-result",
   checklist: (levelId: string) => `key-to-privacy:checklist:${levelId}`,
+  checklistCheckedAt: (levelId: string) => `key-to-privacy:checklist-checked-at:${levelId}`,
   guidesRead: "key-to-privacy:guides-read",
 } as const;
 
@@ -44,6 +45,18 @@ export async function loadChecklist(levelId: string): Promise<Record<string, boo
 
 export async function saveChecklist(levelId: string, state: Record<string, boolean>) {
   await set(STORAGE_KEYS.checklist(levelId), state);
+}
+
+/** taskId -> ISO timestamp of when a *recurring* task (see ChecklistTask)
+ * was last checked. Separate key from the checklist state itself so
+ * existing saved checklists aren't reshaped — only recurring tasks ever
+ * get an entry here. */
+export async function loadChecklistCheckedAt(levelId: string): Promise<Record<string, string> | undefined> {
+  return get(STORAGE_KEYS.checklistCheckedAt(levelId));
+}
+
+export async function saveChecklistCheckedAt(levelId: string, state: Record<string, string>) {
+  await set(STORAGE_KEYS.checklistCheckedAt(levelId), state);
 }
 
 /** slug -> ISO timestamp of first view. Marked passively when a guide page
