@@ -5,6 +5,11 @@ export type Localized = { en: string; ta: string };
 export type ChecklistTask = {
   id: string;
   text: Localized;
+  /** True only for tasks this site's own honesty copy explicitly frames as
+   * needing repeating (not a one-time fix) — drives the "worth rechecking"
+   * staleness badge on /escape/[levelId]. Don't set this from a hunch; the
+   * badge should never claim more recurrence than the content itself says. */
+  recurring?: boolean;
 };
 
 export type EscapeLevel = {
@@ -130,7 +135,7 @@ export const escapeLevels: EscapeLevel[] = [
       { id: "vpn", text: { en: "Choose one audited, no-logs VPN and use it on public and mobile networks", ta: "ஒரு ஆடிட் செய்யப்பட்ட, no-logs VPN-ஐத் தேர்ந்தெடுத்து, பொது மற்றும் மொபைல் நெட்வொர்க்குகளில் பயன்படுத்தவும்" } },
       { id: "vpn-limits", text: { en: "Read and actually understand what your VPN does not protect against before trusting it blindly", ta: "உங்கள் VPN எதை பாதுகாக்காது என்பதை கண்மூடித்தனமாக நம்புவதற்கு முன் படித்து புரிந்துகொள்ளவும்" } },
       { id: "grapheneos", text: { en: "Consider GrapheneOS on a supported Pixel if you're ready for a de-Googled phone", ta: "டி-கூகுளாக்கப்பட்ட மொபைலுக்குத் தயாராக இருந்தால், ஒரு ஆதரிக்கப்படும் Pixel-இல் GrapheneOS-ஐக் கருதிப்பாருங்கள்" } },
-      { id: "broker-opt-out", text: { en: "Run one data broker and Truecaller listing removal pass", ta: "ஒரு டேட்டா ப்ரோக்கர் மற்றும் Truecaller பட்டியல் அகற்றும் பாஸை இயக்கவும்" } },
+      { id: "broker-opt-out", text: { en: "Run one data broker and Truecaller listing removal pass", ta: "ஒரு டேட்டா ப்ரோக்கர் மற்றும் Truecaller பட்டியல் அகற்றும் பாஸை இயக்கவும்" }, recurring: true },
       { id: "ad-id", text: { en: "Turn off your phone's ad ID / personalized advertising at the OS level", ta: "உங்கள் மொபைலின் விளம்பர ஐடி / தனிப்பயனாக்கப்பட்ட விளம்பரத்தை OS மட்டத்தில் அணைக்கவும்" } },
     ],
     honesty: {

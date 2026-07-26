@@ -126,6 +126,8 @@
     "guidesTitle": "Guides for this level",
     "toolsTitle": "Tools that help",
     "checklistProgressLabel": "Checklist progress",
+    "recheckBadge": "Recheck due",
+    "recheckDetail": "{time} — some things don't stay fixed. Worth another pass.",
     "honestyTitle": "What this level does NOT protect you from",
     "nextLevel": "Next: Level {level}",
     "prevLevel": "Back to Level {level}",

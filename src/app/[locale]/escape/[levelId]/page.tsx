@@ -72,6 +72,8 @@ export default async function EscapeLevelPage({
             locale={locale as Locale}
             savedNote={t("checklistNote")}
             progressLabel={t("checklistProgressLabel")}
+            recheckBadge={t("recheckBadge")}
+            recheckDetail={t.raw("recheckDetail")}
           />
         </div>
       </section>
