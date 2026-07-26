@@ -13,7 +13,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
   if (!routing.locales.includes(locale as Locale)) {
     return NextResponse.json({ error: "unknown locale" }, { status: 404 });
   }
-  const index = buildSearchIndex(locale as Locale);
+  const index = await buildSearchIndex(locale as Locale);
   return NextResponse.json(index, {
     headers: { "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" },
   });

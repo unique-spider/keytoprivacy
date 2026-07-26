@@ -48,7 +48,9 @@ export function MobileNav({
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <AnimatePresence mode="wait" initial={false}>
+        {/* mode="popLayout": see theme-toggle.tsx for why "wait" can leave
+            this icon stuck on the pre-click glyph indefinitely. */}
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={open ? "x" : "menu"}
             initial={reduceMotion ? undefined : { rotate: -45, opacity: 0 }}
@@ -80,8 +82,9 @@ export function MobileNav({
                   transition={reduceMotion ? undefined : { delay: i * 0.03, duration: 0.2 }}
                 >
                   <Button
+                    size="lg"
                     variant="ghost"
-                    className="w-full justify-start"
+                    className="h-11 w-full justify-start"
                     onClick={close}
                     render={<Link href={link.href} />}
                   >
@@ -89,7 +92,7 @@ export function MobileNav({
                   </Button>
                 </motion.div>
               ))}
-              <Button className="mt-2 justify-start" onClick={close} render={<Link href="/quiz" />}>
+              <Button size="lg" className="mt-2 h-11 justify-start" onClick={close} render={<Link href="/quiz" />}>
                 {quizLabel}
               </Button>
             </nav>

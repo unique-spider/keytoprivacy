@@ -14,6 +14,15 @@ import { AnimatedLogo } from "@/components/brand/animated-logo";
  * Renders inside the locale layout, so header/footer/theme are already in
  * place — this only owns the body content.
  */
+export async function generateMetadata() {
+  // Locale layout has already called setRequestLocale before this can
+  // render, and getTranslations reads that request-scoped locale. Without
+  // this, the tab/history title falls back to the root layout's default
+  // (the homepage's title), indistinguishable from a real page.
+  const t = await getTranslations("notFoundPage");
+  return { title: t("title"), robots: { index: false } };
+}
+
 export default async function NotFound() {
   // Locale layout has already called setRequestLocale before this can
   // render, and getTranslations reads that request-scoped locale.

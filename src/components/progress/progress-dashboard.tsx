@@ -89,7 +89,7 @@ export function ProgressDashboard({ guides }: { guides: ProgressGuide[] }) {
         {/* Quiz cell */}
         <Reveal>
           <TiltCard strength={6} className="h-full">
-            <section className="flex h-full flex-col p-6">
+            <section className="flex h-full flex-col p-5">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                 {t("quizTitle")}
               </h2>
@@ -98,7 +98,7 @@ export function ProgressDashboard({ guides }: { guides: ProgressGuide[] }) {
                   <ScoreDial
                     score={quizResult.score}
                     accent={BAND_ACCENT[scoreToBand(quizResult.score)]}
-                    label={t("quizScoreLabel")}
+                    label={`${t("quizScoreLabel")}: ${quizResult.score} / 100`}
                   />
                   <p className="text-sm text-muted-foreground">{t("quizScoreLabel")}</p>
                   <Magnetic>
@@ -122,7 +122,7 @@ export function ProgressDashboard({ guides }: { guides: ProgressGuide[] }) {
         {/* Overall completion cell */}
         <Reveal delayMs={80}>
           <TiltCard strength={6} className="h-full border-transparent bg-foreground text-background">
-            <section className="flex h-full flex-col justify-between gap-6 p-6">
+            <section className="flex h-full flex-col justify-between gap-6 p-5">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-background/70">
                 {t("overallTitle")}
               </h2>
@@ -201,7 +201,7 @@ export function ProgressDashboard({ guides }: { guides: ProgressGuide[] }) {
       {/* Guides cell */}
       <Reveal delayMs={160}>
         <TiltCard strength={4}>
-          <section className="p-6">
+          <section className="p-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                 <BookOpen className="size-4" aria-hidden />

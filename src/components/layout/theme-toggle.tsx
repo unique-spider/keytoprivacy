@@ -62,7 +62,13 @@ export function ThemeToggle({ label }: { label: string }) {
 
   return (
     <Button variant="ghost" size="icon" aria-label={label} onClick={toggle} className="overflow-hidden">
-      <AnimatePresence mode="wait" initial={false}>
+      {/* mode="popLayout", not "wait": "wait" defers mounting the incoming
+          icon until the outgoing one's exit animation reports complete via
+          a requestAnimationFrame callback, which can simply never fire on a
+          throttled/backgrounded tab — that left the icon stuck showing the
+          pre-toggle glyph indefinitely even though the theme itself (and
+          aria state) had already flipped correctly. */}
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={isDark ? "sun" : "moon"}
           initial={{ rotate: -90, opacity: 0, scale: 0.5 }}

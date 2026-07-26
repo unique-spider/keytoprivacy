@@ -23,22 +23,33 @@ export default function RootNotFound() {
           justifyContent: "center",
           gap: "1rem",
           fontFamily: "system-ui, sans-serif",
-          background: "#0b1220",
-          color: "#f8fafc",
+          background: "#ffffff",
+          color: "#0a0a0a",
           textAlign: "center",
           padding: "1.5rem",
         }}
       >
-        <p style={{ fontSize: "4rem", fontWeight: 700, margin: 0, color: "#60a5fa" }}>404</p>
+        {/* Plain CSS, not a script: this boundary has no next-intl/theme-init
+            script of its own (see the file comment above), but a media query
+            is enough to at least track the system's light/dark preference
+            using the same neutral grays as globals.css's real tokens. */}
+        <style>{`
+          @media (prefers-color-scheme: dark) {
+            body { background: #0a0a0a !important; color: #fafafa !important; }
+            .root-404-back { border-color: #262626 !important; color: #fafafa !important; }
+          }
+        `}</style>
+        <p style={{ fontSize: "4rem", fontWeight: 700, margin: 0 }}>404</p>
         <p style={{ margin: 0, fontSize: "1.125rem" }}>This page went dark.</p>
         <Link
           href="/en"
+          className="root-404-back"
           style={{
             marginTop: "0.5rem",
             padding: "0.5rem 1rem",
             borderRadius: "0.5rem",
-            border: "1px solid #334155",
-            color: "#f8fafc",
+            border: "1px solid #e5e5e5",
+            color: "#0a0a0a",
             textDecoration: "none",
           }}
         >

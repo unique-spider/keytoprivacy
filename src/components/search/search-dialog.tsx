@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, BookOpen, Wrench, ScrollText, Lock, SunMoon, Languages, GraduationCap, BarChart3 } from "lucide-react";
+import { Search, BookOpen, Wrench, ScrollText, Lock, SunMoon, Languages, GraduationCap, BarChart3, FileText } from "lucide-react";
 import {
   Dialog,
   DialogTrigger,
@@ -21,9 +21,10 @@ const TYPE_ICON: Record<SearchEntryType, typeof BookOpen> = {
   tool: Wrench,
   policy: ScrollText,
   escape: Lock,
+  page: FileText,
 };
 
-const TYPE_GROUP_ORDER: SearchEntryType[] = ["guide", "tool", "policy", "escape"];
+const TYPE_GROUP_ORDER: SearchEntryType[] = ["guide", "tool", "policy", "escape", "page"];
 
 function score(entry: SearchEntry, query: string): number {
   const q = query.trim().toLowerCase();
@@ -75,11 +76,14 @@ export function SearchDialog({
     typeTool: string;
     typePolicy: string;
     typeEscape: string;
+    typePage: string;
     closeHint: string;
+    close: string;
     groupGuides: string;
     groupTools: string;
     groupPolicies: string;
     groupPages: string;
+    groupStaticPages: string;
     groupActions: string;
     actionToggleTheme: string;
     actionSwitchToTamil: string;
@@ -127,6 +131,7 @@ export function SearchDialog({
     tool: labels.typeTool,
     policy: labels.typePolicy,
     escape: labels.typeEscape,
+    page: labels.typePage,
   };
 
   const otherLocale = routing.locales.find((l) => l !== locale) ?? locale;
@@ -210,6 +215,7 @@ export function SearchDialog({
         tool: labels.groupTools,
         policy: labels.groupPolicies,
         escape: labels.groupPages,
+        page: labels.groupStaticPages,
       };
       for (const type of TYPE_GROUP_ORDER) {
         const entries = results.filter((r) => r.type === type);
@@ -306,7 +312,10 @@ export function SearchDialog({
       <DialogTrigger render={<Button variant="ghost" size="icon" aria-label={labels.search} />}>
         <Search className="size-4" />
       </DialogTrigger>
-      <DialogContent className="top-24 max-h-[70vh] max-w-[calc(100%-2rem)] translate-y-0 overflow-hidden sm:max-w-lg">
+      <DialogContent
+        closeLabel={labels.close}
+        className="top-24 max-h-[70vh] max-w-[calc(100%-2rem)] translate-y-0 overflow-hidden sm:max-w-lg"
+      >
         <DialogHeader>
           <DialogTitle className="sr-only">{labels.search}</DialogTitle>
           <DialogDescription className="sr-only">{labels.hint}</DialogDescription>

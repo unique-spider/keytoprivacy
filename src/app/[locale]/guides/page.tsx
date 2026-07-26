@@ -81,7 +81,12 @@ export default async function GuidesIndexPage({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-12 text-muted-foreground">{t("noResults")}</p>
+        <div className="mt-12 rounded-xl border border-border bg-secondary/30 p-6 text-center">
+          <p className="text-muted-foreground">{t("noResults")}</p>
+          <Link href="/guides" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">
+            {t("clearFilters")}
+          </Link>
+        </div>
       ) : (
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((guide, i) => (

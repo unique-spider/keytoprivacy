@@ -66,9 +66,22 @@ export function PersonalizedHero({
         checklistByLevel[l.id] = checklists[i] ?? {};
       });
 
+      // Prefer the last level with any progress that isn't fully finished
+      // yet (mirroring ProgressDashboard's `nextLevel` logic) over "first
+      // level in array order with any checked item" — otherwise a visitor
+      // who finishes Level 1 and moves on to Level 2 keeps seeing "you
+      // finished Level 1" here forever, since Level 1 is scanned first and
+      // still has checked items.
+      const levelWithProgress = (l: (typeof escapeLevels)[number]) =>
+        Object.values(checklistByLevel[l.id]).some(Boolean);
       const levelId =
         result?.levelId ??
-        escapeLevels.find((l) => Object.values(checklistByLevel[l.id]).some(Boolean))?.id;
+        escapeLevels.findLast((l) => {
+          if (!levelWithProgress(l)) return false;
+          const done = l.checklist.filter((task) => checklistByLevel[l.id][task.id]).length;
+          return done < l.checklist.length;
+        })?.id ??
+        escapeLevels.findLast(levelWithProgress)?.id;
       const level = escapeLevels.find((l) => l.id === levelId);
       if (!level) return;
 

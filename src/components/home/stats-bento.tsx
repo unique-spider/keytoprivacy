@@ -68,7 +68,7 @@ export function StatsBento({
               strength={stat.hero ? 6 : 10}
               className={stat.hero ? "h-full border-transparent bg-foreground text-background" : "h-full"}
             >
-              <div className="flex h-full flex-col justify-between gap-4 p-6">
+              <div className="flex h-full flex-col justify-between gap-4 p-5">
                 <stat.icon
                   className={stat.hero ? "size-5 text-background/70" : "size-5 text-muted-foreground"}
                   aria-hidden

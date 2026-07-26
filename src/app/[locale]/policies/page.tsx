@@ -63,7 +63,7 @@ export default async function PoliciesPage({ params }: { params: Promise<{ local
           if (entries.length === 0) return null;
           return (
             <section key={category}>
-              <h2 className="text-xl font-bold tracking-tight text-foreground">
+              <h2 className="text-xl font-semibold text-foreground">
                 {POLICY_CATEGORY_LABELS[category][locale as Locale]}
               </h2>
               {category === "ai-assistants" && (

@@ -14,11 +14,13 @@ export function Checklist({
   tasks,
   locale,
   savedNote,
+  progressLabel,
 }: {
   levelId: string;
   tasks: ChecklistTask[];
   locale: Locale;
   savedNote: string;
+  progressLabel: string;
 }) {
   const [state, setState] = useState<Record<string, boolean>>({});
   const [hydrated, setHydrated] = useState(false);
@@ -45,9 +47,9 @@ export function Checklist({
   return (
     <div>
       <div className="mb-4 flex items-center gap-3">
-        <Progress value={hydrated ? pct : 0} className="flex-1" />
+        <Progress value={hydrated ? pct : 0} aria-label={progressLabel} className="flex-1" />
         <span className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence initial={false}>
             {allDone ? (
               <motion.span
                 key="done"
@@ -67,9 +69,16 @@ export function Checklist({
           const checked = Boolean(state[task.id]);
           return (
             <li key={task.id}>
-              <motion.label
-                whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-                className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-secondary/40"
+              <label
+                // Plain <label>, not motion.label with whileTap: Framer
+                // Motion's press gesture unconditionally makes any element
+                // carrying whileTap/whileHover keyboard-focusable, even
+                // overriding an explicit tabIndex={-1} prop on re-render
+                // (verified via a real hydration mismatch this caused) — the
+                // Checkbox one level down already has its own, properly
+                // focus-visible tab stop. The active: CSS class below gives
+                // the same tap feedback without fighting the gesture library.
+                className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition hover:bg-secondary/40 active:scale-[0.985]"
               >
                 <motion.span
                   animate={reduceMotion ? undefined : { scale: checked ? [1, 1.25, 1] : 1 }}
@@ -87,7 +96,7 @@ export function Checklist({
                 >
                   {task.text[locale]}
                 </span>
-              </motion.label>
+              </label>
             </li>
           );
         })}

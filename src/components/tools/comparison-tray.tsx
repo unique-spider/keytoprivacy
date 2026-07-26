@@ -1,5 +1,7 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,22 @@ import {
 } from "@/components/ui/dialog";
 import { useToolsComparison } from "@/components/tools/tools-comparison-context";
 import type { Locale } from "@/i18n/routing";
+
+// Same useSyncExternalStore pattern as theme-toggle.tsx, for the same reason:
+// document.body doesn't exist during SSR, so the very first client render
+// must match the server's (no portal) before switching to the real,
+// portaled DOM node — a plain useState+useEffect mounted flag would call
+// setState from inside the effect body, which is exactly what this hook
+// exists to avoid.
+function subscribe() {
+  return () => {};
+}
+function getSnapshot() {
+  return true;
+}
+function getServerSnapshot() {
+  return false;
+}
 
 export function ComparisonTray({
   locale,
@@ -36,6 +54,7 @@ export function ComparisonTray({
     freemium: string;
     yes: string;
     no: string;
+    close: string;
   };
 }) {
   const { selected, clear, max } = useToolsComparison();
@@ -43,7 +62,16 @@ export function ComparisonTray({
   const pricingLabel = { free: labels.free, paid: labels.paid, freemium: labels.freemium };
   const tableCaption = labels.comparisonTitle.replace("{count}", String(selected.length));
 
-  return (
+  // Portaled to document.body rather than left in the normal tree: every
+  // route is wrapped by PageTransition's `.page-transition` div, whose CSS
+  // animation leaves a non-"none" `transform` behind (fill-mode: both) —
+  // and per the CSS spec, any ancestor with a transform becomes the
+  // containing block for `position: fixed` descendants. Without the portal
+  // this bar renders "fixed" relative to that div's box instead of the
+  // viewport, landing thousands of pixels down a long page like /tools.
+  const mounted = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const tray = (
     <>
       <AnimatePresence>
         {selected.length > 0 && (
@@ -66,7 +94,10 @@ export function ComparisonTray({
                   <DialogTrigger render={<Button size="sm" disabled={selected.length < 2} />}>
                     {labels.compareCta}
                   </DialogTrigger>
-                  <DialogContent className="max-h-[85vh] max-w-[calc(100%-2rem)] overflow-y-auto sm:max-w-3xl">
+                  <DialogContent
+                    closeLabel={labels.close}
+                    className="max-h-[85vh] max-w-[calc(100%-2rem)] overflow-y-auto sm:max-w-3xl"
+                  >
                     <DialogHeader>
                       <DialogTitle>
                         {labels.comparisonTitle.replace("{count}", String(selected.length))}
@@ -184,4 +215,6 @@ export function ComparisonTray({
       </AnimatePresence>
     </>
   );
+
+  return mounted ? createPortal(tray, document.body) : null;
 }

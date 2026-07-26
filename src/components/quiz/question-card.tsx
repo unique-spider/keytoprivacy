@@ -29,19 +29,27 @@ export function QuestionCard({
           return (
             <motion.label
               key={option.id}
+              // No whileHover/whileTap here (CSS hover:/active: below instead):
+              // Framer Motion's press gesture unconditionally makes any element
+              // carrying those props keyboard-focusable, even overriding an
+              // explicit tabIndex={-1} prop on re-render (it checks the live
+              // DOM's tabindex *attribute*, not the React prop, and can win a
+              // race against it) — verified via a real hydration mismatch this
+              // caused. The radio input one level down already has its own,
+              // properly focus-visible tab stop; plain CSS gives the same
+              // tactile feedback without fighting the gesture library for
+              // control of this element's focusability.
               initial={reduceMotion ? undefined : { opacity: 0, x: -12 }}
               animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
               transition={reduceMotion ? undefined : { delay: i * 0.05, duration: 0.3, ease: "easeOut" }}
-              whileHover={reduceMotion ? undefined : { scale: 1.01 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.985 }}
               className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-colors duration-150 ease-out",
+                "flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition duration-150 ease-out hover:scale-[1.01] active:scale-[0.985]",
                 isSelected
                   ? "border-primary bg-primary/5 ring-1 ring-primary"
                   : "border-border hover:border-primary/40 hover:bg-secondary/40",
               )}
             >
-              <span className="relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input">
+              <span className="relative flex size-4 shrink-0 items-center justify-center rounded-full border border-input has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
                 <input
                   type="radio"
                   name={question.id}

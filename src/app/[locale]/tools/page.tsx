@@ -29,6 +29,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("toolsPage");
+  const commonT = await getTranslations("common");
 
   const labels = {
     worksInIndia: t("worksInIndia"),
@@ -48,6 +49,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
     pricing: t("pricing"),
     yes: t("yes"),
     no: t("no"),
+    close: commonT("close"),
   };
 
   return (
@@ -83,7 +85,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
             if (entries.length === 0) return null;
             return (
               <section key={category} id={category} className="scroll-mt-24">
-                <h2 className="text-xl font-bold tracking-tight text-foreground">
+                <h2 className="text-xl font-semibold text-foreground">
                   {TOOL_CATEGORY_LABELS[category][locale as Locale]}
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

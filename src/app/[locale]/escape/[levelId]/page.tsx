@@ -71,6 +71,7 @@ export default async function EscapeLevelPage({
             tasks={level.checklist}
             locale={locale as Locale}
             savedNote={t("checklistNote")}
+            progressLabel={t("checklistProgressLabel")}
           />
         </div>
       </section>

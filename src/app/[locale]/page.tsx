@@ -89,7 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {keyCards.map((card, i) => (
             <Reveal key={card.title} delayMs={i * 90}>
               <TiltCard className="h-full">
-                <div className="flex h-full flex-col gap-3 p-6">
+                <div className="flex h-full flex-col gap-3 p-5">
                   <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <card.icon className="size-5" aria-hidden />
                   </span>

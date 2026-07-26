@@ -12,6 +12,7 @@ import type { Locale } from "@/i18n/routing";
 export async function Header({ locale }: { locale: Locale }) {
   const t = await getTranslations("nav");
   const searchT = await getTranslations("search");
+  const commonT = await getTranslations("common");
 
   const links = [
     { href: "/escape", label: t("escape") },
@@ -25,20 +26,28 @@ export async function Header({ locale }: { locale: Locale }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl min-w-0 items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 shrink-0" aria-label={t("home")}>
           <Logo size="md" withWordmark />
         </Link>
 
-        <nav aria-label={t("menu")} className="hidden lg:flex items-center gap-1">
+        {/* min-w-0 + flex-1 + overflow-x-auto: at some viewport widths the
+            Tamil nav labels are wider than the English ones and don't all
+            fit next to the logo and the search/lang/theme/quiz cluster. Flex
+            children don't shrink below their content size by default
+            (min-width: auto), which was pushing the whole row past the
+            header's — and the page's — right edge. This lets the nav itself
+            absorb any overflow with a contained scroll instead of blowing
+            out the page, regardless of how long a given locale's labels are. */}
+        <nav aria-label={t("menu")} className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto lg:flex">
           {links.map((link) => (
-            <Button key={link.href} variant="ghost" size="sm" render={<Link href={link.href} />}>
+            <Button key={link.href} variant="ghost" size="sm" className="shrink-0" render={<Link href={link.href} />}>
               {link.label}
             </Button>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <SearchDialog
             locale={locale}
             labels={{
@@ -50,11 +59,14 @@ export async function Header({ locale }: { locale: Locale }) {
               typeTool: searchT("typeTool"),
               typePolicy: searchT("typePolicy"),
               typeEscape: searchT("typeEscape"),
+              typePage: searchT("typePage"),
               closeHint: searchT("closeHint"),
+              close: commonT("close"),
               groupGuides: searchT("groupGuides"),
               groupTools: searchT("groupTools"),
               groupPolicies: searchT("groupPolicies"),
               groupPages: searchT("groupPages"),
+              groupStaticPages: searchT("groupStaticPages"),
               groupActions: searchT("groupActions"),
               actionToggleTheme: searchT("actionToggleTheme"),
               actionSwitchToTamil: searchT("actionSwitchToTamil"),
@@ -65,7 +77,7 @@ export async function Header({ locale }: { locale: Locale }) {
               kbdNavigate: searchT("kbdNavigate"),
               kbdOpen: searchT("kbdOpen"),
               kbdClose: searchT("kbdClose"),
-              resultsCount: searchT("resultsCount"),
+              resultsCount: searchT.raw("resultsCount"),
             }}
           />
           <div className="hidden sm:block">

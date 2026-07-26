@@ -5,7 +5,8 @@
     "skipToContent": "Skip to content",
     "translationComingNote": "This page isn't translated into Tamil yet. Showing the English version.",
     "readMore": "Read more",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "close": "Close"
   },
   "nav": {
     "home": "Home",
@@ -124,6 +125,7 @@
     "checklistNote": "Saved on your device. We never see it.",
     "guidesTitle": "Guides for this level",
     "toolsTitle": "Tools that help",
+    "checklistProgressLabel": "Checklist progress",
     "honestyTitle": "What this level does NOT protect you from",
     "nextLevel": "Next: Level {level}",
     "prevLevel": "Back to Level {level}",
@@ -139,7 +141,8 @@
     "updated": "Updated {date}",
     "level": "Level {level}",
     "readingTime": "{minutes} min read",
-    "noResults": "No guides match those filters yet."
+    "noResults": "No guides match those filters yet.",
+    "clearFilters": "Clear filters"
   },
   "guidePage": {
     "tableOfContents": "On this page",
@@ -207,11 +210,13 @@
     "typeTool": "Tool",
     "typePolicy": "Policy review",
     "typeEscape": "Escape level",
+    "typePage": "Page",
     "closeHint": "Press Esc to close",
     "groupGuides": "Guides",
     "groupTools": "Tools",
     "groupPolicies": "Policies",
     "groupPages": "Escape levels",
+    "groupStaticPages": "Pages",
     "groupActions": "Quick actions",
     "actionToggleTheme": "Toggle theme",
     "actionSwitchToTamil": "Switch to Tamil",

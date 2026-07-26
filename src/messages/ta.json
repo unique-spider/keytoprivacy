@@ -5,7 +5,8 @@
     "skipToContent": "உள்ளடக்கத்திற்குச் செல்ல",
     "translationComingNote": "இந்தப் பக்கம் இன்னும் தமிழில் மொழிபெயர்க்கப்படவில்லை. ஆங்கிலப் பதிப்பைக் காண்பிக்கிறோம்.",
     "readMore": "மேலும் படிக்க",
-    "backToTop": "மேலே செல்ல"
+    "backToTop": "மேலே செல்ல",
+    "close": "மூடு"
   },
   "nav": {
     "home": "முகப்பு",
@@ -124,6 +125,7 @@
     "checklistNote": "உங்கள் சாதனத்தில் சேமிக்கப்பட்டது. நாங்கள் இதை பார்ப்பதே இல்லை.",
     "guidesTitle": "இந்த நிலைக்கான வழிகாட்டிகள்",
     "toolsTitle": "உதவும் கருவிகள்",
+    "checklistProgressLabel": "செக்லிஸ்ட் முன்னேற்றம்",
     "honestyTitle": "இந்த நிலை பாதுகாக்காதவை",
     "nextLevel": "அடுத்தது: நிலை {level}",
     "prevLevel": "நிலை {level}-க்குத் திரும்பு",
@@ -139,7 +141,8 @@
     "updated": "புதுப்பிக்கப்பட்டது {date}",
     "level": "நிலை {level}",
     "readingTime": "{minutes} நிமிட வாசிப்பு",
-    "noResults": "இந்த வடிப்பான்களுக்கு இன்னும் வழிகாட்டிகள் இல்லை."
+    "noResults": "இந்த வடிப்பான்களுக்கு இன்னும் வழிகாட்டிகள் இல்லை.",
+    "clearFilters": "வடிப்பான்களை அழி"
   },
   "guidePage": {
     "tableOfContents": "இந்தப் பக்கத்தில்",
@@ -207,11 +210,13 @@
     "typeTool": "கருவி",
     "typePolicy": "கொள்கை மதிப்பாய்வு",
     "typeEscape": "விடுதலை நிலை",
+    "typePage": "பக்கம்",
     "closeHint": "மூட Esc அழுத்தவும்",
     "groupGuides": "வழிகாட்டிகள்",
     "groupTools": "கருவிகள்",
     "groupPolicies": "கொள்கைகள்",
     "groupPages": "விடுதலை நிலைகள்",
+    "groupStaticPages": "பக்கங்கள்",
     "groupActions": "விரைவு செயல்கள்",
     "actionToggleTheme": "தோற்றத்தை மாற்று",
     "actionSwitchToTamil": "தமிழுக்கு மாற்று",

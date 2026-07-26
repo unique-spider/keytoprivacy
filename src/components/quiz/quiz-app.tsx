@@ -145,15 +145,28 @@ export function QuizApp() {
 
       {step === "questions" && (
         <div key="questions" className="page-transition mx-auto max-w-xl">
+          <h1 className="sr-only">{t("title")}</h1>
           <div className="mb-6">
             <p className="mb-2 text-sm text-muted-foreground">
               {t("questionOf", { current: index + 1, total })}
             </p>
-            <Progress value={((index + 1) / total) * 100} />
+            <Progress
+              value={((index + 1) / total) * 100}
+              aria-label={t("questionOf", { current: index + 1, total })}
+            />
           </div>
 
           <div className="relative overflow-hidden">
-            <AnimatePresence mode="wait" custom={direction} initial={false}>
+            {/* mode="popLayout" instead of "wait": "wait" defers mounting
+                the next question until the outgoing one's exit animation
+                reports complete via a requestAnimationFrame callback, which
+                can simply never fire on a backgrounded/throttled tab (the
+                same class of bug already fixed for the intro/questions/
+                result transition above) — that left the quiz permanently
+                stuck re-answering the same question forever. popLayout
+                mounts the entering question immediately and only pops the
+                exiting one out of layout flow to animate away. */}
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
               <motion.div
                 key={currentQuestion.id}
                 custom={direction}
@@ -229,9 +242,9 @@ function ResultView({
 
   return (
     <div className="page-transition mx-auto max-w-2xl text-center">
-      <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{t("resultTitle")}</p>
+      <h1 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{t("resultTitle")}</h1>
       <div className="mt-6 flex justify-center">
-        <ScoreDial score={score} accent={BAND_ACCENT[band]} label={t("resultTitle")} />
+        <ScoreDial score={score} accent={BAND_ACCENT[band]} label={`${t("resultTitle")}: ${score} / 100`} />
       </div>
       <Badge className="mt-4" variant="secondary">{exposureLabel}</Badge>
 
