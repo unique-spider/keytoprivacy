@@ -1,9 +1,14 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { setRequestLocale, getTranslations, getMessages } from "next-intl/server";
 import { Cookie, ChartNoAxesColumn, HardDrive, Code2, WifiOff } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Reveal } from "@/components/motion/reveal";
+import { StoredDataPanel } from "@/components/privacy/stored-data-panel";
 import { siteConfig } from "@/data/site-config";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { escapeLevels } from "@/data/escape-levels";
+import { quizQuestions } from "@/data/quiz-questions";
+import { getAllGuideSlugs } from "@/lib/guides";
+import { describeStorageKeyPatterns, CACHE_STORAGE_NAME } from "@/lib/storage";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -16,13 +21,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("privacyPage");
+  const messages = await getMessages();
 
-  const storageKeys = [
-    STORAGE_KEYS.quizAnswers,
-    STORAGE_KEYS.quizResult,
-    `${STORAGE_KEYS.checklist("level-1")} … level-4`,
-    STORAGE_KEYS.guidesRead,
-  ];
+  const levelIds = escapeLevels.map((l) => l.id);
+  const storageKeys = describeStorageKeyPatterns(levelIds);
+  const checklistTotalsByLevel = Object.fromEntries(
+    escapeLevels.map((l) => [l.id, l.checklist.length]),
+  );
+  const guidesTotal = getAllGuideSlugs().length;
 
   return (
     <Section className="max-w-2xl">
@@ -75,8 +81,26 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             <WifiOff className="size-5 text-primary" aria-hidden /> {t("offlineTitle")}
           </h2>
           <p className="mt-3 leading-relaxed text-foreground/90">{t("offlineBody")}</p>
+
+          <div className="mt-4 rounded-lg border border-border bg-secondary/30 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {t("cacheStorageLabel")}
+            </p>
+            <p className="mt-2 font-mono text-xs text-foreground/80">{CACHE_STORAGE_NAME}</p>
+          </div>
         </section>
       </Reveal>
+
+      {/* Scoped to just what the panel needs client-side, instead of
+          inheriting the site-wide empty provider from the root layout. */}
+      <NextIntlClientProvider messages={{ privacyPage: messages.privacyPage }}>
+        <StoredDataPanel
+          quizQuestionCount={quizQuestions.length}
+          levelIds={levelIds}
+          checklistTotalsByLevel={checklistTotalsByLevel}
+          guidesTotal={guidesTotal}
+        />
+      </NextIntlClientProvider>
 
       <Reveal>
         <section className="mt-10 rounded-xl border border-success/30 bg-success/5 p-6">

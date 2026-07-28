@@ -4,6 +4,7 @@ import { del } from "idb-keyval";
 import {
   STORAGE_KEYS,
   clearQuiz,
+  describeStorageKeyPatterns,
   loadChecklist,
   loadChecklistCheckedAt,
   loadGuidesRead,
@@ -83,6 +84,45 @@ describe("checklist checked-at (recurring tasks)", () => {
     await saveChecklistCheckedAt(TEST_LEVEL_ID, { "broker-opt-out": "2026-07-14T00:00:00.000Z" });
     await clearQuiz();
     expect(await loadChecklistCheckedAt(TEST_LEVEL_ID)).toEqual({ "broker-opt-out": "2026-07-14T00:00:00.000Z" });
+  });
+});
+
+describe("describeStorageKeyPatterns", () => {
+  it("covers every key family, collapsed across the given level ids", () => {
+    expect(describeStorageKeyPatterns(["level-1", "level-2", "level-3", "level-4"])).toEqual([
+      "key-to-privacy:quiz-answers",
+      "key-to-privacy:quiz-result",
+      "key-to-privacy:checklist:level-1 … level-4",
+      "key-to-privacy:checklist-checked-at:level-1 … level-4",
+      "key-to-privacy:guides-read",
+    ]);
+  });
+
+  it("doesn't collapse a single level id", () => {
+    expect(describeStorageKeyPatterns(["level-1"])).toEqual([
+      "key-to-privacy:quiz-answers",
+      "key-to-privacy:quiz-result",
+      "key-to-privacy:checklist:level-1",
+      "key-to-privacy:checklist-checked-at:level-1",
+      "key-to-privacy:guides-read",
+    ]);
+  });
+
+  /**
+   * This is the actual regression guard: /privacy's whole premise is "here
+   * is every key this site writes," and it already drifted once — the
+   * `checklistCheckedAt` key shipped in a later commit than the page's
+   * hand-written list and was never added to it. STORAGE_KEYS isn't a flat
+   * map (two members are `(levelId) => string)` functions), so this can't
+   * be asserted generically; instead, pin the exact member set. If this
+   * test fails after adding a new STORAGE_KEYS entry, that's the signal to
+   * also update describeStorageKeyPatterns (and its bilingual disclosure
+   * copy) before merging — not a false alarm to silence.
+   */
+  it("STORAGE_KEYS has not grown a member since describeStorageKeyPatterns was last updated", () => {
+    expect(Object.keys(STORAGE_KEYS).sort()).toEqual(
+      ["quizAnswers", "quizResult", "checklist", "checklistCheckedAt", "guidesRead"].sort(),
+    );
   });
 });
 

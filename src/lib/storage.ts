@@ -12,6 +12,35 @@ export const STORAGE_KEYS = {
   guidesRead: "key-to-privacy:guides-read",
 } as const;
 
+/** Must match CACHE_NAME in public/sw.js — that file is served as a raw,
+ * unbundled static asset, so it can't import this constant; keep the two
+ * literals in sync by hand and grep before renaming either. */
+export const CACHE_STORAGE_NAME = "key-to-privacy-v1";
+
+/**
+ * Human-readable key *patterns* covering every STORAGE_KEYS member,
+ * expanded over the real escape-level ids — this is what /privacy's
+ * "here's proof" list actually renders. Exists as one function specifically
+ * so a new STORAGE_KEYS entry can't silently go undisclosed the way
+ * `checklistCheckedAt` already did once (see storage.test.ts's guard).
+ */
+export function describeStorageKeyPatterns(levelIds: string[]): string[] {
+  if (levelIds.length === 0) {
+    return [STORAGE_KEYS.quizAnswers, STORAGE_KEYS.quizResult, STORAGE_KEYS.guidesRead];
+  }
+  const first = levelIds[0];
+  const last = levelIds[levelIds.length - 1];
+  const collapse = (fn: (levelId: string) => string) =>
+    levelIds.length > 1 ? `${fn(first)} … ${last}` : fn(first);
+  return [
+    STORAGE_KEYS.quizAnswers,
+    STORAGE_KEYS.quizResult,
+    collapse(STORAGE_KEYS.checklist),
+    collapse(STORAGE_KEYS.checklistCheckedAt),
+    STORAGE_KEYS.guidesRead,
+  ];
+}
+
 export async function loadQuizAnswers(): Promise<Record<string, string> | undefined> {
   return get(STORAGE_KEYS.quizAnswers);
 }
