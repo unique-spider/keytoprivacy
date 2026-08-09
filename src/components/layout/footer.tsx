@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Code2, Rss, Clapperboard, Camera, Users, MessageSquare, ShieldCheck } from "lucide-react";
+import { Code2, Rss, Clapperboard, Camera, Users, Users2, MessageSquare, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 import { siteConfig } from "@/data/site-config";
@@ -38,6 +38,11 @@ export async function Footer() {
             <div>
               <h2 className="text-sm font-semibold text-foreground">{t("elsewhere")}</h2>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <Link href="/community" className="inline-flex items-center gap-1.5 py-1 hover:text-foreground">
+                    <Users2 className="size-3.5" /> {t("community")}
+                  </Link>
+                </li>
                 {siteConfig.channelUrl && (
                   <li>
                     <a href={siteConfig.channelUrl} className="inline-flex items-center gap-1.5 py-1 hover:text-foreground" target="_blank" rel="noreferrer noopener">

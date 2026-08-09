@@ -4,7 +4,7 @@ import { getAllGuideSlugs } from "@/lib/guides";
 import { escapeLevels } from "@/data/escape-levels";
 import { siteConfig } from "@/data/site-config";
 
-const STATIC_PATHS = ["", "/quiz", "/escape", "/guides", "/tools", "/policies", "/progress", "/my-setup", "/about", "/privacy", "/newsletter"];
+const STATIC_PATHS = ["", "/quiz", "/escape", "/guides", "/tools", "/policies", "/progress", "/my-setup", "/about", "/privacy", "/newsletter", "/community"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = `https://${siteConfig.domain}`;
