@@ -50,17 +50,19 @@ export async function buildSearchIndex(locale: Locale): Promise<SearchEntry[]> {
   // the search index at all — searching for "newsletter" or "my setup"
   // used to return nothing (or unrelated matches whose descriptions
   // happened to contain the word).
-  const [aboutT, mySetupT, privacyT, newsletterT] = await Promise.all([
+  const [aboutT, mySetupT, privacyT, newsletterT, communityT] = await Promise.all([
     getTranslations({ locale, namespace: "aboutPage" }),
     getTranslations({ locale, namespace: "mySetupPage" }),
     getTranslations({ locale, namespace: "privacyPage" }),
     getTranslations({ locale, namespace: "newsletterPage" }),
+    getTranslations({ locale, namespace: "communityPage" }),
   ]);
   const pageEntries: SearchEntry[] = [
     { type: "page", title: aboutT("title"), description: aboutT("missionTitle"), url: "/about" },
     { type: "page", title: mySetupT("title"), description: mySetupT("subtitle"), url: "/my-setup" },
     { type: "page", title: privacyT("title"), description: privacyT("subtitle"), url: "/privacy" },
     { type: "page", title: newsletterT("title"), description: newsletterT("subtitle"), url: "/newsletter" },
+    { type: "page", title: communityT("title"), description: communityT("subtitle"), url: "/community" },
   ];
 
   return [...guideEntries, ...toolEntries, ...policyEntries, ...escapeEntries, ...pageEntries];

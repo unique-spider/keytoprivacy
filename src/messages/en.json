@@ -26,6 +26,7 @@
     "searchShortcut": "Search (⌘K)"
   },
   "footer": {
+    "community": "Community",
     "collectsNothing": "This site collects nothing.",
     "collectsNothingLink": "See how →",
     "channel": "Watch the channel",
@@ -298,6 +299,22 @@
     "guidesCta": "Guides",
     "toolsCta": "Tools",
     "searchHint": "Press ⌘K (or Ctrl+K) to search instead."
+  },
+  "communityPage": {
+    "title": "Where the community actually is",
+    "subtitle": "This site doesn't run comments or a forum. Here's why — and where people actually gather instead.",
+    "channelTitle": "Watch the channel",
+    "channelBody": "New guides and walkthroughs go up on YouTube first, often before they're written up here.",
+    "channelCta": "Open the channel",
+    "followTitle": "Follow along",
+    "followBody": "Shorter updates and behind-the-scenes on whichever platform you already use.",
+    "codeTitle": "The code, in the open",
+    "codeBody": "Every guide, tool review, and line of this site is public on GitHub. Found something wrong, out of date, or missing a Tamil translation? Open an issue or send a pull request.",
+    "codeCta": "View the repository",
+    "noForumTitle": "Why there's no comments section",
+    "noForumBody": "A comments section means either a server logging who said what, or handing that job to a third-party platform that tracks people to provide it — both break the promise on /privacy that nothing here talks to anyone but you. It also means moderation, and this is a one-person project with no capacity to keep that safe and spam-free. Real conversation happens on the channel and the platforms above instead.",
+    "updatesNote": "Prefer updates without a platform account?",
+    "updatesCta": "See the RSS feed"
   },
   "newsletterPage": {
     "title": "Get updates — no inbox required",
